@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel TV · Admin</title>
+<style>
+:root{--bg:#070B18;--bg2:#0b1122;--card:#111829;--card2:#0d1426;--line:#1f2a44;--ac:#7624F5;--ac2:#A020FF;--mu:#9aa6c4;--tx:#f4f0ff;--ok:#5be38f;--bad:#ff7b9c;--warn:#ffc857}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#7624f533,transparent 60%),radial-gradient(700px 400px at -10% 110%,#a020ff1f,transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;min-height:100vh}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:11px 13px;margin:5px 0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card2);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px #7624f533}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;margin:0 10px 0 0;accent-color:var(--ac);vertical-align:-4px}
+label{font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--mu);display:block}
+label.chk{display:flex;align-items:center;font-size:.92rem;color:var(--tx);font-weight:500;margin:4px 0 16px;cursor:pointer}
+h3{margin:0 0 14px;font-size:1.02rem;font-weight:700}
+.btn{padding:10px 18px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--ac),var(--ac2));font-weight:700;cursor:pointer;box-shadow:0 6px 18px #7624f540;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.s{background:#232e4a;box-shadow:none}.btn.d{background:#b3203f;box-shadow:none}
+#app{display:flex;min-height:100vh}
+#side{width:240px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px;background:#0a0f1f;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 16px;font-weight:800;font-size:1.1rem}
+.brand img{width:34px;height:34px;border-radius:9px;object-fit:cover}.brand small{display:block;font-weight:500;color:var(--mu);font-size:.72rem}
+.grp{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:#65718f;padding:14px 12px 6px;font-weight:700}
+.tab{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;border:0;background:transparent;color:var(--mu);cursor:pointer;font-weight:600;text-decoration:none;text-align:left;width:100%;transition:background .15s,color .15s}
+.tab svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab:hover{background:#151d33;color:var(--tx)}
+.tab.on{background:linear-gradient(135deg,#7624f5,#8f2bf0);color:#fff;box-shadow:0 6px 16px #7624f544}
+.sp{flex:1}
+#content{flex:1;min-width:0}
+#top{padding:26px 28px 6px;max-width:1000px;margin:auto}
+#ptitle{margin:0;font-size:1.65rem;font-weight:800;letter-spacing:-.01em}
+main{max-width:1000px;margin:auto;padding:14px 28px 60px}
+.box{background:linear-gradient(180deg,var(--card),#0f1626);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px #0006}
+.box.bad{border-color:#ff7b9c55;background:#2a1019}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.st div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.st b{display:block;font-size:2rem;font-weight:800;line-height:1.1}.st small{color:var(--mu);font-weight:600}
+.u{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 10px;margin:0 -10px;border-bottom:1px solid #18223a;border-radius:10px;transition:background .12s}
+.u:hover{background:#ffffff08}.u:last-child{border-bottom:0}
+.u .btn{padding:7px 13px;font-size:.82rem;border-radius:9px;box-shadow:none}
+.u small,small{color:var(--mu)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+small.bad,small.ok{font-weight:700}
+details{margin-top:8px}pre{white-space:pre-wrap;font-size:.75rem;color:var(--mu);max-height:220px;overflow:auto;background:var(--card2);padding:10px;border-radius:10px}
+a{color:#b697ff}
+#psub{margin:6px 0 0;max-width:62ch;color:var(--mu);font-size:.95rem}#psub:empty{display:none}.lstb{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #18223a;flex-wrap:wrap}.lstb:last-child{border:0}.hint{color:var(--mu);font-size:.88rem;margin:-4px 0 14px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bh h3{margin:0}
+.lst{border:1px solid var(--line);border-radius:14px;background:var(--card2);margin:10px 0;overflow:hidden}
+.lst summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none;font-weight:600}
+.lst summary::-webkit-details-marker{display:none}
+.lst summary::after{content:"›";margin-left:auto;font-size:1.4rem;color:var(--mu);transition:transform .2s}
+.lst[open] summary::after{transform:rotate(90deg)}
+.lst .lb{padding:4px 16px 16px;border-top:1px solid var(--line)}
+.lst .lb>*:first-child{margin-top:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#55607c;flex:none}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.pill{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:99px;background:#232e4a;color:var(--mu)}.pill.okp{background:#12351f;color:var(--ok)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.res{margin-top:12px;font-size:.9rem}.res:empty{display:none}
+.res div{padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);word-break:break-word}
+.empty{color:var(--mu);text-align:center;padding:26px 10px}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lc{width:100%;max-width:380px;background:linear-gradient(180deg,var(--card),#0e1525);border:1px solid var(--line);border-radius:22px;padding:30px 26px;box-shadow:0 24px 60px #000a;text-align:center}
+.lc img{width:84px;margin-bottom:6px}.lc h2{margin:6px 0 4px}.lc .sub{color:var(--mu);margin:0 0 20px;font-size:.9rem}
+.lc input{text-align:left}.lc .btn{width:100%;padding:12px}
+.hide{display:none!important}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1b2540;border:1px solid #2e3b61;border-left:4px solid var(--ok);padding:13px 20px;border-radius:12px;display:none;z-index:90;box-shadow:0 12px 30px #000a;max-width:92vw}
+@media(max-width:860px){
+ #app{flex-direction:column}
+ #side{width:auto;height:auto;position:sticky;top:0;z-index:20;flex-direction:row;overflow-x:auto;padding:8px;gap:6px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+ #side::-webkit-scrollbar{display:none}
+ .brand,.grp{display:none}.sp{display:none}
+ .tab{width:auto;flex:none;padding:9px 13px;white-space:nowrap}
+ #top{padding:18px 16px 2px}#ptitle{font-size:1.35rem}main{padding:10px 16px 50px}
+}
+</style></head><body>
+<div id="login" class="hide"><div class="lc"><img src="logo.png" alt="Pixel TV"><h2>Panel de administración</h2><p class="sub">Ingresá con tu cuenta de administrador</p><input id="lu" placeholder="Usuario o correo admin" autocomplete="username" autocapitalize="none"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="btn" id="go">Entrar</button><p id="err" class="bad"></p></div></div>
+
+<div id="app" class="hide"><aside id="side"><div class="brand"><img src="icon.png" alt=""><div>Pixel TV<small>Panel de administración</small></div></div><div class="grp">General</div><button class="tab on" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Resumen</span></button><button class="tab" data-t="users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5a6 6 0 013.5 5.5"/></svg><span>Usuarios</span></button><button class="tab" data-t="server"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>Listas de canales</span></button><div class="grp">Contenido</div><button class="tab" data-t="cat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>Categorías</span></button><button class="tab" data-t="ch"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M8 2.5l4 3.5 4-3.5"/></svg><span>Canales extra</span></button><button class="tab" data-t="mv"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 3v18M17 3v18M3 12h18M3 7.5h4M3 16.5h4M17 7.5h4M17 16.5h4"/></svg><span>Películas extra</span></button><button class="tab" data-t="sr"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Series extra</span></button><div class="grp">Sistema</div><button class="tab" data-t="ann"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg><span>Anuncios</span></button><button class="tab" data-t="rep"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><span>Errores de la app</span></button><button class="tab" data-t="dg"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Probar conexión</span></button><button class="tab" data-t="pub"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 005 5L21 13l-8 8-5-5 8-8z"/><path d="M3 21l4-4"/></svg><span>Modo mantenimiento</span></button><button class="tab" data-t="dl"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span>Descargas</span></button><div class="sp"></div><a href="index.html" class="tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg><span>Ver app</span></a><button class="tab" id="out"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M16 8l4 4-4 4M20 12H9"/></svg><span>Salir</span></button></aside><div id="content"><div id="top"><h1 id="ptitle"></h1><p id="psub"></p></div><main id="main"></main></div></div><div id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const CFG={apiKey:"AIzaSyAq50h-7lIy62xU2Aqc07JpFMLe9ni7Id4",authDomain:"pixel-tv-9ee76.firebaseapp.com",projectId:"pixel-tv-9ee76",storageBucket:"pixel-tv-9ee76.firebasestorage.app",messagingSenderId:"432441754632",appId:"1:432441754632:android:da4ba07a66452932a57dbd"};
+const PROXY="https://pixeltv-proxy.richidesk4.workers.dev/?u=";// misma URL del proxy que en index.html
+const app=initializeApp(CFG),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2800)};
+const DAY=864e5,fmt=ms=>ms>0?new Date(ms).toLocaleDateString():"Sin vencimiento";
+const toInput=ms=>ms>0?new Date(ms).toISOString().slice(0,10):"";
+let tab="home";
+
+async function isAdmin(u){
+  if(u.email==="admin@pixeltv.app")return true;
+  const s=await getDoc(doc(db,"users",u.uid));return s.exists()&&String(s.data().role||"").toLowerCase()==="admin";
+}
+const go=async()=>{
+  const i=$("#lu").value.trim();$("#err").textContent="";
+  try{await signInWithEmailAndPassword(auth,i.includes("@")?i.toLowerCase():i.toLowerCase()+"@pixeltv.app",$("#lp").value)}
+  catch{$("#err").textContent="Usuario o contraseña incorrectos."}
+};
+$("#go").onclick=go;$("#lp").onkeydown=e=>e.key==="Enter"&&go();$("#out").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+  if(!u){$("#app").classList.add("hide");$("#login").classList.remove("hide");return}
+  if(!await isAdmin(u)){await signOut(auth);$("#err").textContent="Esta cuenta no es administrador.";return}
+  $("#login").classList.add("hide");$("#app").classList.remove("hide");show();
+});
+document.querySelectorAll(".tab[data-t]").forEach(t=>t.onclick=()=>{tab=t.dataset.t;document.querySelectorAll(".tab[data-t]").forEach(x=>x.classList.toggle("on",x===t));show()});
+const TIPS={dl:"Cambiá acá los links de descarga de la app (Android, Smart TV, iPhone y PC). La página los toma sola: no hace falta tocar el código.",home:"Un vistazo rápido: cuántos usuarios hay, qué listas están conectadas y cómo anda la app.",users:"Acá creás las cuentas de tus clientes: usuario, contraseña y cuándo vencen. Con «+30 días» renovás en un toque.",server:"Acá cargás las LISTAS de canales, películas y series (tu servicio IPTV). La principal es la que usa la app; las adicionales se suman en la web.",cat:"Ordená cómo se ven las categorías: cambiales el nombre, ponele una imagen o escondelas. Elegí arriba si son de TV, Películas o Series.",ch:"Canales sueltos que agregás vos (link directo o YouTube), aparte de tus listas.",mv:"Películas sueltas que subís vos con su link, aparte de tus listas.",sr:"Series sueltas con sus episodios, aparte de tus listas.",ann:"Mensajes que les aparecen a todos los usuarios en la app (novedades, avisos de corte, etc.).",rep:"Errores que reportó la app desde los dispositivos. Si está vacío, todo va bien.",dg:"Tocá «Probar todo»: revisa Firebase, el proxy y tu lista, y te dice qué está fallando.",pub:"Pausá toda la app con el modo mantenimiento y dejá un mensaje, o poné un aviso fijo y tu contacto de soporte."};
+const goTab=t=>document.querySelector(`.tab[data-t="${t}"]`)?.click();
+const show=()=>{const t=document.querySelector(".tab[data-t].on");$("#ptitle").textContent=t?t.textContent.trim():"";$("#psub").textContent=TIPS[tab]||"";scrollTo(0,0);return show_()};const show_=()=>({home:homeView,rep:repView,dg:dgView,cat:catView,ch:chView,mv:mvView,sr:srView,users:usersView,server:serverView,pub:pubView,dl:dlView,ann:annView}[tab])();
+
+
+const px=u=>PROXY&&/^http:/i.test(u)?PROXY+encodeURIComponent(u):u;
+const ids=(t,i)=>t+"_"+String(i).replace(/\//g,"_");
+/* ---------- CATEGORÍAS (renombrar / ocultar / imagen) ---------- */
+let ctype="LIVE";
+const normB=c=>{let b=(c.baseUrl||"").trim();if(!/^https?:\/\//i.test(b))b="http://"+b;return b.replace(/\/+$/,"")};
+async function oneCats(c,type){
+  if((c.sourceType||"m3u").toLowerCase()==="xtream"){
+    const a={LIVE:"get_live_categories",VOD:"get_vod_categories",SERIES:"get_series_categories"}[type];
+    const r=await fetch(px(`${normB(c)}/player_api.php?username=${encodeURIComponent(c.username)}&password=${encodeURIComponent(c.password)}&action=${a}`));
+    return (await r.json()).map(x=>({id:String(x.category_id),name:x.category_name}));
+  }
+  const t=await (await fetch(px(c.m3uUrl))).text();
+  return [...new Set([...t.matchAll(/group-title="([^"]*)"/g)].map(m=>m[1]||"Otros"))].map(n=>({id:n,name:n}));
+}
+/* categorías de la lista principal + las listas adicionales (ids con prefijo, igual que en la web) */
+async function catList(type){
+  const s=await getDoc(doc(db,"settings","server")),c=s.exists()?s.data():{};
+  const L=[{pre:"",label:"Principal",c},...(Array.isArray(c.extraLists)?c.extraLists:[]).filter(l=>l&&l.id&&l.enabled!==false&&(l.m3uUrl||l.baseUrl)).map(l=>({pre:l.id+":",label:l.label||"Extra",c:l}))];
+  catList.warn=[];
+  const res=await Promise.all(L.map(async(x,n)=>{try{return (await oneCats(x.c,type)).map(k=>({id:x.pre+k.id,name:k.name,lx:n,label:x.label}))}catch(e){if(n===0)throw e;catList.warn.push(x.label+": "+e.message);return[]}}));
+  const all=res.flat(),m=new Map();all.forEach(k=>{if(!m.has(k.name))m.set(k.name,new Set());m.get(k.name).add(k.lx)});
+  return all.map(k=>({id:k.id,name:k.lx&&m.get(k.name).size>1?k.name+" · "+k.label:k.name}));
+}
+async function catView(){
+  $("#main").innerHTML='<div class="box">Cargando categorías…</div>';
+  try{
+    const g=async n=>(await getDocs(collection(db,n))).docs.map(d=>({_id:d.id,...d.data()}));
+    const [list,hc,co,ci]=await Promise.all([catList(ctype),g("hidden_categories"),g("category_overrides"),g("content_images")]);
+    const H=new Set(hc.map(d=>d.type+":"+d.categoryId)),N=Object.fromEntries(co.map(d=>[d.type+":"+d.categoryId,d.name])),I=Object.fromEntries(ci.filter(d=>d.kind==="CATEGORY").map(d=>[d.type+":"+d.refId,d.imageUrl]));
+    $("#main").innerHTML=`${(catList.warn||[]).length?`<div class="box bad">No se pudieron leer estas listas: ${esc(catList.warn.join(" · "))}</div>`:""}<div class="box"><label>Tipo</label><select id="ct"><option value="LIVE">TV en vivo</option><option value="VOD">Películas</option><option value="SERIES">Series</option></select></div>
+    <div class="box"><h3>Categorías (${list.length})</h3>${list.map(c=>{const k=ctype+":"+c.id,h=H.has(k);return `<div class="u"><div>${I[k]?`<img src="${esc(I[k])}" style="height:34px;vertical-align:middle;margin-right:8px;border-radius:6px">`:""}<b>${esc(N[k]||c.name)}</b> ${N[k]?`<small>(original: ${esc(c.name)})</small>`:""} ${h?'<small class="bad">oculta</small>':""}</div>
+    <div class="row" style="flex:0 0 auto"><button class="btn s" data-n="${esc(c.id)}">Renombrar</button><button class="btn s" data-i="${esc(c.id)}">Imagen</button><button class="btn s" data-h="${esc(c.id)}">${h?"Mostrar":"Ocultar"}</button></div></div>`}).join("")}</div>`;
+    $("#ct").value=ctype;$("#ct").onchange=e=>{ctype=e.target.value;catView()};
+    const by=id=>list.find(c=>c.id===id);
+    document.querySelectorAll("[data-n]").forEach(b=>b.onclick=async()=>{const c=by(b.dataset.n),n=prompt("Nombre nuevo (vacío = volver al original):",N[ctype+":"+c.id]||c.name);if(n===null)return;
+      if(!n.trim())await deleteDoc(doc(db,"category_overrides",ids(ctype,c.id)));else await setDoc(doc(db,"category_overrides",ids(ctype,c.id)),{type:ctype,categoryId:c.id,name:n.trim(),custom:false,updatedAt:Date.now()});catView()});
+    document.querySelectorAll("[data-i]").forEach(b=>b.onclick=async()=>{const c=by(b.dataset.i),u=prompt("Link de la imagen (vacío = quitar):",I[ctype+":"+c.id]||"");if(u===null)return;
+      const r=doc(db,"content_images",ids("CATEGORY_"+ctype,c.id).replace("CATEGORY_"+ctype+"_","CATEGORY_"+ctype+"_"));
+      if(!u.trim())await deleteDoc(r);else await setDoc(r,{kind:"CATEGORY",type:ctype,refId:c.id,imageUrl:u.trim(),updatedAt:Date.now()});catView()});
+    document.querySelectorAll("[data-h]").forEach(b=>b.onclick=async()=>{const c=by(b.dataset.h),r=doc(db,"hidden_categories",ids(ctype,c.id));
+      if(H.has(ctype+":"+c.id))await deleteDoc(r);else await setDoc(r,{type:ctype,categoryId:c.id,hiddenAt:Date.now()});catView()});
+  }catch(e){$("#main").innerHTML=`<div class="box bad">No se pudieron cargar las categorías: ${esc(e.message)}.<br><small>Si tu servidor es http://, poné la dirección del proxy en PROXY (arriba en este archivo).</small></div>`}
+}
+/* ---------- CANALES AGREGADOS ---------- */
+const ytId=s=>(s.match(/(?:v=|youtu\.be\/|embed\/|live\/)([\w-]{11})/)||s.match(/^([\w-]{11})$/)||[])[1]||s.trim();
+const ytList=s=>(s.match(/list=([\w-]+)/)||[])[1]||s.trim();
+async function chView(){
+  const snap=await getDocs(collection(db,"custom_live_channels")),list=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("#main").innerHTML=`<div class="box"><h3>Nuevo canal</h3><div class="row"><div><label>Nombre</label><input id="cn"></div><div><label>Categoría</label><input id="cc" placeholder="Agregados"></div></div>
+  <label>Logo (link de imagen)</label><input id="cl"><label>Tipo</label><select id="ctp"><option value="URL">Link directo (.m3u8 / .ts)</option><option value="YOUTUBE">YouTube</option><option value="YOUTUBE_PLAYLIST">Playlist de YouTube (música)</option><option value="WEB">Página web (solo funciona en la app)</option></select>
+  <label>Link / ID</label><input id="cv"><label>Link de respaldo (solo directo)</label><input id="cb"><label>Selector CSS del reproductor (solo página web)</label><input id="cs">
+  <button class="btn" id="mk">Guardar canal</button></div>
+  <div class="box"><h3>Canales agregados (${list.length})</h3>${list.map(c=>`<div class="u"><div><b>${esc(c.name)}</b> <small>${esc(c.sourceType||"URL")} · ${esc(c.categoryName)}</small></div><button class="btn d" data-x="${c.id}">Borrar</button></div>`).join("")}</div>`;
+  $("#mk").onclick=async()=>{const t=$("#ctp").value,v=$("#cv").value.trim(),cat=$("#cc").value.trim();if(!$("#cn").value.trim()||!v)return toast("Falta nombre o link");
+    const d={name:$("#cn").value.trim(),logo:$("#cl").value.trim(),sourceType:t,categoryId:cat||"custom_live",categoryName:cat||"Agregados",updatedAt:Date.now(),createdAt:Date.now()};
+    if(t==="YOUTUBE")d.youtubeId=ytId(v);else if(t==="YOUTUBE_PLAYLIST")d.youtubePlaylistId=ytList(v);
+    else if(t==="WEB"){d.webUrl=/^https?:\/\//i.test(v)?v:"https://"+v;d.webSelector=$("#cs").value.trim()}else{d.url=v;d.backupUrl=$("#cb").value.trim()}
+    await setDoc(doc(collection(db,"custom_live_channels")),d);toast("Canal guardado");chView()};
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(confirm("¿Borrar canal?")){await deleteDoc(doc(db,"custom_live_channels",b.dataset.x));chView()}});
+}
+
+/* ---------- PELÍCULAS AGREGADAS ---------- */
+async function mvView(){
+  const snap=await getDocs(collection(db,"movies")),list=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("#main").innerHTML=`<div class="box"><h3>Nueva película</h3><div class="row"><div><label>Título</label><input id="mn"></div><div><label>Categoría</label><input id="mc" placeholder="General"></div></div>
+  <label>Link del video (.mp4 / .m3u8)</label><input id="mu"><label>Link del póster</label><input id="mp"><label>Sinopsis</label><textarea id="ms"></textarea>
+  <div class="row"><div><label>Año</label><input id="my"></div><div><label>Duración</label><input id="md"></div><div><label>Puntaje</label><input id="mr"></div></div>
+  <button class="btn" id="mk">Guardar película</button></div>
+  <div class="box"><h3>Películas agregadas (${list.length})</h3>${list.map(m=>`<div class="u"><div><b>${esc(m.name)}</b> <small>${esc(m.categoryName||m.categoryId)}</small></div><button class="btn d" data-x="${m.id}">Borrar</button></div>`).join("")}</div>`;
+  $("#mk").onclick=async()=>{if(!$("#mn").value.trim()||!$("#mu").value.trim())return toast("Falta título o link");
+    const c=$("#mc").value.trim()||"General",po=$("#mp").value.trim(),u=$("#mu").value.trim();
+    await setDoc(doc(collection(db,"movies")),{name:$("#mn").value.trim(),plot:$("#ms").value.trim(),streamIcon:po,cover:po,url:u,directSource:u,categoryId:c,categoryName:c,releaseDate:$("#my").value.trim(),year:$("#my").value.trim(),duration:$("#md").value.trim(),rating:$("#mr").value.trim(),updatedAt:Date.now(),createdAt:Date.now()});
+    toast("Película guardada");mvView()};
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(confirm("¿Borrar película?")){await deleteDoc(doc(db,"movies",b.dataset.x));mvView()}});
+}
+/* ---------- SERIES AGREGADAS ---------- */
+async function srView(){
+  const snap=await getDocs(collection(db,"series")),list=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("#main").innerHTML=`<div class="box"><h3>Nueva serie</h3><div class="row"><div><label>Título</label><input id="sn"></div><div><label>Categoría</label><input id="sc" placeholder="General"></div></div>
+  <label>Link de la portada</label><input id="sp"><label>Sinopsis</label><textarea id="ss2"></textarea>
+  <div class="row"><div><label>Año</label><input id="sy"></div><div><label>Puntaje</label><input id="sr"></div></div>
+  <label>Episodios (uno por línea:  temporada | episodio | título | link del video)</label>
+  <textarea id="se" rows="6" placeholder="1 | 1 | Piloto | https://.../ep1.mp4&#10;1 | 2 | Segundo | https://.../ep2.mp4"></textarea>
+  <button class="btn" id="mk">Guardar serie</button></div>
+  <div class="box"><h3>Series agregadas (${list.length})</h3>${list.map(m=>`<div class="u"><div><b>${esc(m.name)}</b> <small>${esc(m.categoryName||m.categoryId)} · ${(m.episodes||[]).length} episodios</small></div><button class="btn d" data-x="${m.id}">Borrar</button></div>`).join("")}</div>`;
+  $("#mk").onclick=async()=>{if(!$("#sn").value.trim())return toast("Falta el título");
+    const ref=doc(collection(db,"series")),eps=[];
+    for(const l of $("#se").value.split("\n")){const p=l.split("|").map(x=>x.trim());if(p.length<4||!p[3])continue;const sn=+p[0]||1,en=+p[1]||1;
+      eps.push({id:`${ref.id}_s${sn}_ep${en}`,title:p[2]||"Episodio "+en,season:sn,episodeNum:en,url:p[3],directSource:p[3],plot:"",duration:"",movieImage:$("#sp").value.trim()})}
+    if(!eps.length)return toast("Agregá al menos un episodio con link");
+    const seasons=[...new Set(eps.map(e=>e.season))].sort((a,b)=>a-b).map(n=>({seasonNumber:n,name:"Temporada "+n,episodeCount:eps.filter(e=>e.season===n).length,cover:$("#sp").value.trim()}));
+    const c=$("#sc").value.trim()||"General";
+    await setDoc(ref,{name:$("#sn").value.trim(),plot:$("#ss2").value.trim(),cover:$("#sp").value.trim(),poster:$("#sp").value.trim(),categoryId:c,categoryName:c,releaseDate:$("#sy").value.trim(),year:$("#sy").value.trim(),rating:$("#sr").value.trim(),seasons,episodes:eps,updatedAt:Date.now(),createdAt:Date.now()});
+    toast("Serie guardada");srView()};
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(confirm("¿Borrar serie?")){await deleteDoc(doc(db,"series",b.dataset.x));srView()}});
+}
+
+/* ---------- RESUMEN ---------- */
+async function homeView(){
+  $("#main").innerHTML='<div class="box">Cargando…</div>';
+  const day=d=>new Date(Date.now()-d*DAY).toISOString().slice(0,10),n=async c=>{try{return (await getDocs(collection(db,c))).docs.map(x=>x.data())}catch{return[]}};
+  const [us,cr,an,ch,mv,sr,ann]=await Promise.all(["users","crash_reports","analytics_daily","custom_live_channels","movies","series","announcements"].map(n));
+  const sv=await getDoc(doc(db,"settings","server")).catch(()=>null),sd=sv&&sv.exists()?sv.data():{},LL=[{label:sd.serverName||"Lista principal",...sd,enabled:sd.enabled!==false},...(Array.isArray(sd.extraLists)?sd.extraLists:[])];
+  const listsBox=`<div class="box"><div class="bh"><h3>Listas conectadas (${LL.length})</h3><button class="btn s" data-go="server">Administrar listas</button></div>${LL.map((l,i)=>`<div class="lstb"><span class="dot ${l.enabled===false?"":"on"}"></span><b>${esc(l.label||"Lista "+(i+1))}</b><span class="pill">${(l.sourceType||"m3u").toLowerCase()==="xtream"?"Xtream":"M3U"}</span><span class="pill ${l.enabled===false?"":"okp"}">${i?(l.enabled===false?"Pausada":"Activa"):"Principal"}</span></div>`).join("")}</div>`;
+  const now=Date.now(),exp=us.filter(u=>u.expirationDate>0&&u.expirationDate<now),soon=us.filter(u=>u.expirationDate>now&&u.expirationDate<now+7*DAY),
+    act=us.filter(u=>u.active!==false&&(u.status||"active")==="active"&&!(u.expirationDate>0&&u.expirationDate<now));
+  const ev={};an.filter(a=>a.date>=day(7)).forEach(a=>ev[a.event]=(ev[a.event]||0)+(a.count||0));
+  const evs=Object.entries(ev).sort((a,b)=>b[1]-a[1]).slice(0,12),c7=cr.filter(c=>c.timestamp>now-7*DAY).length;
+  const S=(v,t,c="")=>`<div><b class="${c}">${v}</b><small>${t}</small></div>`;
+  $("#main").innerHTML=listsBox+`<div class="box"><h3>Usuarios</h3><div class="st">${S(us.length,"Total")}${S(act.length,"Activos","ok")}${S(exp.length,"Vencidos","bad")}${S(soon.length,"Vencen en 7 días")}${S(us.filter(u=>u.role==="admin").length,"Admins")}</div></div>
+  <div class="box"><h3>Contenido agregado a mano</h3><div class="st">${S(ch.length,"Canales")}${S(mv.length,"Películas")}${S(sr.length,"Series")}${S(ann.length,"Anuncios")}</div></div>
+  <div class="box"><h3>Salud de la app (7 días)</h3><div class="st">${S(c7,"Errores reportados",c7?"bad":"ok")}${S(cr.length,"Errores guardados")}</div></div>
+  <div class="box"><h3>Eventos más usados (7 días)</h3>${evs.length?evs.map(([e,c])=>`<div class="u"><span>${esc(e)}</span><b>${c}</b></div>`).join(""):"<small>Sin datos todavía</small>"}</div>`;
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goTab(b.dataset.go));
+}
+/* ---------- REPORTES DE ERRORES ---------- */
+async function repView(){
+  const snap=await getDocs(collection(db,"crash_reports")),list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).slice(0,80);
+  $("#main").innerHTML=`<div class="box" style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Reportes de errores (${list.length})</h3>${list.length?'<button class="btn d" id="ca">Borrar todos</button>':""}</div>
+  ${list.map(c=>`<div class="box"><b class="${c.fatal===false?"":"bad"}">${c.fatal===false?"Aviso":"Error grave"}</b> · ${esc(c.exceptionType||"")}<br>${esc(c.message)}<br>
+  <small>${esc(c.deviceType||"")} ${esc(c.deviceModel||"")} · v${esc(c.appVersion||"?")} · ${c.timestamp?new Date(c.timestamp).toLocaleString("es-AR"):""}</small>
+  ${c.stackTrace?`<details><summary>Ver detalle técnico</summary><pre>${esc(c.stackTrace)}</pre></details>`:""}<br><button class="btn s" data-x="${c.id}" style="margin-top:8px">Borrar</button></div>`).join("")||'<div class="box"><small>No hay errores reportados 🎉</small></div>'}`;
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"crash_reports",b.dataset.x));repView()});
+  $("#ca")&&($("#ca").onclick=async()=>{if(confirm("¿Borrar todos los reportes?")){await Promise.all(list.map(c=>deleteDoc(doc(db,"crash_reports",c.id))));repView()}});
+}
+/* ---------- DIAGNÓSTICO ---------- */
+async function probe(u,label,add){
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),28000);
+  try{const r=await fetch(px(u),{signal:ac.signal}),ct=r.headers.get("content-type")||"?";let n=0;
+    if(r.body){const x=await r.body.getReader().read();n=x.value?x.value.length:0;ac.abort()}
+    const bad=/html|json/i.test(ct);
+    let sn="";if(!r.ok||bad){try{const rr=await fetch(px(u),{headers:{Range:"bytes=0-300"}});sn=" · respuesta: "+(await rr.text()).replace(/\s+/g," ").slice(0,160)}catch{}}
+    add(r.ok&&n>0&&!bad,label,`HTTP ${r.status} · ${ct} · ${n} bytes${r.headers.get("X-Proxy-UA")?" · identificación: "+r.headers.get("X-Proxy-UA"):""}${bad?" · parece una página de error o bloqueo":""}${sn}`)}
+  catch(e){add(false,label,e.name==="AbortError"?"Sin respuesta en 28 s":e.message)}finally{clearTimeout(to)}
+}
+async function probes(c,add){
+  let b=(c.baseUrl||"").trim();if(!/^https?:\/\//i.test(b))b="http://"+b;b=b.replace(/\/+$/,"");
+  const q=`${b}/player_api.php?username=${encodeURIComponent(c.username)}&password=${encodeURIComponent(c.password)}&action=`,cr=`${encodeURIComponent(c.username)}/${encodeURIComponent(c.password)}`;
+  try{const ls=await (await fetch(px(q+"get_live_streams"))).json();const id=ls[0]&&ls[0].stream_id;
+    if(id){add(true,"Link directo para probar desde tu internet (sin proxy)",`${b}/live/${cr}/${id}.ts`);await probe(`${b}/live/${cr}/${id}.ts`,"Canal en vivo (.ts, el que usa la app)",add);await probe(`${b}/live/${cr}/${id}.m3u8`,"Canal en vivo (.m3u8)",add)}}catch(e){add(false,"Lista de canales",e.message)}
+  try{const vs=await (await fetch(px(q+"get_vod_streams"))).json();const m=vs[0];
+    if(m)await probe(`${b}/movie/${cr}/${m.stream_id}.${m.container_extension||"mp4"}`,`Película de prueba (.${m.container_extension||"mp4"})`,add)}catch(e){}
+}
+async function dgView(){
+  $("#main").innerHTML=`<div class="box"><h3>Diagnóstico</h3><p><small>Comprueba que todo esté conectado.</small></p><button class="btn" id="run">Probar todo</button><div id="res" style="margin-top:14px"></div></div>`;
+  $("#run").onclick=async()=>{
+    const out=[],add=(ok,t,d="")=>{out.push(`<div class="u"><span>${ok?"✅":"❌"} ${t}</span><small style="word-break:break-all">${/^https?:\/\//.test(d)?`<a href="${esc(d)}" target="_blank" rel="noreferrer" style="color:#a98bff">Abrir directo ↗</a> <span style="opacity:.6">${esc(d)}</span>`:esc(d)}</small></div>`);$("#res").innerHTML=out.join("")};$("#res").innerHTML="Probando…";
+    let t0=performance.now();let c={};
+    try{const s=await getDoc(doc(db,"settings","server"));c=s.exists()?s.data():{};add(true,"Firebase responde",Math.round(performance.now()-t0)+" ms")}catch(e){return add(false,"Firebase no responde",e.code||e.message)}
+    add(c.enabled!==false,"Servidor habilitado en el panel",c.enabled===false?"Está deshabilitado":"");
+    if(PROXY){try{t0=performance.now();const r=await fetch(PROXY);add(r.ok,"Proxy",(r.ok?"OK · ":"Respondió "+r.status+" · ")+Math.round(performance.now()-t0)+" ms")}catch(e){add(false,"Proxy no responde","Revisá la dirección en PROXY y el dominio en ALLOWED")}}
+    else add(true,"Proxy","No configurado (solo hace falta si el servidor usa http://)");
+    try{t0=performance.now();
+      if((c.sourceType||"m3u").toLowerCase()==="xtream"){
+        let b=(c.baseUrl||"").trim();if(!/^https?:\/\//i.test(b))b="http://"+b;b=b.replace(/\/+$/,"");
+        const r=await fetch(px(`${b}/player_api.php?username=${encodeURIComponent(c.username)}&password=${encodeURIComponent(c.password)}`));const j=await r.json(),u=j.user_info||{};
+        add(u.auth==1||u.status==="Active","Cuenta Xtream",`${u.status||"sin estado"} · vence ${u.exp_date?new Date(u.exp_date*1000).toLocaleDateString("es-AR"):"nunca"} · conexiones ${u.active_cons??"?"}/${u.max_connections??"?"} · ${Math.round(performance.now()-t0)} ms`);
+      }else{const t=await (await fetch(c.m3uUrl)).text(),n=(t.match(/#EXTINF/g)||[]).length;add(n>0,"Lista M3U",n+" canales · "+Math.round(performance.now()-t0)+" ms")}
+    }catch(e){add(false,"No se pudo leer el servidor IPTV","Si es http:// necesitás el proxy · "+e.message)}
+    if((c.sourceType||"m3u").toLowerCase()==="xtream")await probes(c,add);
+    const us=await getDocs(collection(db,"users"));add(true,"Usuarios en Firebase",us.size+" cuentas");
+  };
+}
+/* ---------- USUARIOS ---------- */
+async function usersView(){
+  $("#main").innerHTML='<div class="box">Cargando…</div>';
+  const snap=await getDocs(collection(db,"users"));
+  const list=snap.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>(a.username||"").localeCompare(b.username||""));
+  $("#main").innerHTML=`<div class="box"><h3>Nuevo usuario</h3><div class="row">
+  <div><label>Usuario</label><input id="nu"></div><div><label>Contraseña (mín. 6)</label><input id="np"></div>
+  <div><label>Nombre</label><input id="nn"></div><div><label>Vence (vacío = nunca)</label><input id="ne" type="date"></div>
+  <div><label>Dispositivos</label><input id="nd" type="number" value="1" min="1"></div><div><label>Rol</label><select id="nr"><option value="user">Usuario</option><option value="admin">Admin</option></select></div></div>
+  <button class="btn" id="mk">Crear usuario</button></div>
+  <div class="box"><h3>Usuarios (${list.length})</h3>${list.map(u=>{
+    const exp=u.expirationDate>0&&Date.now()>u.expirationDate,st=!exp&&u.active!==false&&(u.status||"active")==="active";
+    return `<div class="u"><div><b>${esc(u.username||u.email)}</b> <small>${esc(u.role||"user")} · ${u.maxDevices||1} disp.</small><br>
+    <small class="${st?"ok":"bad"}">${exp?"Vencido":st?"Activo":"Desactivado"}</small> <small>· vence: ${fmt(u.expirationDate)}</small></div>
+    <div class="row" style="flex:0 0 auto"><button class="btn s" data-r="${u.uid}">+30 días</button>
+    <button class="btn s" data-t="${u.uid}">${st?"Desactivar":"Activar"}</button><button class="btn d" data-x="${u.uid}">Borrar</button></div></div>`}).join("")}</div>`;
+  $("#mk").onclick=async()=>{
+    const un=$("#nu").value.trim().toLowerCase(),pw=$("#np").value;
+    if(!un||pw.length<6)return toast("Usuario y contraseña (6+) obligatorios");
+    const email=un.includes("@")?un:un+"@pixeltv.app";
+    try{
+      const sec=initializeApp(CFG,"sec"+Date.now()),sa=getAuth(sec);
+      const c=await createUserWithEmailAndPassword(sa,email,pw);await signOut(sa);
+      await setDoc(doc(db,"users",c.user.uid),{uid:c.user.uid,email,username:un.split("@")[0],displayName:$("#nn").value||un,role:$("#nr").value,status:"active",active:true,
+        expirationDate:$("#ne").value?new Date($("#ne").value+"T23:59:59").getTime():0,plan:"VIP",maxDevices:+$("#nd").value||1,createdAt:Date.now(),updatedAt:Date.now()},{merge:true});
+      toast("Usuario creado");usersView();
+    }catch(e){toast(/email-already/.test(e.code)?"Ese usuario ya existe":"Error: "+e.code)}
+  };
+  const by=id=>list.find(u=>u.uid===id);
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{const u=by(b.dataset.r);
+    await setDoc(doc(db,"users",u.uid),{expirationDate:Math.max(u.expirationDate||0,Date.now())+30*DAY,status:"active",active:true,updatedAt:Date.now()},{merge:true});toast("Renovado 30 días");usersView()});
+  document.querySelectorAll("[data-t]:not(.tab)").forEach(b=>b.onclick=async()=>{const u=by(b.dataset.t),on=u.active!==false&&(u.status||"active")==="active";
+    await setDoc(doc(db,"users",u.uid),{active:!on,status:on?"disabled":"active",updatedAt:Date.now()},{merge:true});usersView()});
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{const u=by(b.dataset.x);
+    if(!confirm("¿Borrar a "+(u.username||u.email)+"? (la cuenta queda sin acceso)"))return;await deleteDoc(doc(db,"users",u.uid));usersView()});
+}
+
+/* ---------- SERVIDOR ---------- */
+const newListId=()=>"l"+Date.now().toString(36)+Math.random().toString(36).slice(2,4);
+async function testList(c){
+  const t0=performance.now(),ms=()=>Math.round(performance.now()-t0)+" ms";
+  if((c.sourceType||"m3u").toLowerCase()==="xtream"){
+    if(!c.baseUrl)return{ok:false,msg:"Falta la dirección del servidor"};
+    const r=await fetch(px(`${normB(c)}/player_api.php?username=${encodeURIComponent(c.username||"")}&password=${encodeURIComponent(c.password||"")}`));
+    const j=await r.json(),u=j.user_info||{};
+    return{ok:u.auth==1||u.status==="Active",msg:`Cuenta ${u.status||"sin estado"} · vence ${u.exp_date?new Date(u.exp_date*1000).toLocaleDateString("es-AR"):"nunca"} · conexiones ${u.active_cons??"?"}/${u.max_connections??"?"} · ${ms()}`};
+  }
+  if(!c.m3uUrl)return{ok:false,msg:"Falta la dirección de la lista"};
+  const r=await fetch(px(c.m3uUrl));if(!r.ok)return{ok:false,msg:"La lista respondió "+r.status};
+  const n=((await r.text()).match(/#EXTINF/g)||[]).length;return{ok:n>0,msg:`${n} canales/ítems · ${ms()}`};
+}
+const showRes=(el,ok,msg)=>{el.innerHTML=`<div class="${ok?"ok":"bad"}">${ok?"✅":"❌"} ${esc(msg)}</div>`};
+async function serverView(openId){
+  const s=await getDoc(doc(db,"settings","server")),d=s.exists()?s.data():{},ex=Array.isArray(d.extraLists)?d.extraLists:[];
+  const F=(f,l,v,ph="")=>`<div><label>${l}</label><input data-f="${f}" value="${esc(v)}" placeholder="${ph}"></div>`;
+  const listForm=(l,i)=>`<details class="lst" data-i="${i}" ${l.id===openId?"open":""}><summary><span class="dot ${l.enabled===false?"":"on"}"></span><b>${esc(l.label||"Lista "+(i+2))}</b>
+    <span class="pill">${(l.sourceType||"xtream").toLowerCase()==="xtream"?"Xtream":"M3U"}</span><span class="pill ${l.enabled===false?"":"okp"}">${l.enabled===false?"Pausada":"Activa"}</span></summary>
+    <div class="lb"><div class="row">${F("label","Nombre de la lista",l.label,"Ej: Deportes premium")}<div><label>Tipo</label><select data-f="type"><option value="xtream">Xtream Codes</option><option value="m3u">Lista M3U</option></select></div></div>
+    <div data-g="m3u">${F("m3u","URL de la lista M3U",l.m3uUrl,"https://…")}</div>
+    <div data-g="xt" class="row">${F("base","Dirección del servidor",l.baseUrl,"http://servidor:puerto")}${F("user","Usuario",l.username)}${F("pass","Contraseña",l.password)}</div>
+    <label class="chk"><input type="checkbox" data-f="en" ${l.enabled===false?"":"checked"}>Lista activa (se muestra en la web)</label>
+    <div class="acts"><button class="btn" data-a="save">Guardar</button><button class="btn s" data-a="test">Probar conexión</button><button class="btn d" data-a="del">Eliminar</button></div><div class="res"></div></div></details>`;
+  $("#main").innerHTML=`<div class="box"><h3>Lista principal</h3><p class="hint">Es la que usan la app Android y la web. Las listas adicionales se suman a esta.</p>
+  <div class="row"><div><label>Tipo</label><select id="st"><option value="m3u">Lista M3U</option><option value="xtream">Xtream Codes</option></select></div>
+  <div><label>Nombre</label><input id="sn" value="${esc(d.serverName||"Pixel IPTV Server")}"></div></div>
+  <div id="g-m3u"><label>URL de la lista M3U</label><input id="m3" value="${esc(d.m3uUrl)}"></div>
+  <div id="g-xt" class="row"><div><label>Xtream: dirección</label><input id="bu" value="${esc(d.baseUrl)}"></div>
+  <div><label>Xtream: usuario</label><input id="xu" value="${esc(d.username)}"></div><div><label>Xtream: contraseña</label><input id="xp" value="${esc(d.password)}"></div></div>
+  <div class="row"><div><label>Conexiones máx.</label><input id="mc" type="number" min="1" value="${d.maxConnections||1}"></div><div></div></div>
+  <label class="chk"><input type="checkbox" id="en" ${d.enabled===false?"":"checked"}>Servidor habilitado</label>
+  <div class="acts"><button class="btn" id="sv">Guardar</button><button class="btn s" id="tm">Probar conexión</button></div><div class="res" id="rm"></div></div>
+  <div class="box"><div class="bh"><h3>Listas adicionales (${ex.length})</h3><button class="btn" id="addl">+ Agregar lista</button></div>
+  <p class="hint">Cada lista puede ser Xtream o M3U. En la web se mezclan con la principal; si dos listas tienen una categoría con el mismo nombre, se distingue con el nombre de la lista. Ocultar, renombrar y poner imagen a categorías sigue funcionando desde «Categorías».</p>
+  ${ex.length?ex.map(listForm).join(""):'<div class="empty">Todavía no agregaste otras listas.</div>'}</div>`;
+  $("#main").insertAdjacentHTML("beforeend",`<div class="box"><h3>¿Tenés listas en la app que no aparecen acá?</h3><p class="hint">«Buscar en Firebase» revisa si la app guardó más listas en tu proyecto y te deja sumarlas a la web con un toque. Si las tenés guardadas solo en el celular, pegalas abajo.</p>
+  <div class="acts"><button class="btn" id="scan">Buscar en Firebase</button></div><div class="res" id="scr"></div>
+  <label style="margin-top:18px">Agregar varias de una vez (una por línea)</label><textarea id="bulk" rows="4" placeholder="Nombre | https://link-de-la-lista.m3u&#10;Nombre | http://servidor:puerto | usuario | contraseña"></textarea>
+  <button class="btn s" id="bulkgo">Agregar estas listas</button></div>`);
+  const saveEx0=async arr=>setDoc(doc(db,"settings","server"),{extraLists:arr,updatedAt:Date.now()},{merge:true});
+  const mk=o=>({id:newListId(),label:o.label||"Lista",sourceType:o.sourceType,baseUrl:o.baseUrl||"",username:o.username||"",password:o.password||"",m3uUrl:o.m3uUrl||"",enabled:true});
+  $("#bulkgo").onclick=async()=>{const n=$("#bulk").value.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(p=>p[1]).map(p=>p.length>=4?mk({label:p[0],sourceType:"xtream",baseUrl:p[1],username:p[2],password:p[3]}):mk({label:p[0],sourceType:"m3u",m3uUrl:p[1]}));
+    if(!n.length)return toast("Escribí al menos una lista: Nombre | link");await saveEx0([...ex,...n]);toast(n.length+" lista(s) agregada(s)");serverView()};
+  $("#scan").onclick=async()=>{const r=$("#scr");r.innerHTML="<div>Buscando…</div>";const seen=new Set([d,...ex].map(x=>(x.baseUrl||"")+(x.username||"")+(x.m3uUrl||""))),found=[];
+    const push=(o,src)=>{if(!o||typeof o!=="object"||!(o.m3uUrl||o.baseUrl||(typeof o.url==="string"&&/m3u|get\.php|player_api/i.test(o.url))))return;
+      const x={label:o.label||o.name||o.serverName||src,sourceType:(o.sourceType||o.type||(o.baseUrl?"xtream":"m3u")).toLowerCase()==="xtream"?"xtream":"m3u",baseUrl:o.baseUrl||"",username:o.username||"",password:o.password||"",m3uUrl:o.m3uUrl||o.url||"",src},k=x.baseUrl+x.username+x.m3uUrl;
+      if(seen.has(k)||!k)return;seen.add(k);found.push(x)};
+    for(const c of ["settings","servers","server_lists","playlists","lists","iptv_servers","sources"]){try{(await getDocs(collection(db,c))).docs.forEach(q=>{const v=q.data();if(c==="settings"&&q.id==="server")return;push(v,c+"/"+q.id);Object.values(v).forEach(y=>Array.isArray(y)?y.forEach(z=>push(z,c+"/"+q.id)):push(y,c+"/"+q.id))})}catch{}}
+    if(!found.length){r.innerHTML='<div>No encontré otras listas en Firebase. Si están guardadas solo en el celular, pegalas en el cuadro de abajo (una por línea).</div>';return}
+    r.innerHTML=found.map((x,i)=>`<div class="lstb"><b>${esc(x.label)}</b><span class="pill">${x.sourceType==="xtream"?"Xtream":"M3U"}</span><small>${esc(x.src)}</small><button class="btn s" style="margin-left:auto" data-add="${i}">Sumar a la web</button></div>`).join("")+(found.length>1?'<div class="acts" style="margin-top:10px"><button class="btn" id="addall">Sumar todas</button></div>':"");
+    r.querySelectorAll("[data-add]").forEach(b=>b.onclick=async()=>{await saveEx0([...ex,mk(found[+b.dataset.add])]);toast("Lista sumada");serverView()});
+    const aa=r.querySelector("#addall");if(aa)aa.onclick=async()=>{await saveEx0([...ex,...found.map(mk)]);toast(found.length+" listas sumadas");serverView()}};
+  $("#st").value=(d.sourceType||"m3u").toLowerCase();
+  const fxm=()=>{const x=$("#st").value==="xtream";$("#g-xt").classList.toggle("hide",!x);$("#g-m3u").classList.toggle("hide",x)};fxm();$("#st").onchange=fxm;
+  const mainCfg=()=>({sourceType:$("#st").value,baseUrl:$("#bu").value.trim(),username:$("#xu").value.trim(),password:$("#xp").value.trim(),m3uUrl:$("#m3").value.trim()});
+  $("#tm").onclick=async()=>{$("#rm").innerHTML="<div>Probando…</div>";try{const r=await testList(mainCfg());showRes($("#rm"),r.ok,r.msg)}catch(e){showRes($("#rm"),false,"No se pudo conectar: "+e.message+" · si es http:// necesitás el proxy")}};
+  $("#sv").onclick=async()=>{await setDoc(doc(db,"settings","server"),{...mainCfg(),enabled:$("#en").checked,updatedAt:Date.now(),maxConnections:+$("#mc").value||1,serverName:$("#sn").value,id:"primary",label:d.label||"Servidor principal"},{merge:true});toast("Guardado · la app lo ve al instante")};
+  const saveEx=async arr=>setDoc(doc(db,"settings","server"),{extraLists:arr,updatedAt:Date.now()},{merge:true});
+  $("#addl").onclick=async()=>{const l={id:newListId(),label:"Lista "+(ex.length+2),sourceType:"xtream",baseUrl:"",username:"",password:"",m3uUrl:"",enabled:true};await saveEx([...ex,l]);serverView(l.id)};
+  document.querySelectorAll(".lst").forEach(el=>{
+    const i=+el.dataset.i,q=f=>el.querySelector(`[data-f="${f}"]`),res=el.querySelector(".res");
+    q("type").value=(ex[i].sourceType||"xtream").toLowerCase();
+    const fl=()=>{const x=q("type").value==="xtream";el.querySelector('[data-g="xt"]').classList.toggle("hide",!x);el.querySelector('[data-g="m3u"]').classList.toggle("hide",x)};fl();q("type").onchange=fl;
+    const read=()=>({id:ex[i].id,label:q("label").value.trim()||"Lista "+(i+2),sourceType:q("type").value,m3uUrl:q("m3u").value.trim(),baseUrl:q("base").value.trim(),username:q("user").value.trim(),password:q("pass").value.trim(),enabled:q("en").checked});
+    el.querySelector('[data-a="save"]').onclick=async()=>{const a=[...ex];a[i]=read();await saveEx(a);toast("Lista guardada");serverView(ex[i].id)};
+    el.querySelector('[data-a="test"]').onclick=async()=>{res.innerHTML="<div>Probando…</div>";try{const r=await testList(read());showRes(res,r.ok,r.msg)}catch(e){showRes(res,false,"No se pudo conectar: "+e.message+" · si es http:// necesitás el proxy")}};
+    el.querySelector('[data-a="del"]').onclick=async()=>{if(!confirm("¿Eliminar la lista «"+(ex[i].label||"")+"»? Los ocultamientos y renombres de sus categorías quedan guardados pero sin efecto."))return;await saveEx(ex.filter((_,k)=>k!==i));toast("Lista eliminada");serverView()};
+  });
+}
+
+/* ---------- MANTENIMIENTO ---------- */
+async function pubView(){
+  const s=await getDoc(doc(db,"settings","public")),d=s.exists()?s.data():{};
+  $("#main").innerHTML=`<div class="box"><h3>Mantenimiento y avisos de la app</h3>
+  <label><input type="checkbox" id="mm" ${d.maintenanceMode?"checked":""}>Activar modo mantenimiento (bloquea la app)</label>
+  <label>Mensaje de mantenimiento</label><textarea id="mg">${esc(d.maintenanceMessage||"")}</textarea>
+  <label>Aviso en la app (vacío = ninguno)</label><input id="an" value="${esc(d.appNotice)}">
+  <label>Contacto de soporte</label><input id="sc" value="${esc(d.supportContact)}">
+  <button class="btn" id="sv">Guardar</button></div>`;
+  $("#sv").onclick=async()=>{await setDoc(doc(db,"settings","public"),{maintenanceMode:$("#mm").checked,maintenanceMessage:$("#mg").value,appNotice:$("#an").value,supportContact:$("#sc").value},{merge:true});toast("Guardado")};
+}
+
+
+/* ---------- DESCARGAS (links que usa el botón «Descargar» de la página) ---------- */
+const DL_DEF="https://github.com/richidesk4-collab/pixel-tv-releases/releases/download/1.10%2C0/1.35.0.apk";
+async function dlView(){
+  let d={};try{const s=await getDoc(doc(db,"public_links","downloads"));if(s.exists())d=s.data()}catch{}
+  const f=(id,l,v,ph,h)=>`<label>${l}</label><input id="${id}" value="${esc(v)}" placeholder="${ph}"><small style="display:block;color:#9aa;margin:.2rem 0 .8rem">${h}</small>`;
+  $("#main").innerHTML=`<div class="box"><h3>Links de descarga de la app</h3>
+  ${f("dla","Android (APK)",d.android||"",DL_DEF,"Link directo al .apk. Vacío = se usa el link original de la página.")}
+  ${f("dlt","Smart TV (APK)",d.tv||"","(vacío = el mismo que Android)","Si es el mismo APK, dejalo vacío.")}
+  ${f("dli","iPhone",d.ios||"","(vacío = guía para instalar la página como app)","Si ponés un link (TestFlight, App Store…), el botón de iPhone abre ese link en vez de la guía.")}
+  ${f("dlp","PC",d.pc||"","(vacío = «Muy pronto»)","Si ponés un link, el botón de PC pasa a descargar.")}
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn" id="dls">Guardar</button><button class="btn s" id="dlr">Volver a los links originales</button></div>
+  <p id="dlm" style="margin-top:.8rem;color:#9aa"></p></div>`;
+  const clean=v=>{v=String(v||"").trim();if(v&&!/^https?:\/\//i.test(v))v="https://"+v;return v};
+  const save=async o=>{
+    const msg=$("#dlm");msg.textContent="Guardando…";
+    try{await setDoc(doc(db,"public_links","downloads"),{...o,updatedAt:Date.now()});
+      try{await setDoc(doc(db,"settings","public"),{downloadLinks:o},{merge:true})}catch{}
+      toast("Guardado");msg.textContent="✅ Listo. La página usa estos links desde la próxima vez que se abra (o al recargar).";
+    }catch(e){msg.innerHTML="⚠ No se pudo guardar ("+esc(e.code||e.message)+"). Falta agregar esta regla en Firestore → Reglas, dentro de <code>match /databases/{database}/documents</code>:<pre style=\"white-space:pre-wrap;background:#0006;padding:.6rem;border-radius:.5rem\">match /public_links/{d} {\n  allow read: if true;\n  allow write: if isAdmin();\n}</pre>y tocar Publicar."}};
+  $("#dls").onclick=()=>save({android:clean($("#dla").value),tv:clean($("#dlt").value),ios:clean($("#dli").value),pc:clean($("#dlp").value)});
+  $("#dlr").onclick=()=>{if(confirm("¿Volver a los links originales?"))save({android:"",tv:"",ios:"",pc:""}).then(dlView)};
+}
+
+/* ---------- AVISOS ---------- */
+async function annView(){
+  const snap=await getDocs(collection(db,"announcements")),list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||0)-(a.date||0));
+  $("#main").innerHTML=`<div class="box"><h3>Nuevo anuncio</h3><label>Título</label><input id="at"><label>Mensaje</label><textarea id="am"></textarea>
+  <div class="row"><div><label>Prioridad</label><select id="ap"><option>NORMAL</option><option>HIGH</option><option>URGENT</option></select></div>
+  <div><label>Al tocar abre</label><select id="al"><option value="">Solo abrir la app</option><option value="live">TV en vivo</option><option value="movies">Películas</option><option value="series">Series</option><option value="favorites">Favoritos</option></select></div></div>
+  <button class="btn" id="mk">Publicar</button></div>
+  <div class="box"><h3>Anuncios (${list.length})</h3>${list.map(a=>`<div class="u"><div><b>${esc(a.title)}</b> <small>${esc(a.priority)} · ${fmt(a.date)}</small><br><small>${esc(a.message)}</small></div>
+  <div class="row" style="flex:0 0 auto"><button class="btn s" data-a="${a.id}">${a.active?"Ocultar":"Mostrar"}</button><button class="btn d" data-x="${a.id}">Borrar</button></div></div>`).join("")}</div>`;
+  $("#mk").onclick=async()=>{if(!$("#at").value.trim())return toast("Falta el título");
+    await setDoc(doc(collection(db,"announcements")),{title:$("#at").value,message:$("#am").value,date:Date.now(),active:true,priority:$("#ap").value,deepLinkTarget:$("#al").value});toast("Publicado");annView()};
+  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{const a=list.find(x=>x.id===b.dataset.a);await setDoc(doc(db,"announcements",a.id),{active:!a.active},{merge:true});annView()});
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(confirm("¿Borrar anuncio?")){await deleteDoc(doc(db,"announcements",b.dataset.x));annView()}});
+}
+</script></body></html>

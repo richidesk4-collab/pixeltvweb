@@ -1,0 +1,22 @@
+# Página web — modo VLC
+
+## 14. Modo VLC (nuevo, versión 7)
+- El navegador **no puede** incluir VLC adentro de una página; lo que hace la página es probar todos los motores que sí puede y, si ninguno anda, pasar a VLC.
+- Orden: reproductor del navegador → hls.js → mpegts.js (TS) → por el proxy → versión alternativa que el admin cargó al canal en la app (`backupUrl`) → **VLC**.
+- Botón **VLC** fijo en la barra superior del reproductor (abre el contenido en VLC cuando quieras).
+- **VLC automático** (en el cartel de error, se recuerda en el dispositivo): en celular / Smart TV con Android o iPhone, si no hay forma de reproducirlo en la página, abre VLC solo a los 4 s (se cancela con Reintentar o Volver). Android va directo a VLC (o a Play Store si no lo tenés); iPhone abre VLC; PC baja un `.m3u`.
+- **Sincronización con la app:** las películas y episodios que el admin importó desde una página web en la app (`web::`) ahora se abren en la página (con botón «Abrir página» por si el sitio no deja incrustarse) y la «versión alternativa» de los canales agregados se usa como respaldo.
+- `sw.js` subió a `pixeltv-v11`: subí `index.html` y `sw.js` juntos.
+
+## 15. Links de descarga editables (nuevo)
+- **Panel admin → «Descargas»:** cambiás los links de **Android (APK)**, **Smart TV**, **iPhone** y **PC**. Vacío = se usa el original (Smart TV usa el de Android; iPhone muestra la guía de instalación; PC dice «Muy pronto»; si ponés link, pasa a descargar).
+- La página los toma sola (botón «Descargar», «Toca aquí» y la descarga desde una invitación de Juntada) y los recuerda en el dispositivo. No hace falta tocar el código ni volver a subir `index.html` cada vez que sale un APK nuevo.
+- **Un paso en Firebase (una sola vez):** Firestore → Reglas → pegá dentro de `match /databases/{database}/documents`:
+```
+match /public_links/{d} {
+  allow read: if true;
+  allow write: if isAdmin();
+}
+```
+  y tocá **Publicar** (ya está en `firestore.rules` de esta carpeta). Sin esa regla el panel te avisa que no pudo guardar.
+- Subí `index.html`, `admin.html` y `sw.js` juntos (`sw.js` pasó a `pixeltv-v12`).
