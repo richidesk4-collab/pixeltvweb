@@ -80,6 +80,26 @@ a{color:#b697ff}
 
 <div id="app" class="hide"><aside id="side"><div class="brand"><img src="icon.png" alt=""><div>Pixel TV<small>Panel de administración</small></div></div><div class="grp">General</div><button class="tab on" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Resumen</span></button><button class="tab" data-t="users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5a6 6 0 013.5 5.5"/></svg><span>Usuarios</span></button><button class="tab" data-t="server"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>Listas de canales</span></button><div class="grp">Contenido</div><button class="tab" data-t="cat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>Categorías</span></button><button class="tab" data-t="ch"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M8 2.5l4 3.5 4-3.5"/></svg><span>Canales extra</span></button><button class="tab" data-t="mv"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 3v18M17 3v18M3 12h18M3 7.5h4M3 16.5h4M17 7.5h4M17 16.5h4"/></svg><span>Películas extra</span></button><button class="tab" data-t="sr"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Series extra</span></button><div class="grp">Sistema</div><button class="tab" data-t="ann"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg><span>Anuncios</span></button><button class="tab" data-t="rep"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><span>Errores de la app</span></button><button class="tab" data-t="dg"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Probar conexión</span></button><button class="tab" data-t="pub"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 005 5L21 13l-8 8-5-5 8-8z"/><path d="M3 21l4-4"/></svg><span>Modo mantenimiento</span></button><button class="tab" data-t="dl"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span>Descargas</span></button><div class="sp"></div><a href="index.html" class="tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg><span>Ver app</span></a><button class="tab" id="out"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M16 8l4 4-4 4M20 12H9"/></svg><span>Salir</span></button></aside><div id="content"><div id="top"><h1 id="ptitle"></h1><p id="psub"></p></div><main id="main"></main></div></div><div id="toast"></div>
 
+<script>
+/* Al ocultar una categoría (o guardar/borrar cualquier cosa) la pantalla se vuelve a dibujar, pero ya NO te manda arriba:
+   se mantiene la altura y la posición donde estabas. Al cambiar de menú sí empieza desde arriba. */
+(function(){
+var m=document.getElementById("main");if(!m)return;
+var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");if(!d||!d.set)return;
+var y=0,tm=0,fresh=true,active=false;
+function Y(){return window.pageYOffset||document.documentElement.scrollTop||0}
+function back(){if(y>0){window.scrollTo(0,y);requestAnimationFrame(function(){window.scrollTo(0,y)})}}
+function release(){m.style.minHeight="";active=false}
+Object.defineProperty(m,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(v){
+  var ph=/Cargando|Probando|Buscando/.test(v)&&String(v).length<220;
+  if(!active){y=fresh?0:Y();if(!fresh)m.style.minHeight=m.offsetHeight+"px";active=true}
+  d.set.call(this,v);back();
+  clearTimeout(tm);
+  if(ph)tm=setTimeout(release,25000);else{fresh=false;tm=setTimeout(release,700)}
+}});
+window.__admFresh=function(){fresh=true;y=0;clearTimeout(tm);release()};
+})();
+</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -111,7 +131,7 @@ onAuthStateChanged(auth,async u=>{
 document.querySelectorAll(".tab[data-t]").forEach(t=>t.onclick=()=>{tab=t.dataset.t;document.querySelectorAll(".tab[data-t]").forEach(x=>x.classList.toggle("on",x===t));show()});
 const TIPS={dl:"Cambiá acá los links de descarga de la app (Android, Smart TV, iPhone y PC). La página los toma sola: no hace falta tocar el código.",home:"Un vistazo rápido: cuántos usuarios hay, qué listas están conectadas y cómo anda la app.",users:"Acá creás las cuentas de tus clientes: usuario, contraseña y cuándo vencen. Con «+30 días» renovás en un toque.",server:"Acá cargás las LISTAS de canales, películas y series (tu servicio IPTV). La principal es la que usa la app; las adicionales se suman en la web.",cat:"Ordená cómo se ven las categorías: cambiales el nombre, ponele una imagen o escondelas. Elegí arriba si son de TV, Películas o Series.",ch:"Canales sueltos que agregás vos (link directo o YouTube), aparte de tus listas.",mv:"Películas sueltas que subís vos con su link, aparte de tus listas.",sr:"Series sueltas con sus episodios, aparte de tus listas.",ann:"Mensajes que les aparecen a todos los usuarios en la app (novedades, avisos de corte, etc.).",rep:"Arriba: contenido que los usuarios reportaron como «no funciona» (botón Reportar). Abajo: errores técnicos de la app. Si está vacío, todo va bien.",dg:"Tocá «Probar todo»: revisa Firebase, el proxy y tu lista, y te dice qué está fallando.",pub:"Pausá toda la app con el modo mantenimiento y dejá un mensaje, o poné un aviso fijo y tu contacto de soporte."};
 const goTab=t=>document.querySelector(`.tab[data-t="${t}"]`)?.click();
-const show=()=>{const t=document.querySelector(".tab[data-t].on");$("#ptitle").textContent=t?t.textContent.trim():"";$("#psub").textContent=TIPS[tab]||"";scrollTo(0,0);return show_()};const show_=()=>({home:homeView,rep:repView,dg:dgView,cat:catView,ch:chView,mv:mvView,sr:srView,users:usersView,server:serverView,pub:pubView,dl:dlView,ann:annView}[tab])();
+const show=()=>{const t=document.querySelector(".tab[data-t].on");$("#ptitle").textContent=t?t.textContent.trim():"";$("#psub").textContent=TIPS[tab]||"";window.__admFresh&&window.__admFresh();scrollTo(0,0);return show_()};const show_=()=>({home:homeView,rep:repView,dg:dgView,cat:catView,ch:chView,mv:mvView,sr:srView,users:usersView,server:serverView,pub:pubView,dl:dlView,ann:annView}[tab])();
 
 
 const px=u=>PROXY&&/^http:/i.test(u)?PROXY+encodeURIComponent(u):u;

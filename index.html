@@ -22,7 +22,7 @@ var ok=function(){try{localStorage.setItem("pixeltv_boot",JSON.stringify({t:Date
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Outfit","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 #ltst{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:70;max-width:90vw;padding:.7rem 1.1rem;border-radius:.8rem;background:#3a1020;border:1px solid #ff7b9c66;color:#ffd5df;font-size:.9rem;display:none}#ltst.on{display:block}#ltst.ok{background:#12351f;border-color:#5be38f66;color:#d6ffe6}
-#boot{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#070B18;transition:opacity .3s}#boot.out{opacity:0}#boot{overflow:hidden}
+#boot{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#070B18;transition:opacity .3s,transform .38s cubic-bezier(.4,0,.2,1)}#boot.out{opacity:0}#boot.up{transform:translateY(-100%)}#boot{overflow:hidden}
 #boot .bwrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
 #boot #bp{width:min(36vw,11.5rem);height:min(36vw,11.5rem);opacity:0;filter:drop-shadow(0 0 22px #b02cff88)}
 #boot .bw{position:relative;width:min(72vw,23rem);aspect-ratio:889/198}
@@ -116,6 +116,16 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 #epg{position:absolute;left:1rem;top:calc(5.4rem + env(safe-area-inset-top));z-index:3;max-width:min(34rem,90vw);padding:.9rem 1.1rem;border-radius:1rem;background:#070B18dd;border:1px solid #7624F566;backdrop-filter:blur(8px);transition:opacity .5s}
 #epg small{color:#FFC857;letter-spacing:.12em;font-weight:700}#epg div{margin-top:.15rem}#epg .pb{height:4px;border-radius:2px;background:#ffffff22;margin-top:.5rem}#epg .pb i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#7624F5,#A020FF)}
 #chm{flex:1;overflow:auto;padding:.8rem}#chm p{margin:.3rem 0;font-size:.95rem}#chm b{color:#a98bff}
+/* botones para bajar/subir (Smart TV con control o puntero, PC y celular) */
+#col{position:relative}
+#cbar{display:flex;gap:.4rem;margin-top:.5rem;flex:none}
+.sdn{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem .3rem;border:1px solid #9a6bff;border-radius:.8rem;background:linear-gradient(180deg,#5b21d6,#7624F5);color:#fff;font-size:1.1rem;font-weight:700;line-height:1;transition:.2s;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.sdn:hover,.sdn:focus{border-color:#fff;box-shadow:0 0 18px #a98bffaa;transform:scale(1.05);outline:none}
+.sdn.off{opacity:.35}.sdn.nos,#cbar.nos,#mbar.nos{display:none}
+#mbar{position:absolute;right:.9rem;bottom:1.2rem;z-index:12;display:flex;flex-direction:column;gap:.55rem}
+#mbar .sdn{flex:none;width:3.5rem;height:3.5rem;padding:0;border-radius:50%;font-size:1.35rem;box-shadow:0 8px 24px #000a}
+@media(min-width:901px){#main{padding-right:5.4rem}}
+@media(max-width:900px){#cbar{display:none}#mbar{position:fixed;right:.7rem;bottom:calc(5.8rem + var(--nl))}#mbar .sdn{width:2.8rem;height:2.8rem;font-size:1.1rem}}
 /* celular / tablet */
 @media(max-width:900px){
  html{font-size:14px}body{overflow:auto}
@@ -469,6 +479,17 @@ function gesture(e){
   if(performance.now()-t0>700)skipped=true;      // un toque / OK del control saltea la intro cuando ya no hace falta esperar
 }
 ["pointerdown","keydown","touchend"].forEach(function(n){document.addEventListener(n,gesture,true)});
+/* bajar con el scroll (mouse/trackpad), deslizar el dedo hacia arriba o flecha abajo del control = pasar la intro, igual en PC, celular y Smart TV */
+function scrollSkip(){
+  if(ended||skipped||performance.now()-t0<250)return;
+  skipped=true;api.scrolled=true;blocked=false;hintOn(false);
+}
+var ty=null;
+document.addEventListener("wheel",function(e){if(e.deltaY>0)scrollSkip()},{capture:true,passive:true});
+document.addEventListener("touchstart",function(e){ty=e.touches&&e.touches[0]?e.touches[0].clientY:null},{capture:true,passive:true});
+document.addEventListener("touchmove",function(e){if(ty===null||!e.touches||!e.touches[0])return;if(ty-e.touches[0].clientY>18){ty=null;scrollSkip()}},{capture:true,passive:true});
+document.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="PageDown"||e.key==="End"||e.key===" "||e.keyCode===40||e.keyCode===34)scrollSkip()},true);
+document.addEventListener("scroll",function(){scrollSkip()},{capture:true,passive:true});
 btn.addEventListener("click",function(){
   muted=!muted;btn.textContent=muted?"🔇":"🔊";try{localStorage.setItem("pixeltv_intro_mute",muted?"1":"0")}catch(e){}
   if(muted){hintOn(false);blocked=false;if(ctx&&ctx.suspend)ctx.suspend().catch(function(){})}
@@ -490,7 +511,7 @@ function begin(){
   })();
 }
 icon.onload=function(){iconOk=true;begin()};icon.onerror=begin;icon.src="icon.png";setTimeout(begin,1500);
-window.PXINTRO={left:function(){return(ended||skipped)?0:Math.max(0,MIN-(performance.now()-t0))},
+var api=window.PXINTRO={scrolled:false,left:function(){return(ended||skipped)?0:Math.max(0,MIN-(performance.now()-t0))},
   stop:function(){ended=true;cancelAnimationFrame(raf);hintOn(false);setTimeout(function(){try{ctx&&ctx.close&&ctx.close()}catch(e){}},2500)}};
 })();
 </script>
@@ -519,7 +540,7 @@ window.PXINTRO={left:function(){return(ended||skipped)?0:Math.max(0,MIN-(perform
 <div id="ivnote"></div><div id="inve"></div><button class="tab fx" id="invl">Ya tengo cuenta de Pixel TV</button></div>
 
 <div id="app" class="hide">
- <aside id="side"><img class="logo" src="logo.png" alt="PixelTV"><nav id="cats"></nav><div id="modes"></div></aside>
+ <aside id="side"><img class="logo" src="logo.png" alt="PixelTV"><nav id="cats"></nav><div id="cbar"><button type="button" class="sdn fx" data-t="cats" data-d="-1" aria-label="Subir en categorías">▲</button><button type="button" class="sdn fx" data-t="cats" data-d="1" aria-label="Bajar en categorías">▼ Bajar</button></div><div id="modes"></div></aside>
  <section id="col">
   <div id="top"><input id="q" class="hide" placeholder="Buscar canales, películas, series…">
    <button class="dlb fx" id="bdl" title="Descargar la app"></button><button class="ib fx" id="bs" title="Buscar"></button><button class="ib fx" id="beg" title="Guía de programación"></button><i class="vl"></i>
@@ -527,6 +548,7 @@ window.PXINTRO={left:function(){return(ended||skipped)?0:Math.max(0,MIN-(perform
     <div id="menu" class="hide"><button class="fx" id="mpf">Mi perfil</button><button class="fx" id="mam">Modo ambiente</button><a id="adm" class="fx hide" href="admin.html">Panel de administración</a><button class="fx" id="mlk">➕ Agregar por link</button><button class="fx" id="mfy">🎉 Juntada</button><button class="fx" id="out">Cerrar sesión</button></div></div>
    <span id="clk"></span></div>
   <div id="main"></div>
+  <div id="mbar"><button type="button" class="sdn fx" data-t="main" data-d="-1" aria-label="Subir">▲</button><button type="button" class="sdn fx" data-t="main" data-d="1" aria-label="Bajar">▼</button></div>
  </section>
 </div>
 
@@ -1945,7 +1967,7 @@ document.querySelectorAll("#mlty .tab").forEach(b=>b.onclick=()=>mlType(b.datase
 $("#mls").onclick=mlAdd;$("#mlx").onclick=mlClose;$("#mlk").onclick=mlOpen;
 
 /* ====== arranque ====== */
-const hideBoot=()=>{const b=$("#boot");if(!b||b._h)return;b._h=1;const go=()=>{b.classList.add("out");setTimeout(()=>b.remove(),320);window.PXINTRO&&window.PXINTRO.stop()},w=window.PXINTRO?window.PXINTRO.left():0;
+const hideBoot=()=>{const b=$("#boot");if(!b||b._h)return;b._h=1;const go=()=>{if(window.PXINTRO&&window.PXINTRO.scrolled)b.classList.add("up");b.classList.add("out");setTimeout(()=>b.remove(),420);window.PXINTRO&&window.PXINTRO.stop()},w=window.PXINTRO?window.PXINTRO.left():0;
   if(w>0){const tm=setInterval(()=>{if(!window.PXINTRO.left()){clearInterval(tm);go()}},100)}else go()};
 let ivDone=false;
 const showLogin=()=>{$("#app").classList.add("hide");$("#login").classList.toggle("hide",!!JC&&!wantLogin);$("#inv").classList.toggle("hide",!JC||wantLogin);if(JC&&!wantLogin&&!ivDone){ivDone=true;ivInit()}hideBoot()};
@@ -2000,4 +2022,39 @@ onAuthStateChanged(auth,u=>{authChange(u);if(u)loadDl()});
 /* si nunca hubo sesión en este dispositivo, mostrar el login al instante (sin esperar a Firebase) */
 try{if(!localStorage.getItem("pixeltv_in"))showLogin()}catch{}
 setTimeout(()=>{if($("#boot")&&!bootUid)showLogin()},8000);
-</script></body></html>
+</script><script>
+/* Botones ▲ ▼ de categorías y de la pantalla de canales/películas/series.
+   Con el puntero (mouse, control con puntero de Smart TV) basta con pasar el puntero por encima y baja solo; al clic baja una pantalla.
+   Con el dedo: toque = una pantalla, mantener = baja continuo. Con el control remoto: se enfocan con las flechas y OK baja. */
+(function(){
+var $=function(s){return document.querySelector(s)},mob=function(){return matchMedia("(max-width:900px)").matches};
+function tgt(t){return t==="cats"?$("#cats"):(mob()?null:$("#main"))}
+function info(t){var e=tgt(t);if(e)return{top:e.scrollTop,max:e.scrollHeight-e.clientHeight,h:e.clientHeight};
+  var d=document.documentElement;return{top:window.pageYOffset||d.scrollTop||0,max:d.scrollHeight-window.innerHeight,h:window.innerHeight}}
+function by(t,dy){var e=tgt(t);if(e)e.scrollTop+=dy;else window.scrollBy(0,dy)}
+function more(t){var m=$("#main");if(t==="main"&&m&&m._next){var n=Date.now();if(!more.t||n-more.t>600){more.t=n;try{m._next()}catch(e){}}}}
+var run=0,raf=0,held=0;
+function stop(){run=0;cancelAnimationFrame(raf)}
+function go(t,d){stop();run=1;var last=performance.now();
+  (function f(now){if(!run)return;var dt=Math.min(50,now-last);last=now;var i=info(t);
+    if(d>0&&i.top>=i.max-2)more(t);else if(!(d<0&&i.top<=0))by(t,d*dt*.9);
+    raf=requestAnimationFrame(f)})(last)}
+function step(t,d){stop();var i=info(t);if(d>0&&i.top>=i.max-4){more(t);return}
+  var tot=d*i.h*.8,N=8,n=0;(function f(){by(t,tot/N);if(++n<N)requestAnimationFrame(f)})()}
+function upd(){
+  ["cats","main"].forEach(function(t){var i=info(t),box=t==="cats"?$("#cbar"):$("#mbar");if(!box)return;
+    var m=$("#main"),can=i.max>4||(t==="main"&&m&&m._next);box.classList.toggle("nos",!can);
+    box.querySelectorAll(".sdn").forEach(function(b){var d=+b.dataset.d;b.classList.toggle("off",d<0?i.top<=2:(i.top>=i.max-2&&!(t==="main"&&m&&m._next)))})})}
+document.querySelectorAll(".sdn").forEach(function(b){
+  var t=b.dataset.t,d=+b.dataset.d,tm=0;
+  b.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")go(t,d)});
+  b.addEventListener("pointerleave",stop);b.addEventListener("pointercancel",function(){clearTimeout(tm);stop()});
+  b.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;held=0;clearTimeout(tm);tm=setTimeout(function(){held=1;go(t,d)},280)});
+  b.addEventListener("pointerup",function(e){clearTimeout(tm);if(e.pointerType!=="mouse")stop()});
+  b.addEventListener("click",function(e){e.preventDefault();if(held){held=0;return}step(t,d)});
+  b.addEventListener("contextmenu",function(e){e.preventDefault()});
+});
+document.addEventListener("scroll",upd,{capture:true,passive:true});window.addEventListener("resize",upd);setInterval(upd,500);upd();
+})();
+</script>
+</body></html>
