@@ -31,4 +31,4 @@ match /public_links/{d} {
 ## 17. Proxy casero (nuevo)
 - `PROXY` (en `index.html` y `admin.html`) apunta ahora al proxy que corre en tu compu (túnel trycloudflare). Sale con tu IP de casa, para evitar el 403 del servidor IPTV a las IP de Cloudflare.
 - Si cerrás y volvés a abrir `iniciar-tunel.bat`, la dirección cambia: hay que actualizarla en los dos archivos. `worker.js` queda como respaldo.
-- `sw.js` pasó a `pixeltv-v14`: subí `index.html`, `admin.html` y `sw.js` juntos.
+- `sw.js` pasó a `pixeltv-v15`: subí `index.html`, `admin.html` y `sw.js` juntos.
