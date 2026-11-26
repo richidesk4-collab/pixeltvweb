@@ -481,7 +481,7 @@ html.lite .card,html.lite .banner{animation:none!important}
   <small class="mdn">Si ya agregaste una serie con ese mismo nombre, los episodios se suman a esa serie.</small></div>
  <div class="mdg"><div><label>Imagen (opcional)</label><input id="mli" placeholder="https://…/portada.jpg" autocomplete="off"></div><div><label>Categoría (opcional)</label><input id="mlc" maxlength="40" placeholder="Mis canales" autocomplete="off"></div></div>
  <label>Tipo de link</label><select id="mlk2"><option value="auto">Automático</option><option value="direct">Video directo (.m3u8, .mp4, .mkv…)</option><option value="page">Página web</option></select>
- <p class="mdn">Los links <b>directos</b> de video (.m3u8, .mp4, .mkv, .ts) y los de YouTube se reproducen en el reproductor de Pixel TV, <b>sin las publicidades de ninguna página</b>. Si pegás una <b>página web</b>, Pixel TV intenta sacar el video de esa página y lo reproduce en su propio reproductor, sin mostrar la página. Si la página esconde el video (o lo protege), se abre la página tal cual y sus anuncios no se pueden quitar: en ese caso conviene pegar el link directo del video.</p>
+ <p class="mdn">Los links <b>directos</b> de video (.m3u8, .mp4, .mkv, .ts) y los de YouTube se reproducen en el reproductor de Pixel TV, <b>sin las publicidades de ninguna página</b>. Si pegás una <b>página web</b>, Pixel TV intenta sacar el video de esa página y lo reproduce en su propio reproductor, sin mostrar la página. Si la página esconde el video o lo protege, avisa y conviene pegar el link directo del video.</p>
  <div class="mdr"><button class="btn fx" id="mls">Agregar</button></div><p class="mdm" id="mlm"></p>
  <h3>Mis links</h3><div id="mll"></div>
 </div></div>
@@ -1113,6 +1113,13 @@ function stop(){
 const vlcAuto=v=>{try{if(v===undefined)return localStorage.getItem("pixeltv_vlc")!=="0";localStorage.setItem("pixeltv_vlc",v?"1":"0")}catch{return true}};
 /* Link de una página web: se busca el video dentro de la página y se reproduce en el reproductor propio (sin mostrar la página) */
 async function resolvePage(u,d=0){
+  if(d===0&&PROXY){   /* el proxy casero abre la página (con su iframe, JS empaquetado, Referer…) y devuelve el video real */
+    const ac=new AbortController(),t=setTimeout(()=>ac.abort(),32000);
+    try{const r=await fetch(PROXY+encodeURIComponent(u)+"&resolve=1",{signal:ac.signal});if(r.ok){const j=await r.json();if(j&&j.url)return{url:j.url,ref:j.ref||u}}}catch{}finally{clearTimeout(t)}
+  }
+  return resolveClient(u,d);
+}
+async function resolveClient(u,d=0){
   if(d>2)return"";
   const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);let h="";
   try{const r=await fetch(pxf(u),{signal:ac.signal});if(!r.ok)return"";h=(await r.text()).slice(0,1500000)}catch{return""}finally{clearTimeout(t)}
@@ -1120,16 +1127,18 @@ async function resolvePage(u,d=0){
   const abs=x=>{try{return new URL(x,u).href}catch{return""}},c=[];
   for(const m of h.matchAll(/["'(=\s]((?:https?:)?\/\/[^"'\s<>\\)]+?\.(?:m3u8|mp4|webm)(?:\?[^"'\s<>\\)]*)?)/gi))c.push(m[1].startsWith("//")?"https:"+m[1]:m[1]);
   for(const m of h.matchAll(/(?:src|file|source|url|hls)["']?\s*[:=]\s*["']([^"']+?\.(?:m3u8|mp4|webm)(?:\?[^"']*)?)["']/gi)){const a=abs(m[1]);if(a)c.push(a)}
-  const v=c.find(x=>/\.m3u8/i.test(x))||c[0];if(v)return v;
-  for(const m of [...h.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].slice(0,3)){const a=abs(m[1]);if(!/^https?:/i.test(a))continue;const r=await resolvePage(a,d+1);if(r)return r}
+  const v=c.find(x=>/\.m3u8/i.test(x))||c[0];if(v)return{url:v,ref:u};
+  for(const m of [...h.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].slice(0,3)){const a=abs(m[1]);if(!/^https?:/i.test(a))continue;const r=await resolveClient(a,d+1);if(r)return r}
   return"";
 }
 function play(i){
-  if(i&&/^webs::/i.test(i.url||"")&&!i._res){
-    const raw=String(i.url).replace(/^webs::\s*/i,"");quiet(2500);stop();cur=i;
+  if(i&&/^webs?::/i.test(i.url||"")&&!i._res&&!/youtube\.com\/embed/i.test(i.url)){
+    const raw=String(i.url).replace(/^webs?::\s*/i,"");quiet(2500);stop();cur=i;
     PL.style.display="block";document.documentElement.classList.add("lock");sync();PL.classList.remove("err","pz","emb");PL.classList.add("wait","on");showUI();fx3d($("#nm"),i.name);setMsg("Buscando el video de la página…");
     resolvePage(raw).then(v=>{if(cur!==i||PL.style.display!=="block")return;
-      if(v){gt("✅ Video encontrado",true);play({...i,url:v,_res:1})}else{gt("No encontré un video directo en esa página: se abre la página.",false);play({...i,url:"web::"+raw,_res:1})}});
+      if(v)play({...i,url:v.url,ref:v.ref||raw,_res:1});
+      else{PL.classList.remove("wait");setMsg("No pude sacar el video de esa página (la protege o lo esconde). Probá con el link directo del video (.m3u8 / .mp4).<br><button class=\"kc\" id=\"rty\">↻ Reintentar</button><button class=\"kc\" id=\"rpe\">⚠ Reportar que no funciona</button><button class=\"kc\" id=\"opg\">Abrir la página</button>",1);
+        $("#rty").onclick=()=>play(i);$("#rpe").onclick=()=>rptOpen(i,"No se encontró el video en la página "+raw);$("#opg").onclick=()=>window.open(raw,"_blank","noopener")}});
     return}
   if(i&&/^webs?::/i.test(i.url||"")){i=Object.assign({},i,{embed:String(i.url).replace(/^webs?::\s*/i,""),webPage:1,sb:/^webs::/i.test(i.url)?1:0,url:""})}   /* película/episodio importado en la app desde una página web */
   quiet(2500);stop();cur=i;if(i&&i.kind==="LIVE")pushRecent(i);updFav(i);if(i.kind!=="LIVE"&&i.url)tm=setInterval(saveProg,15000);
@@ -1150,16 +1159,18 @@ function play(i){
     if(m){const ex=m[2].toLowerCase(),alts=[];if(ex!=="m3u8")alts.push(m[1]+".m3u8");if(ex!=="mp4")alts.push(m[1]+".mp4");
       const noMkv=!V.canPlayType("video/x-matroska");   // Safari / Firefox no leen .mkv: se prueba primero otro formato
       srcs=((isIOS&&/^(mkv|avi|wmv|flv|mpg|mpeg|ts|3gp)$/.test(ex))||(noMkv&&ex==="mkv"))?[...alts,i.url]:[i.url,...alts]}}
-  if(i.backup&&!srcs.includes(i.backup))srcs=[...srcs,i.backup];   /* «Versión alternativa» que el admin puso al canal en la app */
-  const A=[],add=(raw,m)=>{A.push([raw,m,0]);if(PROXY&&location.protocol==="https:"&&/^https:/i.test(raw)&&(m==="hlsjs"||m==="ts"))A.push([raw,m,1]);if(PROXY2&&location.protocol==="https:"&&m!=="native")A.push([raw,m,2])};   // https sin CORS: se reintenta por el proxy
+  if(i.backup&&!srcs.includes(i.backup))srcs=[...srcs,i.backup];
+  const rf=u=>i.ref&&PROXY&&u.startsWith(PROXY)?u+"&ref="+encodeURIComponent(i.ref):u;   /* video sacado de una página: el proxy lo pide con esa página como Referer */   /* «Versión alternativa» que el admin puso al canal en la app */
+  const viaPx=!!(i.ref&&PROXY&&location.protocol==="https:");   /* video de una página: nunca directo, siempre por el proxy con su Referer */
+  const A=[],add=(raw,m)=>{if(viaPx){A.push([raw,m,1]);return}A.push([raw,m,0]);if(PROXY&&location.protocol==="https:"&&/^https:/i.test(raw)&&(m==="hlsjs"||m==="ts"))A.push([raw,m,1]);if(PROXY2&&location.protocol==="https:"&&m!=="native")A.push([raw,m,2])};   // https sin CORS: se reintenta por el proxy
   for(const raw of srcs){
     if(/\.m3u8(\?|$)/i.test(raw))(isIOS?["native","hlsjs"]:["hlsjs","native"]).forEach(m=>{if(m==="hlsjs"?hlsOk:nat)add(raw,m)});
     else if(live&&!/\.(mp4|mkv|avi|mov|webm|m4v)(\?|$)/i.test(raw)){
       if(canTs)add(raw,"ts");else A.push([raw,"native",0]);
       if(!/\.(ts|php)(\?|$)/i.test(raw)&&hlsOk)add(raw,"hlsjs");   // dirección sin extensión (lista M3U): puede ser HLS
     }
-    else A.push([raw,"native",0])}
-  if(!A.length)A.push([i.url,"native",0]);
+    else{if(viaPx)A.push([raw,"native",1]);else A.push([raw,"native",0])}}
+  if(!A.length)A.push([i.url,"native",viaPx?1:0]);
   if(PROXY2&&location.protocol==="https:")A.filter(a=>a[1]==="native"&&a[2]===0).forEach(a=>A.push([a[0],"native",2]));
   let n=0,tt=null,rs=false,ok=false,dead=false,bump=()=>{},tsRe=0,tsLast=0;const why=[];
   if(i.resume>5000)V.addEventListener("loadedmetadata",()=>{V.currentTime=i.resume/1000},{once:true});
@@ -1186,7 +1197,7 @@ function play(i){
   const diag=async msg=>{
     const ext=((String(i.url).split("?")[0].match(/\.(\w{2,4})$/)||[])[1]||"").toLowerCase(),t0=performance.now(),ac=new AbortController(),tk=setTimeout(()=>ac.abort(),15000);
     try{
-      const r=await fetch(px(i.url),{headers:{Range:"bytes=0-393215"},signal:ac.signal}),ms=Math.round(performance.now()-t0),up=r.headers.get("X-Upstream-Status"),ct=r.headers.get("content-type")||"",ar=r.headers.get("accept-ranges"),cr=r.headers.get("content-range");
+      const r=await fetch(rf(i.ref?pxf(i.url):px(i.url)),{headers:{Range:"bytes=0-393215"},signal:ac.signal}),ms=Math.round(performance.now()-t0),up=r.headers.get("X-Upstream-Status"),ct=r.headers.get("content-type")||"",ar=r.headers.get("accept-ranges"),cr=r.headers.get("content-range");
       if(!r.ok){r.body&&r.body.cancel();clearTimeout(tk);let x;
         if((r.status===403||r.status===401)&&!up)x=" · HTTP "+r.status+": el proxy de Cloudflare es una versión vieja o este dominio no está en ALLOWED de worker.js.";
         else if(r.status===403||r.status===401){setMsg(esc(msg+" · HTTP "+r.status+": el servidor IPTV rechazó el pedido. Revisando la cuenta…"),1);x=" · HTTP "+r.status+"."+await why403()}
@@ -1229,7 +1240,7 @@ function play(i){
   V.onplaying=()=>{ok=true;clearTimeout(tt);PL.classList.remove("wait");setMsg("")};V.onloadedmetadata=()=>clearTimeout(tt);V.onloadstart=V.onprogress=V.ondurationchange=V.onloadeddata=V.oncanplay=()=>bump();
   V.onerror=()=>fail("Reproductor: "+(V.error&&V.error.message||"formato no compatible"));
   function run(){
-    const [raw,m,fp]=A[n],url=fp===2?PROXY2+encodeURIComponent(raw):fp?pxf(raw):px(raw),sfx=fp===2?" [proxy 2]":fp?" [proxy]":"";setMsg("Cargando…");ok=false;const lim=(live||n===0)?40000:20000,t00=performance.now(),to=()=>fail("sin respuesta en "+lim/1000+" s ("+m+")"+sfx);tt=setTimeout(to,lim);bump=()=>{if(!ok&&!dead&&!rs&&performance.now()-t00<120000){clearTimeout(tt);tt=setTimeout(to,lim)}};   /* el reloj se renueva mientras lleguen datos: ya no corta justo antes de arrancar */
+    const [raw,m,fp]=A[n],url=rf(fp===2?PROXY2+encodeURIComponent(raw):fp?pxf(raw):px(raw)),sfx=fp===2?" [proxy 2]":fp?" [proxy]":"";setMsg("Cargando…");ok=false;const lim=(live||n===0)?40000:20000,t00=performance.now(),to=()=>fail("sin respuesta en "+lim/1000+" s ("+m+")"+sfx);tt=setTimeout(to,lim);bump=()=>{if(!ok&&!dead&&!rs&&performance.now()-t00<120000){clearTimeout(tt);tt=setTimeout(to,lim)}};   /* el reloj se renueva mientras lleguen datos: ya no corta justo antes de arrancar */
     if(m==="hlsjs"){hls=new Hls({lowLatencyMode:false,liveSyncDurationCount:5,liveMaxLatencyDurationCount:12,maxLiveSyncPlaybackRate:1,enableWorker:true,manifestLoadingTimeOut:15000,manifestLoadingMaxRetry:2,levelLoadingTimeOut:15000,levelLoadingMaxRetry:2,fragLoadingTimeOut:30000,fragLoadingMaxRetry:3,backBufferLength:30,maxBufferLength:40,maxMaxBufferLength:60,maxBufferSize:40*1000*1000});["MANIFEST_LOADED","LEVEL_LOADED","FRAG_LOADED"].forEach(e=>hls.on(Hls.Events[e],()=>bump()));hls.loadSource(url);hls.attachMedia(V);hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fail("HLS: "+d.details+(d.response?" ("+d.response.code+")":"")+sfx)});tryPlay()}
     else if(m==="ts"){mp=mpegts.createPlayer({type:"mpegts",isLive:true,url},{enableWorker:true,enableStashBuffer:true,stashInitialSize:1024*1024,lazyLoad:false,autoCleanupSourceBuffer:true,autoCleanupMaxBackwardDuration:30,autoCleanupMinBackwardDuration:15,liveBufferLatencyChasing:false});mp.attachMediaElement(V);mp.on(mpegts.Events.MEDIA_INFO,()=>bump());mp.on(mpegts.Events.STATISTICS_INFO,()=>bump());mp.on(mpegts.Events.ERROR,(t,d,info)=>{if(ok&&mp&&(Date.now()-tsLast>60000?(tsRe=0,1):tsRe<4)){tsRe++;tsLast=Date.now();try{mp.unload();mp.load();Promise.resolve(mp.play()).catch(()=>{});return}catch{}}fail("TS: "+d+(info&&info.code?" ("+info.code+")":"")+sfx)});mp.load();   /* si el canal ya andaba y se corta, reconecta solo antes de mostrar error */Promise.resolve(mp.play()).catch(()=>{})}
     else{V.src=url;tryPlay()}

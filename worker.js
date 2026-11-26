@@ -22,7 +22,7 @@ const UAS = [
 const REJECT = new Set([401, 403, 406, 458]);
 const WAIT_MS = 25000;                 // un canal / película puede tardar en empezar; la app espera lo mismo
 
-async function pedir(target, range, method) {
+async function pedir(target, range, method, refUrl) {
   let ultimo = null;
   for (const ua of UAS) {
     const ac = new AbortController();
@@ -30,7 +30,7 @@ async function pedir(target, range, method) {
     try {
       const r = await fetch(target, {
         method: method || "GET",
-        headers: { "User-Agent": ua, "Accept": "*/*", ...(range ? { Range: range } : {}) },
+        headers: { "User-Agent": ua, "Accept": "*/*", ...(range ? { Range: range } : {}), ...(refUrl ? { Referer: refUrl, Origin: new URL(refUrl).origin } : {}) },
         redirect: "follow", signal: ac.signal,
       });
       clearTimeout(t);
@@ -89,7 +89,8 @@ export default {
     if (self.searchParams.get("diag")) {
       return new Response(JSON.stringify(await diagnose(target)), { headers: { ...cors, "Content-Type": "application/json" } });
     }
-    const { r: up, ua, fail } = await pedir(target, req.headers.get("Range"), req.method === "HEAD" ? "HEAD" : "GET");
+    let refUrl = self.searchParams.get("ref") || ""; if (!/^https?:\/\//i.test(refUrl)) refUrl = "";   // video sacado de una página: se pide con esa página como Referer
+    const { r: up, ua, fail } = await pedir(target, req.headers.get("Range"), req.method === "HEAD" ? "HEAD" : "GET", refUrl);
     if (fail) {
       return new Response("El servidor IPTV rechazó el pedido (" + fail.status + ")" + (fail.err ? ": " + fail.err : ""), {
         status: fail.status, headers: { ...cors, "X-Upstream-Status": String(fail.status), "X-Proxy-UA": "ninguna funcionó" } });
@@ -102,7 +103,7 @@ export default {
     for (const k of ["content-range", "accept-ranges", "content-length"]) if (up.headers.get(k)) h.set(k, up.headers.get(k));
 
     if (req.method !== "HEAD" && (/\.m3u8/i.test(target) || /\.m3u8/i.test(up.url || "") || /mpegurl/i.test(ct))) {
-      const wrap = u => self.origin + "/?u=" + encodeURIComponent(new URL(u, up.url).href);
+      const wrap = u => self.origin + "/?u=" + encodeURIComponent(new URL(u, up.url).href) + (refUrl ? "&ref=" + encodeURIComponent(refUrl) : "");
       const txt = (await up.text()).split("\n").map(l => {
         const t = l.trim();
         if (!t) return l;

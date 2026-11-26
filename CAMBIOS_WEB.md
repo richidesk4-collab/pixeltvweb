@@ -37,3 +37,10 @@ match /public_links/{d} {
 - **Cartel "No se pudo reproducir" justo antes de arrancar:** el reloj de espera ahora se renueva mientras lleguen datos (hasta 2 min) y la espera inicial subió a 40 s (en vivo / primer intento) y 20 s (siguientes). Si un canal .ts que ya andaba se corta, reconecta solo hasta 4 veces antes de mostrar error.
 - **Juntada:** si el video del invitado todavía no había cargado cuando llegaba el estado de la sala, se perdía y no sincronizaba hasta que alguien pausaba. Ahora, al cargar, pide el estado actual y se pone al día. Margen de sincronía: 1,2 s reproduciendo y 0,4 s en pausa (antes 2,5 s). Latido del anfitrión cada 5 s con invitados (cada 15 s si está solo).
 - Precarga de conexión con el proxy para arrancar más rápido. `sw.js` pasó a `pixeltv-v19`.
+
+## 19. Links de películas / series / TV: siempre en TU reproductor (nuevo)
+- Al agregar un link de una **página** (película, episodio, canal web), ahora el proxy casero abre la página por vos (`?resolve=1`), sigue los iframes (hasta 3 niveles), lee el JS empaquetado y el base64, prueba que el video responda y devuelve el `.m3u8` / `.mp4` real. Se reproduce en el reproductor de Pixel TV; la página original nunca se muestra.
+- El video sacado de una página va **siempre por el proxy**, con esa página como Referer (antes se probaba primero directo y fallaba por hotlink, esperando 40 s).
+- Si el proxy es viejo (o es el worker de Cloudflare), la página usa el método anterior como respaldo.
+- Hay que actualizar también `server.js` del proxy y reiniciarlo (ver LEEME del proxy).
+- Subí `index.html` y `sw.js` juntos (`sw.js` pasó a `pixeltv-v23`).
