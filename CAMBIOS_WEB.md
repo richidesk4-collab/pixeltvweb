@@ -51,3 +51,12 @@ match /public_links/{d} {
 - **Sincronía con la app:** al abrir, la web muestra al instante la copia guardada y actualiza por detrás, pero antes **no volvía a dibujar** la pantalla al terminar: lo que ocultabas o renombrabas en la app recién se veía en la visita siguiente. Ahora se redibuja sola cuando detecta cambios.
 - Las **listas adicionales** (Lista 2, 3…) existen solo en la web; la app solo usa la principal. Si querés que la web muestre exactamente lo mismo que la app, desactivá las listas adicionales en Panel → Listas de canales.
 - Subí `index.html`, `admin.html`, `sw.js` y `firestore.rules` (`sw.js` pasó a `pixeltv-v28`).
+
+## 21. Pantalla de INICIO nueva (nuevo)
+- Nuevo botón **Inicio** (primero en la barra de modos) y la web **arranca ahí**. Tiene: saludo con tu nombre y fecha, **carrusel de destacados** (6 títulos del día que giran solos cada 7 s; con sinopsis y fondo ancho si el servidor es Xtream), **accesos rápidos** (TV en vivo, Películas, Series, Guía, Favoritos, Juntada y **Sorprendeme**), **Seguir viendo** con barra de avance y minutos que faltan, **Tus canales** (últimos vistos + favoritos, con «EN VIVO»), **Top 10 películas / series**, **Porque viste…** y **Recomendado para vos** (según lo que viste y guardaste), **Recién agregado**, **Series para maratonear** y **Explorá por categoría**.
+- En el Inicio, la barra lateral lista las secciones para saltar directo a cada una (en el celular queda como barra deslizable arriba).
+- Control remoto: todo se enfoca con las flechas; en el carrusel, → en el último botón pasa al siguiente destacado. En el celular se desliza con el dedo.
+- Puntajes y «NUEVO»: se toman de los campos `rating` / `added` / `last_modified` que ya manda el servidor Xtream (no hay pedidos extra). Si el servidor no los trae (listas M3U), el Top 10 y los destacados pasan a ser una **selección del día** que cambia cada 24 h.
+- La copia guardada del catálogo se refresca sola una vez para traer los puntajes.
+- Modo liviano (iPhone / equipos con poca memoria): sin desenfoque ni animación de fondo.
+- Subí `index.html` y `sw.js` juntos (`sw.js` pasó a `pixeltv-v29`). No hay que tocar Firebase.
