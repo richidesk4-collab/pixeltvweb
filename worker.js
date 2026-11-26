@@ -4,6 +4,7 @@ const ALLOWED = [                      // <- tus dominios (sin barra al final). 
   "https://pixeltvv.netlify.app",
   "https://pixel-tv-9ee76.web.app",
   "https://pixel-tv-9ee76.firebaseapp.com",
+  "https://pixeltvweb.vercel.app",
 ];
 const ALLOW_LOCAL = true;              // permite probar desde http://localhost (poné false cuando termines de probar)
 
