@@ -481,7 +481,7 @@ html.lite .card,html.lite .banner{animation:none!important}
   <small class="mdn">Si ya agregaste una serie con ese mismo nombre, los episodios se suman a esa serie.</small></div>
  <div class="mdg"><div><label>Imagen (opcional)</label><input id="mli" placeholder="https://…/portada.jpg" autocomplete="off"></div><div><label>Categoría (opcional)</label><input id="mlc" maxlength="40" placeholder="Mis canales" autocomplete="off"></div></div>
  <label>Tipo de link</label><select id="mlk2"><option value="auto">Automático</option><option value="direct">Video directo (.m3u8, .mp4, .mkv…)</option><option value="page">Página web</option></select>
- <p class="mdn">Los links <b>directos</b> de video (.m3u8, .mp4, .mkv, .ts) y los de YouTube se reproducen en el reproductor de Pixel TV, <b>sin las publicidades de ninguna página</b>. Si pegás una <b>página web</b>, se abre adentro con las ventanas emergentes bloqueadas, pero los anuncios que la propia página muestre no se pueden quitar: conviene pegar el link directo del video.</p>
+ <p class="mdn">Los links <b>directos</b> de video (.m3u8, .mp4, .mkv, .ts) y los de YouTube se reproducen en el reproductor de Pixel TV, <b>sin las publicidades de ninguna página</b>. Si pegás una <b>página web</b>, Pixel TV intenta sacar el video de esa página y lo reproduce en su propio reproductor, sin mostrar la página. Si la página esconde el video (o lo protege), se abre la página tal cual y sus anuncios no se pueden quitar: en ese caso conviene pegar el link directo del video.</p>
  <div class="mdr"><button class="btn fx" id="mls">Agregar</button></div><p class="mdm" id="mlm"></p>
  <h3>Mis links</h3><div id="mll"></div>
 </div></div>
@@ -1111,7 +1111,26 @@ function stop(){
   $("#fr").classList.add("hide");$("#fr").src="about:blank";V.pause();V.removeAttribute("src");V.load();
 }
 const vlcAuto=v=>{try{if(v===undefined)return localStorage.getItem("pixeltv_vlc")!=="0";localStorage.setItem("pixeltv_vlc",v?"1":"0")}catch{return true}};
+/* Link de una página web: se busca el video dentro de la página y se reproduce en el reproductor propio (sin mostrar la página) */
+async function resolvePage(u,d=0){
+  if(d>2)return"";
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);let h="";
+  try{const r=await fetch(pxf(u),{signal:ac.signal});if(!r.ok)return"";h=(await r.text()).slice(0,1500000)}catch{return""}finally{clearTimeout(t)}
+  h=h.replace(/\\\//g,"/").replace(/&amp;/g,"&");
+  const abs=x=>{try{return new URL(x,u).href}catch{return""}},c=[];
+  for(const m of h.matchAll(/["'(=\s]((?:https?:)?\/\/[^"'\s<>\\)]+?\.(?:m3u8|mp4|webm)(?:\?[^"'\s<>\\)]*)?)/gi))c.push(m[1].startsWith("//")?"https:"+m[1]:m[1]);
+  for(const m of h.matchAll(/(?:src|file|source|url|hls)["']?\s*[:=]\s*["']([^"']+?\.(?:m3u8|mp4|webm)(?:\?[^"']*)?)["']/gi)){const a=abs(m[1]);if(a)c.push(a)}
+  const v=c.find(x=>/\.m3u8/i.test(x))||c[0];if(v)return v;
+  for(const m of [...h.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].slice(0,3)){const a=abs(m[1]);if(!/^https?:/i.test(a))continue;const r=await resolvePage(a,d+1);if(r)return r}
+  return"";
+}
 function play(i){
+  if(i&&/^webs::/i.test(i.url||"")&&!i._res){
+    const raw=String(i.url).replace(/^webs::\s*/i,"");quiet(2500);stop();cur=i;
+    PL.style.display="block";document.documentElement.classList.add("lock");sync();PL.classList.remove("err","pz","emb");PL.classList.add("wait","on");showUI();fx3d($("#nm"),i.name);setMsg("Buscando el video de la página…");
+    resolvePage(raw).then(v=>{if(cur!==i||PL.style.display!=="block")return;
+      if(v){gt("✅ Video encontrado",true);play({...i,url:v,_res:1})}else{gt("No encontré un video directo en esa página: se abre la página.",false);play({...i,url:"web::"+raw,_res:1})}});
+    return}
   if(i&&/^webs?::/i.test(i.url||"")){i=Object.assign({},i,{embed:String(i.url).replace(/^webs?::\s*/i,""),webPage:1,sb:/^webs::/i.test(i.url)?1:0,url:""})}   /* película/episodio importado en la app desde una página web */
   quiet(2500);stop();cur=i;if(i&&i.kind==="LIVE")pushRecent(i);updFav(i);if(i.kind!=="LIVE"&&i.url)tm=setInterval(saveProg,15000);
   const live=i.kind==="LIVE",sk=$("#sk");

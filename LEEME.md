@@ -202,3 +202,4 @@ match /public_links/{d} {
   - **Series:** pegá un episodio por línea (`link` o `Título | link`), con temporada y número inicial; si repetís el nombre, se suman a la misma serie.
   - Aparecen en «Mis canales», «Mis películas» y «Mis series». Se guardan por cuenta en `user_data/{uid}/my_links` (las reglas existentes ya lo permiten) y en el dispositivo como respaldo. Desde el mismo panel se pueden quitar.
 - `sw.js` → `pixeltv-v22`: subí `index.html`, `admin.html` y `sw.js` juntos.
+- **Links de páginas web (actualización):** al pegar una página, Pixel TV baja el HTML (por el proxy), busca el video (.m3u8 / .mp4, también dentro de iframes) y lo reproduce en su propio reproductor, sin mostrar la página. Si no encuentra ninguno, abre la página como antes (sin bloqueo, para que pueda reproducir). No funciona con páginas que ocultan o protegen el video.
