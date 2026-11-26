@@ -5,7 +5,7 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7624F5">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pixel TV"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://desktop-n21iq65.taila3f86e.ts.net"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script>
 /* Modo liviano + modo seguro. iPhone y equipos con poca memoria usan menos efectos; si la página se cerró sola 2 veces seguidas
    al abrir (lo que Safari llama "Ocurrió un problema varias veces"), abre sin restaurar nada de lo anterior. */
@@ -471,7 +471,7 @@ import {getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,collection,updateDoc,in
 /* ====== CONFIGURACIÓN ====== */
 const FIREBASE={apiKey:"AIzaSyAq50h-7lIy62xU2Aqc07JpFMLe9ni7Id4",authDomain:"pixel-tv-9ee76.firebaseapp.com",projectId:"pixel-tv-9ee76",storageBucket:"pixel-tv-9ee76.firebasestorage.app",messagingSenderId:"432441754632",appId:"1:432441754632:android:da4ba07a66452932a57dbd"};
 const PROXY2="";   // opcional: segundo proxy (otro proveedor, ver LEEME 13). Se prueba si el primero falla.
-const PROXY="https://scope-recordings-seemed-duration.trycloudflare.com/?u=";   // ej: "https://pixeltv-proxy.TUUSUARIO.workers.dev/?u="
+const PROXY="https://desktop-n21iq65.taila3f86e.ts.net/?u=";   // ej: "https://pixeltv-proxy.TUUSUARIO.workers.dev/?u="
 /* =========================== */
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=s=>document.querySelector(s);
@@ -798,10 +798,12 @@ function onPartySnap(d){
   if(!d.active){if(!party.host){gt("🎉 La juntada terminó");close()}return}
   party.n=d.participantCount||1;fyCount();
   if(d.by===auth.currentUser.uid)return;                       // lo escribí yo
-  if(d.contentUrl&&d.contentUrl!==party.url&&!(party.sw&&(d.updatedAt||0)<party.sw+500)){party.url=d.contentUrl;party.title=d.contentTitle;quiet(3000);play(partyItem(d));$("#pk").classList.remove("hide");gt("🎬 "+(d.byName||"Alguien")+" puso: "+d.contentTitle);return}
-  const want=d.positionMs+(d.isPlaying?Math.max(0,Math.min(5000,Date.now()-d.updatedAt)):0);
+  if(d.contentUrl&&d.contentUrl!==party.url&&!(party.sw&&(d.updatedAt||0)<party.sw+500)){party.url=d.contentUrl;party.title=d.contentTitle;quiet(3000);party.last=d;party.need=1;play(partyItem(d));$("#pk").classList.remove("hide");gt("🎬 "+(d.byName||"Alguien")+" puso: "+d.contentTitle);return}
+  party.last=d;if(v.readyState<1){party.need=1;return}      // el video todavía no cargó: se sincroniza apenas cargue (antes se perdía este aviso)
+  applyRemote(d)}
+function applyRemote(d){const v=$("#v"),want=d.positionMs+(d.isPlaying?Math.max(0,Math.min(5000,Date.now()-d.updatedAt)):0);
   quiet(1200);
-  if(v.readyState>0&&Math.abs(v.currentTime*1000-want)>2500)v.currentTime=want/1000;
+  if(Math.abs(v.currentTime*1000-want)>(d.isPlaying?1200:400))v.currentTime=want/1000;
   if(d.isPlaying&&v.paused)v.play().catch(()=>{});else if(!d.isPlaying&&!v.paused)v.pause()}
 function switchParty(i){                                      // elegir otra película / episodio estando en una sala
   play(i);if(!party)return;party.url=i.url;party.title=i.sname||i.name;party.sw=Date.now();
@@ -811,7 +813,7 @@ async function startParty(){
   const code=Array.from({length:6},()=>chars[Math.floor(Math.random()*chars.length)]).join(""),now=Date.now(),v=$("#v"),hn=udoc.displayName||udoc.username||"Anfitrión";
   await setDoc(pcol(code),{code,hostUid:auth.currentUser.uid,hostName:hn,contentUrl:i.url,contentTitle:i.sname||i.name,contentType:i.kind==="MOVIE"?"MOVIE":"EPISODE",contentId:String(i.epId||i.id),contentPoster:i.logo||"",contentSubtitle:i.sub||"",seriesId:String(i.seriesId||""),createdAt:now,positionMs:Math.round(v.currentTime*1000),isPlaying:!v.paused,updatedAt:now,participantCount:1,active:true,by:auth.currentUser.uid,byName:hn,cat:guestCat()});
   party={code,host:true,u:[],n:1,hn,title:i.sname||i.name,open:true,url:i.url,myName:hn};saveJ("host",i.sname||i.name,i.logo,hn,code);
-  party.timer=setInterval(()=>{if(!$("#v").paused)pushState()},10000);                 // latido cada 10 s (antes 2 s: gastaba la cuota gratis de Firebase)
+  let tk=0;party.timer=setInterval(()=>{if(!$("#v").paused){tk++;if((party.n||1)>1||tk%3===0)pushState()}},5000);                 // latido cada 10 s (antes 2 s: gastaba la cuota gratis de Firebase)
   party.u.push(onSnapshot(pcol(code),s=>onPartySnap(s.data())));
   watchChat();partyUI(true);roomUI();fyShow(2);beat();
 }
@@ -1058,7 +1060,7 @@ function play(i){
     else A.push([raw,"native",0])}
   if(!A.length)A.push([i.url,"native",0]);
   if(PROXY2&&location.protocol==="https:")A.filter(a=>a[1]==="native"&&a[2]===0).forEach(a=>A.push([a[0],"native",2]));
-  let n=0,tt=null,rs=false;const why=[];
+  let n=0,tt=null,rs=false,ok=false,dead=false,bump=()=>{},tsRe=0,tsLast=0;const why=[];
   if(i.resume>5000)V.addEventListener("loadedmetadata",()=>{V.currentTime=i.resume/1000},{once:true});
   const reset=()=>{rs=true;clearTimeout(tt);if(hls){hls.destroy();hls=null}if(mp){mp.destroy();mp=null}V.pause();V.removeAttribute("src");V.load();setTimeout(()=>rs=false,150)};
   const canVlc=!GUEST&&!i.embed&&!!i.url;
@@ -1110,15 +1112,15 @@ function play(i){
   };
   const fail=r=>{if(rs)return;clearTimeout(tt);why.push(r);
     if(n<A.length-1){n++;reset();setTimeout(run,200)}
-    else{PL.classList.remove("wait");const msg="No se pudo reproducir. "+why.join(" · ");showErr(msg);autoVlc();
+    else{dead=true;PL.classList.remove("wait");const msg="No se pudo reproducir. "+why.join(" · ");showErr(msg);autoVlc();
       diag(msg)}};
   V._next=()=>n<A.length-1&&(fail("audio no compatible"),true);
-  V.onplaying=()=>{clearTimeout(tt);PL.classList.remove("wait");setMsg("")};V.onloadedmetadata=()=>clearTimeout(tt);
+  V.onplaying=()=>{ok=true;clearTimeout(tt);PL.classList.remove("wait");setMsg("")};V.onloadedmetadata=()=>clearTimeout(tt);V.onloadstart=V.onprogress=V.ondurationchange=V.onloadeddata=V.oncanplay=()=>bump();
   V.onerror=()=>fail("Reproductor: "+(V.error&&V.error.message||"formato no compatible"));
   function run(){
-    const [raw,m,fp]=A[n],url=fp===2?PROXY2+encodeURIComponent(raw):fp?pxf(raw):px(raw),sfx=fp===2?" [proxy 2]":fp?" [proxy]":"";setMsg("Cargando…");const lim=(live||n===0)?25000:12000;tt=setTimeout(()=>fail("sin respuesta en "+lim/1000+" s ("+m+")"+sfx),lim);
-    if(m==="hlsjs"){hls=new Hls({lowLatencyMode:false,enableWorker:true,manifestLoadingTimeOut:15000,manifestLoadingMaxRetry:2,levelLoadingTimeOut:15000,levelLoadingMaxRetry:2,fragLoadingTimeOut:30000,fragLoadingMaxRetry:3,backBufferLength:30,maxBufferLength:40,maxMaxBufferLength:60,maxBufferSize:40*1000*1000});hls.loadSource(url);hls.attachMedia(V);hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fail("HLS: "+d.details+(d.response?" ("+d.response.code+")":"")+sfx)});tryPlay()}
-    else if(m==="ts"){mp=mpegts.createPlayer({type:"mpegts",isLive:true,url},{enableWorker:true,autoCleanupSourceBuffer:true,autoCleanupMaxBackwardDuration:30,autoCleanupMinBackwardDuration:15,liveBufferLatencyChasing:true});mp.attachMediaElement(V);mp.on(mpegts.Events.ERROR,(t,d,info)=>fail("TS: "+d+(info&&info.code?" ("+info.code+")":"")+sfx));mp.load();Promise.resolve(mp.play()).catch(()=>{})}
+    const [raw,m,fp]=A[n],url=fp===2?PROXY2+encodeURIComponent(raw):fp?pxf(raw):px(raw),sfx=fp===2?" [proxy 2]":fp?" [proxy]":"";setMsg("Cargando…");ok=false;const lim=(live||n===0)?40000:20000,t00=performance.now(),to=()=>fail("sin respuesta en "+lim/1000+" s ("+m+")"+sfx);tt=setTimeout(to,lim);bump=()=>{if(!ok&&!dead&&!rs&&performance.now()-t00<120000){clearTimeout(tt);tt=setTimeout(to,lim)}};   /* el reloj se renueva mientras lleguen datos: ya no corta justo antes de arrancar */
+    if(m==="hlsjs"){hls=new Hls({lowLatencyMode:false,enableWorker:true,manifestLoadingTimeOut:15000,manifestLoadingMaxRetry:2,levelLoadingTimeOut:15000,levelLoadingMaxRetry:2,fragLoadingTimeOut:30000,fragLoadingMaxRetry:3,backBufferLength:30,maxBufferLength:40,maxMaxBufferLength:60,maxBufferSize:40*1000*1000});["MANIFEST_LOADED","LEVEL_LOADED","FRAG_LOADED"].forEach(e=>hls.on(Hls.Events[e],()=>bump()));hls.loadSource(url);hls.attachMedia(V);hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fail("HLS: "+d.details+(d.response?" ("+d.response.code+")":"")+sfx)});tryPlay()}
+    else if(m==="ts"){mp=mpegts.createPlayer({type:"mpegts",isLive:true,url},{enableWorker:true,autoCleanupSourceBuffer:true,autoCleanupMaxBackwardDuration:30,autoCleanupMinBackwardDuration:15,liveBufferLatencyChasing:true});mp.attachMediaElement(V);mp.on(mpegts.Events.MEDIA_INFO,()=>bump());mp.on(mpegts.Events.STATISTICS_INFO,()=>bump());mp.on(mpegts.Events.ERROR,(t,d,info)=>{if(ok&&mp&&(Date.now()-tsLast>60000?(tsRe=0,1):tsRe<4)){tsRe++;tsLast=Date.now();try{mp.unload();mp.load();Promise.resolve(mp.play()).catch(()=>{});return}catch{}}fail("TS: "+d+(info&&info.code?" ("+info.code+")":"")+sfx)});mp.load();   /* si el canal ya andaba y se corta, reconecta solo antes de mostrar error */Promise.resolve(mp.play()).catch(()=>{})}
     else{V.src=url;tryPlay()}
   }
   run();
@@ -1151,7 +1153,8 @@ $("#sk").oninput=e=>{const k=e.target;k._d=1;const f=k.value/1000;k.style.setPro
 $("#sk").onchange=e=>{const k=e.target;if(isFinite(V.duration))V.currentTime=k.value/1000*V.duration;k._d=0;showUI()};
 $("#pp").onclick=()=>{togglePlay()};$("#big").onclick=()=>{togglePlay()};$("#b10").onclick=()=>{seek(-10);showUI()};$("#f10").onclick=()=>{seek(10);showUI()};
 V.addEventListener("ended",()=>{PL.classList.add("pz");showUI(1)});
-["play","pause"].forEach(ev=>V.addEventListener(ev,pushState));V.addEventListener("seeked",()=>{clearTimeout(pushState._t);pushState._t=setTimeout(pushState,250)});
+["play","pause"].forEach(ev=>V.addEventListener(ev,pushState));
+["loadedmetadata","canplay"].forEach(ev=>V.addEventListener(ev,()=>{if(!party||!party.need)return;party.need=0;const last=party.last;getDoc(pcol(party.code)).then(sn=>{const d=sn.data();if(party&&d&&d.active&&d.by!==auth.currentUser.uid)applyRemote(d);else if(party&&last)applyRemote(last)}).catch(()=>{if(party&&last)applyRemote(last)})}));   /* Juntada: al cargar el video pide el estado actual de la sala y se pone al día */V.addEventListener("seeked",()=>{clearTimeout(pushState._t);pushState._t=setTimeout(pushState,250)});
 $("#mu").onclick=()=>{V.muted=!V.muted;$("#mu").innerHTML=svg(V.muted?"mute":"vol");$("#mu").classList.toggle("on",V.muted);showUI()};
 $("#spd").onclick=()=>{const r=[1,1.25,1.5,2],n=r[(r.indexOf(V.playbackRate)+1)%r.length];V.playbackRate=n;$("#spd small").textContent=n+"x";showUI()};
 $("#fit").onclick=()=>{PL.classList.toggle("fit");$("#fit").classList.toggle("on");showUI()};
