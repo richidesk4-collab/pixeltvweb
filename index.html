@@ -1224,12 +1224,12 @@ function play(i){
       if(tsT)tsT.forEach(t=>{if(t===0x1B)V.push("H.264");else if(t===0x24){V.push("HEVC (H.265)");if(!can('video/mp4; codecs="hvc1.1.6.L93.B0"'))bad.push("el video HEVC")}else if(t===0x02||t===0x01){V.push("MPEG-2");bad.push("el video MPEG-2")}else if(t===0x0F||t===0x11)Au.push("AAC");else if(t===0x03||t===0x04)Au.push("MP3");else if(t===0x81){Au.push("AC3");if(!can('audio/mp4; codecs="ac-3"'))bad.push("el audio AC3")}else if(t===0x87){Au.push("E-AC3");if(!can('audio/mp4; codecs="ec-3"'))bad.push("el audio E-AC3")}});
       const cont=mkv?"MKV":mp4?"MP4":html?"una página/texto (no es un video)":ext.toUpperCase()||"?";
       let x=" · Archivo "+cont+(V.length?" · video "+V.join("+"):"")+(Au.length?" · audio "+Au.join("+"):"")+".";
-      if(html)x+=" El servidor devolvió texto en vez del video: revisá que la cuenta no esté vencida o en uso en otro dispositivo.";
+      if(html){const sn=tx.slice(0,800).replace(/<(script|style)[\s\S]*?<\/\1>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,140);x+=" El servidor devolvió texto en vez del video"+(sn?" («"+sn+"»)":"")+(up?" [respuesta del servidor IPTV: HTTP "+up+"]":" [esta respuesta NO vino del servidor IPTV: la mandó el proxy o el túnel]")+"."+await why403()}
       else if(bad.length)x+=" Este navegador no reproduce "+bad.join(" ni ")+", pero la app Android y VLC sí. Tocá «Abrir en la app / VLC».";
       else if(mkv&&!V_.canPlayType("video/x-matroska"))x+=" Este navegador no abre archivos .mkv. Tocá «Abrir en la app / VLC».";
       else if(tsT)x+=" El canal llega bien por el proxy, pero este navegador no logró decodificarlo (suele pasar con ciertos canales o con la aceleración de video de la compu). Tocá «Ver con VLC» o probá otro canal.";
       else x+=" El navegador debería poder con este formato: probablemente es un problema de conexión con el servidor (probá «Reintentar»).";
-      if(!ar&&!cr&&!live&&!tsT)x+=" El servidor no acepta rangos (Range): con ese tipo de servidor el navegador no puede avanzar ni arrancar bien los .mkv.";
+      if(!ar&&!cr&&!live&&!tsT&&!html)x+=" El servidor no acepta rangos (Range): con ese tipo de servidor el navegador no puede avanzar ni arrancar bien los .mkv.";
       x+=" [HTTP "+r.status+" · "+(ct||"sin tipo")+" · respondió en "+ms+" ms]";
       showErr(msg+x)
     }catch(e){clearTimeout(tk);showErr(msg+" · No pude revisar el archivo ("+(e&&e.name==="AbortError"?"el servidor tardó más de 15 s":"el navegador bloqueó el pedido")+").")}
