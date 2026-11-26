@@ -1117,7 +1117,7 @@ async function resolvePage(u,d=0){
   if(d===0&&PROXY){   /* el proxy casero abre la página (con su iframe, JS empaquetado, Referer…) y devuelve el video real */
     const ac=new AbortController(),t=setTimeout(()=>ac.abort(),32000);
     RWHY="";try{const r=await fetch(PROXY+encodeURIComponent(u)+"&resolve=1",{signal:ac.signal});if(!r.ok)RWHY="el proxy respondió HTTP "+r.status+(r.status===403?" (este dominio no está en ALLOWED de server.js)":"");else{const tx=await r.text();let j=null;try{j=JSON.parse(tx)}catch{}
-      if(!j)RWHY="el proxy NO está actualizado (reemplazá server.js y reiniciá iniciar.bat)";else if(j.url)return{url:j.url,ref:j.ref||u};else RWHY=(j.error||"")+" · "+(j.notas||[]).join(" | ")}}catch(e){RWHY="no se pudo hablar con el proxy ("+(e&&e.name==="AbortError"?"tardó más de 32 s":"sin conexión")+")"}finally{clearTimeout(t)}
+      if(!j)RWHY="el proxy NO está actualizado (reemplazá server.js y reiniciá iniciar.bat)";else if(j.url)return{url:j.url,ref:j.ref||u,hls:j.hls};else RWHY=(j.error||"")+" · "+(j.notas||[]).join(" | ")}}catch(e){RWHY="no se pudo hablar con el proxy ("+(e&&e.name==="AbortError"?"tardó más de 32 s":"sin conexión")+")"}finally{clearTimeout(t)}
   }
   return resolveClient(u,d);
 }
@@ -1138,8 +1138,8 @@ function play(i){
     const raw=String(i.url).replace(/^webs?::\s*/i,"");quiet(2500);stop();cur=i;
     PL.style.display="block";document.documentElement.classList.add("lock");sync();PL.classList.remove("err","pz","emb");PL.classList.add("wait","on");showUI();fx3d($("#nm"),i.name);setMsg("Buscando el video de la página…");
     resolvePage(raw).then(v=>{if(cur!==i||PL.style.display!=="block")return;
-      if(v)play({...i,url:v.url,ref:v.ref||raw,_res:1});
-      else{PL.classList.remove("wait");setMsg("No pude sacar el video de esa página (la protege o lo esconde). Probá con el link directo del video (.m3u8 / .mp4).<br>"+(RWHY?"<small style=\"display:block;max-width:560px;margin:8px auto;opacity:.8\">Motivo: "+esc(RWHY).slice(0,500)+"</small>":"")+"<button class=\"kc\" id=\"rty\">↻ Reintentar</button><button class=\"kc\" id=\"rpe\">⚠ Reportar que no funciona</button><button class=\"kc\" id=\"opg\">Abrir la página</button>",1);
+      if(v)play({...i,url:v.url,ref:v.ref||raw,hls:v.hls,_res:1});
+      else{PL.classList.remove("wait");setMsg("No pude sacar el video de esa página (la protege o lo esconde). Probá con el link directo del video (.m3u8 / .mp4).<br>"+(RWHY?"<small style=\"display:block;max-width:90vw;max-height:30vh;overflow:auto;margin:8px auto;opacity:.8;user-select:text;-webkit-user-select:text;text-align:left;word-break:break-all\">Motivo: "+esc(RWHY).slice(0,6000)+"</small>":"")+"<button class=\"kc\" id=\"rty\">↻ Reintentar</button><button class=\"kc\" id=\"rpe\">⚠ Reportar que no funciona</button><button class=\"kc\" id=\"opg\">Abrir la página</button>",1);
         $("#rty").onclick=()=>play(i);$("#rpe").onclick=()=>rptOpen(i,"No se encontró el video en la página "+raw);$("#opg").onclick=()=>window.open(raw,"_blank","noopener")}});
     return}
   if(i&&/^webs?::/i.test(i.url||"")){i=Object.assign({},i,{embed:String(i.url).replace(/^webs?::\s*/i,""),webPage:1,sb:/^webs::/i.test(i.url)?1:0,url:""})}   /* película/episodio importado en la app desde una página web */
@@ -1166,7 +1166,7 @@ function play(i){
   const viaPx=!!(i.ref&&PROXY&&location.protocol==="https:");   /* video de una página: nunca directo, siempre por el proxy con su Referer */
   const A=[],add=(raw,m)=>{if(viaPx){A.push([raw,m,1]);return}A.push([raw,m,0]);if(PROXY&&location.protocol==="https:"&&/^https:/i.test(raw)&&(m==="hlsjs"||m==="ts"))A.push([raw,m,1]);if(PROXY2&&location.protocol==="https:"&&m!=="native")A.push([raw,m,2])};   // https sin CORS: se reintenta por el proxy
   for(const raw of srcs){
-    if(/\.m3u8(\?|$)/i.test(raw))(isIOS?["native","hlsjs"]:["hlsjs","native"]).forEach(m=>{if(m==="hlsjs"?hlsOk:nat)add(raw,m)});
+    if(/\.m3u8(\?|$)/i.test(raw)||i.hls)(isIOS?["native","hlsjs"]:["hlsjs","native"]).forEach(m=>{if(m==="hlsjs"?hlsOk:nat)add(raw,m)});
     else if(live&&!/\.(mp4|mkv|avi|mov|webm|m4v)(\?|$)/i.test(raw)){
       if(canTs)add(raw,"ts");else A.push([raw,"native",0]);
       if(!/\.(ts|php)(\?|$)/i.test(raw)&&hlsOk)add(raw,"hlsjs");   // dirección sin extensión (lista M3U): puede ser HLS
