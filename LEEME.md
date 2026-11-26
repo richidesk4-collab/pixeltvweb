@@ -192,3 +192,13 @@ match /public_links/{d} {
 ```
   y tocá **Publicar** (ya está en `firestore.rules` de esta carpeta). Sin esa regla el panel te avisa que no pudo guardar.
 - Subí `index.html`, `admin.html` y `sw.js` juntos (`sw.js` pasó a `pixeltv-v12`).
+
+## 19. Reportar, siguiente episodio y «Agregar por link» (nuevo)
+- **⚠ Reportar:** botón en la barra del reproductor (y en el cartel de error). Elegís qué pasa (no carga, se corta, sin audio, idioma, capítulo equivocado, otro) y un detalle opcional. Llega al panel admin → **Reportes → «Contenido que no funciona»** con título, episodio, usuario, motivo, error técnico y link; «✔ Resuelto» lo borra. Usa la colección `broken_reports`, que **ya estaba en `firestore.rules`** (publicá las reglas si todavía no lo hiciste).
+- **⏭ Siguiente episodio automático:** en series, a falta de ~25 s aparece «Ver ahora», y al terminar hay una cuenta regresiva de 8 s y pasa solo al próximo episodio (cambia de temporada si hace falta). Botón **Auto: SÍ/NO** en la barra (se recuerda). No actúa dentro de una Juntada ni en páginas incrustadas.
+- **➕ Agregar por link** (⚙ Ajustes → «Agregar por link»): elegís **Canal / Película / Serie**, ponés nombre y link.
+  - Links **directos** (.m3u8, .mp4, .mkv, .ts…) y de **YouTube** se reproducen en el reproductor de Pixel TV, sin anuncios de ninguna página.
+  - Si pegás una **página web**, se abre adentro con las ventanas emergentes bloqueadas (`sandbox`); los anuncios propios de esa página no se pueden quitar → conviene el link directo.
+  - **Series:** pegá un episodio por línea (`link` o `Título | link`), con temporada y número inicial; si repetís el nombre, se suman a la misma serie.
+  - Aparecen en «Mis canales», «Mis películas» y «Mis series». Se guardan por cuenta en `user_data/{uid}/my_links` (las reglas existentes ya lo permiten) y en el dispositivo como respaldo. Desde el mismo panel se pueden quitar.
+- `sw.js` → `pixeltv-v22`: subí `index.html`, `admin.html` y `sw.js` juntos.
