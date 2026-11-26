@@ -27,3 +27,8 @@ match /public_links/{d} {
 - Se guarda en la lista como `loadLive`, `loadMovies` y `loadSeries`; la app Android usa los mismos nombres.
 - Las listas agregadas con «Agregar varias de una vez» o «Sumar a la web» entran con todo marcado: abrí la lista y desmarcá lo que no quieras.
 - Subí `index.html`, `admin.html` y `sw.js` juntos (`sw.js` pasó a `pixeltv-v13`).
+
+## 17. Proxy casero (nuevo)
+- `PROXY` (en `index.html` y `admin.html`) apunta ahora al proxy que corre en tu compu (túnel trycloudflare). Sale con tu IP de casa, para evitar el 403 del servidor IPTV a las IP de Cloudflare.
+- Si cerrás y volvés a abrir `iniciar-tunel.bat`, la dirección cambia: hay que actualizarla en los dos archivos. `worker.js` queda como respaldo.
+- `sw.js` pasó a `pixeltv-v14`: subí `index.html`, `admin.html` y `sw.js` juntos.
