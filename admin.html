@@ -12,6 +12,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 
 textarea{min-height:90px;resize:vertical}
 input[type=checkbox]{width:18px;height:18px;margin:0 10px 0 0;accent-color:var(--ac);vertical-align:-4px}
 label{font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--mu);display:block}
+.ctbox{margin:6px 0 8px}.ctrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:6px}.ctrow label.chk{margin:0}
 label.chk{display:flex;align-items:center;font-size:.92rem;color:var(--tx);font-weight:500;margin:4px 0 16px;cursor:pointer}
 h3{margin:0 0 14px;font-size:1.02rem;font-weight:700}
 .btn{padding:10px 18px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--ac),var(--ac2));font-weight:700;cursor:pointer;box-shadow:0 6px 18px #7624f540;transition:transform .12s,filter .12s}
@@ -119,10 +120,13 @@ const ids=(t,i)=>t+"_"+String(i).replace(/\//g,"_");
 let ctype="LIVE";
 const normB=c=>{let b=(c.baseUrl||"").trim();if(!/^https?:\/\//i.test(b))b="http://"+b;return b.replace(/\/+$/,"")};
 async function oneCats(c,type){
+  if(({LIVE:c.loadLive,VOD:c.loadMovies,SERIES:c.loadSeries})[type]===false)return[];   // ese tipo no se carga de esta lista
   if((c.sourceType||"m3u").toLowerCase()==="xtream"){
     const a={LIVE:"get_live_categories",VOD:"get_vod_categories",SERIES:"get_series_categories"}[type];
     const r=await fetch(px(`${normB(c)}/player_api.php?username=${encodeURIComponent(c.username)}&password=${encodeURIComponent(c.password)}&action=${a}`));
-    return (await r.json()).map(x=>({id:String(x.category_id),name:x.category_name}));
+    if(!r.ok)throw new Error("el servidor respondió "+r.status);const j=await r.json().catch(()=>null);
+    if(!Array.isArray(j))throw new Error("el servidor no devolvió categorías (revisá usuario, contraseña o vencimiento; si esa lista no tiene este tipo de contenido, desmarcalo en la lista)");
+    return j.map(x=>({id:String(x.category_id),name:x.category_name}));
   }
   const t=await (await fetch(px(c.m3uUrl))).text();
   return [...new Set([...t.matchAll(/group-title="([^"]*)"/g)].map(m=>m[1]||"Otros"))].map(n=>({id:n,name:n}));
@@ -328,6 +332,13 @@ async function testList(c){
   const n=((await r.text()).match(/#EXTINF/g)||[]).length;return{ok:n>0,msg:`${n} canales/ítems · ${ms()}`};
 }
 const showRes=(el,ok,msg)=>{el.innerHTML=`<div class="${ok?"ok":"bad"}">${ok?"✅":"❌"} ${esc(msg)}</div>`};
+/* casillas "¿Qué cargar de esta lista?": canales / películas / series. Lo desmarcado no se carga ni se muestra. */
+const ctChecks=(o,f)=>`<div class="ctbox"><label>¿Qué cargar de esta lista?</label><div class="ctrow">
+  <label class="chk"><input type="checkbox" ${f("l")} ${o.loadLive===false?"":"checked"}>Canales en vivo</label>
+  <label class="chk"><input type="checkbox" ${f("m")} ${o.loadMovies===false?"":"checked"}>Películas</label>
+  <label class="chk"><input type="checkbox" ${f("s")} ${o.loadSeries===false?"":"checked"}>Series</label></div>
+  <p class="hint">Lo que desmarques no se descarga ni se muestra. Dejá al menos una marcada.</p></div>`;
+const ctNone=o=>!o.loadLive&&!o.loadMovies&&!o.loadSeries;
 async function serverView(openId){
   const s=await getDoc(doc(db,"settings","server")),d=s.exists()?s.data():{},ex=Array.isArray(d.extraLists)?d.extraLists:[];
   const F=(f,l,v,ph="")=>`<div><label>${l}</label><input data-f="${f}" value="${esc(v)}" placeholder="${ph}"></div>`;
@@ -336,6 +347,7 @@ async function serverView(openId){
     <div class="lb"><div class="row">${F("label","Nombre de la lista",l.label,"Ej: Deportes premium")}<div><label>Tipo</label><select data-f="type"><option value="xtream">Xtream Codes</option><option value="m3u">Lista M3U</option></select></div></div>
     <div data-g="m3u">${F("m3u","URL de la lista M3U",l.m3uUrl,"https://…")}</div>
     <div data-g="xt" class="row">${F("base","Dirección del servidor",l.baseUrl,"http://servidor:puerto")}${F("user","Usuario",l.username)}${F("pass","Contraseña",l.password)}</div>
+    ${ctChecks(l,k=>`data-f="c${k}"`)}
     <label class="chk"><input type="checkbox" data-f="en" ${l.enabled===false?"":"checked"}>Lista activa (se muestra en la web)</label>
     <div class="acts"><button class="btn" data-a="save">Guardar</button><button class="btn s" data-a="test">Probar conexión</button><button class="btn d" data-a="del">Eliminar</button></div><div class="res"></div></div></details>`;
   $("#main").innerHTML=`<div class="box"><h3>Lista principal</h3><p class="hint">Es la que usan la app Android y la web. Las listas adicionales se suman a esta.</p>
@@ -345,6 +357,7 @@ async function serverView(openId){
   <div id="g-xt" class="row"><div><label>Xtream: dirección</label><input id="bu" value="${esc(d.baseUrl)}"></div>
   <div><label>Xtream: usuario</label><input id="xu" value="${esc(d.username)}"></div><div><label>Xtream: contraseña</label><input id="xp" value="${esc(d.password)}"></div></div>
   <div class="row"><div><label>Conexiones máx.</label><input id="mc" type="number" min="1" value="${d.maxConnections||1}"></div><div></div></div>
+  ${ctChecks(d,k=>`id="ct${k}"`)}
   <label class="chk"><input type="checkbox" id="en" ${d.enabled===false?"":"checked"}>Servidor habilitado</label>
   <div class="acts"><button class="btn" id="sv">Guardar</button><button class="btn s" id="tm">Probar conexión</button></div><div class="res" id="rm"></div></div>
   <div class="box"><div class="bh"><h3>Listas adicionales (${ex.length})</h3><button class="btn" id="addl">+ Agregar lista</button></div>
@@ -355,7 +368,7 @@ async function serverView(openId){
   <label style="margin-top:18px">Agregar varias de una vez (una por línea)</label><textarea id="bulk" rows="4" placeholder="Nombre | https://link-de-la-lista.m3u&#10;Nombre | http://servidor:puerto | usuario | contraseña"></textarea>
   <button class="btn s" id="bulkgo">Agregar estas listas</button></div>`);
   const saveEx0=async arr=>setDoc(doc(db,"settings","server"),{extraLists:arr,updatedAt:Date.now()},{merge:true});
-  const mk=o=>({id:newListId(),label:o.label||"Lista",sourceType:o.sourceType,baseUrl:o.baseUrl||"",username:o.username||"",password:o.password||"",m3uUrl:o.m3uUrl||"",enabled:true});
+  const mk=o=>({id:newListId(),label:o.label||"Lista",sourceType:o.sourceType,baseUrl:o.baseUrl||"",username:o.username||"",password:o.password||"",m3uUrl:o.m3uUrl||"",enabled:true,loadLive:o.loadLive!==false,loadMovies:o.loadMovies!==false,loadSeries:o.loadSeries!==false});
   $("#bulkgo").onclick=async()=>{const n=$("#bulk").value.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(p=>p[1]).map(p=>p.length>=4?mk({label:p[0],sourceType:"xtream",baseUrl:p[1],username:p[2],password:p[3]}):mk({label:p[0],sourceType:"m3u",m3uUrl:p[1]}));
     if(!n.length)return toast("Escribí al menos una lista: Nombre | link");await saveEx0([...ex,...n]);toast(n.length+" lista(s) agregada(s)");serverView()};
   $("#scan").onclick=async()=>{const r=$("#scr");r.innerHTML="<div>Buscando…</div>";const seen=new Set([d,...ex].map(x=>(x.baseUrl||"")+(x.username||"")+(x.m3uUrl||""))),found=[];
@@ -369,17 +382,17 @@ async function serverView(openId){
     const aa=r.querySelector("#addall");if(aa)aa.onclick=async()=>{await saveEx0([...ex,...found.map(mk)]);toast(found.length+" listas sumadas");serverView()}};
   $("#st").value=(d.sourceType||"m3u").toLowerCase();
   const fxm=()=>{const x=$("#st").value==="xtream";$("#g-xt").classList.toggle("hide",!x);$("#g-m3u").classList.toggle("hide",x)};fxm();$("#st").onchange=fxm;
-  const mainCfg=()=>({sourceType:$("#st").value,baseUrl:$("#bu").value.trim(),username:$("#xu").value.trim(),password:$("#xp").value.trim(),m3uUrl:$("#m3").value.trim()});
+  const mainCfg=()=>({sourceType:$("#st").value,baseUrl:$("#bu").value.trim(),username:$("#xu").value.trim(),password:$("#xp").value.trim(),m3uUrl:$("#m3").value.trim(),loadLive:$("#ctl").checked,loadMovies:$("#ctm").checked,loadSeries:$("#cts").checked});
   $("#tm").onclick=async()=>{$("#rm").innerHTML="<div>Probando…</div>";try{const r=await testList(mainCfg());showRes($("#rm"),r.ok,r.msg)}catch(e){showRes($("#rm"),false,"No se pudo conectar: "+e.message+" · si es http:// necesitás el proxy")}};
-  $("#sv").onclick=async()=>{await setDoc(doc(db,"settings","server"),{...mainCfg(),enabled:$("#en").checked,updatedAt:Date.now(),maxConnections:+$("#mc").value||1,serverName:$("#sn").value,id:"primary",label:d.label||"Servidor principal"},{merge:true});toast("Guardado · la app lo ve al instante")};
+  $("#sv").onclick=async()=>{if(ctNone(mainCfg()))return toast("Marcá al menos una opción: canales, películas o series");await setDoc(doc(db,"settings","server"),{...mainCfg(),enabled:$("#en").checked,updatedAt:Date.now(),maxConnections:+$("#mc").value||1,serverName:$("#sn").value,id:"primary",label:d.label||"Servidor principal"},{merge:true});toast("Guardado · la app lo ve al instante")};
   const saveEx=async arr=>setDoc(doc(db,"settings","server"),{extraLists:arr,updatedAt:Date.now()},{merge:true});
-  $("#addl").onclick=async()=>{const l={id:newListId(),label:"Lista "+(ex.length+2),sourceType:"xtream",baseUrl:"",username:"",password:"",m3uUrl:"",enabled:true};await saveEx([...ex,l]);serverView(l.id)};
+  $("#addl").onclick=async()=>{const l={id:newListId(),label:"Lista "+(ex.length+2),sourceType:"xtream",baseUrl:"",username:"",password:"",m3uUrl:"",enabled:true,loadLive:true,loadMovies:true,loadSeries:true};await saveEx([...ex,l]);serverView(l.id)};
   document.querySelectorAll(".lst").forEach(el=>{
     const i=+el.dataset.i,q=f=>el.querySelector(`[data-f="${f}"]`),res=el.querySelector(".res");
     q("type").value=(ex[i].sourceType||"xtream").toLowerCase();
     const fl=()=>{const x=q("type").value==="xtream";el.querySelector('[data-g="xt"]').classList.toggle("hide",!x);el.querySelector('[data-g="m3u"]').classList.toggle("hide",x)};fl();q("type").onchange=fl;
-    const read=()=>({id:ex[i].id,label:q("label").value.trim()||"Lista "+(i+2),sourceType:q("type").value,m3uUrl:q("m3u").value.trim(),baseUrl:q("base").value.trim(),username:q("user").value.trim(),password:q("pass").value.trim(),enabled:q("en").checked});
-    el.querySelector('[data-a="save"]').onclick=async()=>{const a=[...ex];a[i]=read();await saveEx(a);toast("Lista guardada");serverView(ex[i].id)};
+    const read=()=>({id:ex[i].id,label:q("label").value.trim()||"Lista "+(i+2),sourceType:q("type").value,m3uUrl:q("m3u").value.trim(),baseUrl:q("base").value.trim(),username:q("user").value.trim(),password:q("pass").value.trim(),enabled:q("en").checked,loadLive:q("cl").checked,loadMovies:q("cm").checked,loadSeries:q("cs").checked});
+    el.querySelector('[data-a="save"]').onclick=async()=>{const a=[...ex];a[i]=read();if(ctNone(a[i]))return toast("Marcá al menos una opción: canales, películas o series");await saveEx(a);toast("Lista guardada");serverView(ex[i].id)};
     el.querySelector('[data-a="test"]').onclick=async()=>{res.innerHTML="<div>Probando…</div>";try{const r=await testList(read());showRes(res,r.ok,r.msg)}catch(e){showRes(res,false,"No se pudo conectar: "+e.message+" · si es http:// necesitás el proxy")}};
     el.querySelector('[data-a="del"]').onclick=async()=>{if(!confirm("¿Eliminar la lista «"+(ex[i].label||"")+"»? Los ocultamientos y renombres de sus categorías quedan guardados pero sin efecto."))return;await saveEx(ex.filter((_,k)=>k!==i));toast("Lista eliminada");serverView()};
   });

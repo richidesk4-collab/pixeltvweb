@@ -20,3 +20,10 @@ match /public_links/{d} {
 ```
   y tocá **Publicar** (ya está en `firestore.rules` de esta carpeta). Sin esa regla el panel te avisa que no pudo guardar.
 - Subí `index.html`, `admin.html` y `sw.js` juntos (`sw.js` pasó a `pixeltv-v12`).
+
+## 16. Elegir qué cargar de cada lista (nuevo)
+- **Panel admin → «Listas de canales»:** la lista principal y cada lista adicional tienen ahora tres casillas, **Canales en vivo / Películas / Series**. Lo que desmarques **no se descarga ni se muestra** (tampoco aparece en «Categorías»). Tiene que quedar al menos una marcada.
+- Las listas que ya tenías siguen mostrando todo (si no hay nada guardado, se toma «todo marcado»).
+- Se guarda en la lista como `loadLive`, `loadMovies` y `loadSeries`; la app Android usa los mismos nombres.
+- Las listas agregadas con «Agregar varias de una vez» o «Sumar a la web» entran con todo marcado: abrí la lista y desmarcá lo que no quieras.
+- Subí `index.html`, `admin.html` y `sw.js` juntos (`sw.js` pasó a `pixeltv-v13`).
