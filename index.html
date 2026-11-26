@@ -1075,6 +1075,13 @@ function play(i){
     if(a.max&&a.active!=null&&+a.active>=+a.max)return" · DIAGNÓSTICO: la cuenta ya está en uso ("+a.active+" de "+a.max+" conexión(es)). Cerrá la reproducción en el otro dispositivo (o en la app), esperá 30 s y tocá Reintentar.";
     return" · DIAGNÓSTICO: la cuenta está activa ("+(a.active??0)+" de "+(a.max??"?")+" conexiones) y la lista de canales sí carga, pero el servidor rechaza los VIDEOS que pide el proxy (IP "+(d.ip||"?")+"). Tu proveedor bloquea las IP de centros de datos; la app y VLC entran con TU IP. Probá «Abrir en la app / VLC» o pedile a tu proveedor una dirección https.";
   }catch{return""}};
+  /* lee la tabla de programa (PMT) de un canal .ts y devuelve los tipos de video/audio que trae */
+  const tsInfo=b=>{const o=[];let pmt=-1;
+    for(let p=0;p+188<=b.length;p+=188){if(b[p]!==0x47)return null;
+      const pid=((b[p+1]&31)<<8)|b[p+2],pus=b[p+1]&64,af=(b[p+3]>>4)&3;let q=p+4;if(af&2)q+=1+b[q];if(!(af&1)||!pus)continue;q+=1+b[q];
+      if(pid===0&&pmt<0&&b[q]===0){const len=((b[q+1]&15)<<8)|b[q+2];for(let k=q+8;k+4<=q+3+len-4;k+=4){if((b[k]<<8)|b[k+1]){pmt=((b[k+2]&31)<<8)|b[k+3];break}}}
+      else if(pid===pmt&&b[q]===2){const len=((b[q+1]&15)<<8)|b[q+2],pi=((b[q+10]&15)<<8)|b[q+11],end=q+3+len-4;let k=q+12+pi;while(k+5<=end){o.push(b[k]);k+=5+(((b[k+3]&15)<<8)|b[k+4])}return o}}
+    return o.length?o:null};
   const diag=async msg=>{
     const ext=((String(i.url).split("?")[0].match(/\.(\w{2,4})$/)||[])[1]||"").toLowerCase(),t0=performance.now(),ac=new AbortController(),tk=setTimeout(()=>ac.abort(),15000);
     try{
@@ -1099,13 +1106,16 @@ function play(i){
       if(has(/A_DTS/)){Au.push("DTS");bad.push("el audio DTS")}
       if(has(/A_TRUEHD/)){Au.push("TrueHD");bad.push("el audio TrueHD")}
       if(has(/A_AAC|mp4a/))Au.push("AAC");if(has(/A_OPUS/))Au.push("Opus");if(has(/A_MPEG\/L3/))Au.push("MP3");
+      const tsT=(!mkv&&!mp4)?tsInfo(u8):null;
+      if(tsT)tsT.forEach(t=>{if(t===0x1B)V.push("H.264");else if(t===0x24){V.push("HEVC (H.265)");if(!can('video/mp4; codecs="hvc1.1.6.L93.B0"'))bad.push("el video HEVC")}else if(t===0x02||t===0x01){V.push("MPEG-2");bad.push("el video MPEG-2")}else if(t===0x0F||t===0x11)Au.push("AAC");else if(t===0x03||t===0x04)Au.push("MP3");else if(t===0x81){Au.push("AC3");if(!can('audio/mp4; codecs="ac-3"'))bad.push("el audio AC3")}else if(t===0x87){Au.push("E-AC3");if(!can('audio/mp4; codecs="ec-3"'))bad.push("el audio E-AC3")}});
       const cont=mkv?"MKV":mp4?"MP4":html?"una página/texto (no es un video)":ext.toUpperCase()||"?";
       let x=" · Archivo "+cont+(V.length?" · video "+V.join("+"):"")+(Au.length?" · audio "+Au.join("+"):"")+".";
       if(html)x+=" El servidor devolvió texto en vez del video: revisá que la cuenta no esté vencida o en uso en otro dispositivo.";
       else if(bad.length)x+=" Este navegador no reproduce "+bad.join(" ni ")+", pero la app Android y VLC sí. Tocá «Abrir en la app / VLC».";
       else if(mkv&&!V_.canPlayType("video/x-matroska"))x+=" Este navegador no abre archivos .mkv. Tocá «Abrir en la app / VLC».";
+      else if(tsT)x+=" El canal llega bien por el proxy, pero este navegador no logró decodificarlo (suele pasar con ciertos canales o con la aceleración de video de la compu). Tocá «Ver con VLC» o probá otro canal.";
       else x+=" El navegador debería poder con este formato: probablemente es un problema de conexión con el servidor (probá «Reintentar»).";
-      if(!ar&&!cr)x+=" El servidor no acepta rangos (Range): con ese tipo de servidor el navegador no puede avanzar ni arrancar bien los .mkv.";
+      if(!ar&&!cr&&!live&&!tsT)x+=" El servidor no acepta rangos (Range): con ese tipo de servidor el navegador no puede avanzar ni arrancar bien los .mkv.";
       x+=" [HTTP "+r.status+" · "+(ct||"sin tipo")+" · respondió en "+ms+" ms]";
       showErr(msg+x)
     }catch(e){clearTimeout(tk);showErr(msg+" · No pude revisar el archivo ("+(e&&e.name==="AbortError"?"el servidor tardó más de 15 s":"el navegador bloqueó el pedido")+").")}

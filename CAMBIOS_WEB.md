@@ -31,9 +31,9 @@ match /public_links/{d} {
 ## 17. Proxy casero (nuevo)
 - `PROXY` (en `index.html` y `admin.html`) apunta ahora al proxy que corre en tu compu, por Tailscale Funnel (dirección fija `https://desktop-n21iq65.taila3f86e.ts.net`, no cambia al reiniciar). Sale con tu IP de casa, para evitar el 403 del servidor IPTV a las IP de Cloudflare.
 - `worker.js` queda como respaldo.
-- `sw.js` pasó a `pixeltv-v18`: subí `index.html`, `admin.html` y `sw.js` juntos.
+- `sw.js` pasó a `pixeltv-v19`: subí `index.html`, `admin.html` y `sw.js` juntos.
 
 ## 18. Reproductor y Juntada (nuevo)
 - **Cartel "No se pudo reproducir" justo antes de arrancar:** el reloj de espera ahora se renueva mientras lleguen datos (hasta 2 min) y la espera inicial subió a 40 s (en vivo / primer intento) y 20 s (siguientes). Si un canal .ts que ya andaba se corta, reconecta solo hasta 4 veces antes de mostrar error.
 - **Juntada:** si el video del invitado todavía no había cargado cuando llegaba el estado de la sala, se perdía y no sincronizaba hasta que alguien pausaba. Ahora, al cargar, pide el estado actual y se pone al día. Margen de sincronía: 1,2 s reproduciendo y 0,4 s en pausa (antes 2,5 s). Latido del anfitrión cada 5 s con invitados (cada 15 s si está solo).
-- Precarga de conexión con el proxy para arrancar más rápido. `sw.js` pasó a `pixeltv-v18`.
+- Precarga de conexión con el proxy para arrancar más rápido. `sw.js` pasó a `pixeltv-v19`.
