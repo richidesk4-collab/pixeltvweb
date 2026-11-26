@@ -44,3 +44,10 @@ match /public_links/{d} {
 - Si el proxy es viejo (o es el worker de Cloudflare), la página usa el método anterior como respaldo.
 - Hay que actualizar también `server.js` del proxy y reiniciarlo (ver LEEME del proxy).
 - Subí `index.html` y `sw.js` juntos (`sw.js` pasó a `pixeltv-v23`).
+
+## 20. Solo admin · categorías «Otros» · sincronía con la app (nuevo)
+- **➕ Agregar por link ahora es solo para administradores:** el botón del menú no aparece para los demás, y además `mlOpen`/`mlAdd` lo bloquean. En `firestore.rules`, la colección `user_data/{uid}/my_links` solo se puede **escribir** siendo admin (**publicá las reglas de nuevo** en Firebase → Firestore → Reglas). Lo que un usuario ya hubiera agregado antes sigue viéndose para él; si querés borrarlo, hay que quitarlo desde el panel de ese usuario o eliminar sus `my_links` en Firestore.
+- **Categorías «Otros» / «Otros · Lista 2»:** son el contenido que el servidor manda sin categoría. Ahora la web les da un id fijo (`__otros`, con el prefijo de la lista) y el panel **Categorías** muestra una entrada «Otros» por cada lista (y también detecta canales M3U sin `group-title`), así que se pueden **ocultar, renombrar o ponerles imagen** como las demás.
+- **Sincronía con la app:** al abrir, la web muestra al instante la copia guardada y actualiza por detrás, pero antes **no volvía a dibujar** la pantalla al terminar: lo que ocultabas o renombrabas en la app recién se veía en la visita siguiente. Ahora se redibuja sola cuando detecta cambios.
+- Las **listas adicionales** (Lista 2, 3…) existen solo en la web; la app solo usa la principal. Si querés que la web muestre exactamente lo mismo que la app, desactivá las listas adicionales en Panel → Listas de canales.
+- Subí `index.html`, `admin.html`, `sw.js` y `firestore.rules` (`sw.js` pasó a `pixeltv-v28`).

@@ -64,7 +64,9 @@ service cloud.firestore {
     // Datos de cada cuenta que se sincronizan entre dispositivos (favoritos, "para ver despues",
     // "Seguir viendo"; ver CloudSyncRepository): cada usuario lee y escribe SOLO lo suyo.
     match /user_data/{userId}/{collectionName}/{docId} {
-      allow read, write: if isOwner(userId);
+      allow read: if isOwner(userId);
+      // «Agregar por link» (my_links): solo lo puede escribir un administrador.
+      allow write: if isOwner(userId) && (collectionName != 'my_links' || isAdmin());
     }
 
     // Reportes de "no funciona" (ver ReportsRepository): cada usuario crea/actualiza SOLO su

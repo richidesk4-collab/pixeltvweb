@@ -146,10 +146,10 @@ async function oneCats(c,type){
     const r=await fetch(px(`${normB(c)}/player_api.php?username=${encodeURIComponent(c.username)}&password=${encodeURIComponent(c.password)}&action=${a}`));
     if(!r.ok)throw new Error("el servidor respondió "+r.status);const j=await r.json().catch(()=>null);
     if(!Array.isArray(j))throw new Error("el servidor no devolvió categorías (revisá usuario, contraseña o vencimiento; si esa lista no tiene este tipo de contenido, desmarcalo en la lista)");
-    return j.map(x=>({id:String(x.category_id),name:x.category_name}));
+    return [...j.map(x=>({id:String(x.category_id),name:x.category_name})),{id:"__otros",name:"Otros"}];   // «Otros» = contenido sin categoría (la web lo muestra así)
   }
   const t=await (await fetch(px(c.m3uUrl))).text();
-  return [...new Set([...t.matchAll(/group-title="([^"]*)"/g)].map(m=>m[1]||"Otros"))].map(n=>({id:n,name:n}));
+  return [...new Set([...t.matchAll(/^#EXTINF[^\n]*$/gm)].map(m=>{const g=m[0].match(/group-title="([^"]*)"/);return g&&g[1]?g[1]:"Otros"}))].map(n=>({id:n,name:n}));
 }
 /* categorías de la lista principal + las listas adicionales (ids con prefijo, igual que en la web) */
 async function catList(type){

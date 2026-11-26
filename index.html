@@ -545,7 +545,7 @@ var api=window.PXINTRO={scrolled:false,left:function(){return(ended||skipped)?0:
   <div id="top"><input id="q" class="hide" placeholder="Buscar canales, películas, series…">
    <button class="dlb fx" id="bdl" title="Descargar la app"></button><button class="ib fx" id="bs" title="Buscar"></button><button class="ib fx" id="beg" title="Guía de programación"></button><i class="vl"></i>
    <div class="gw"><button class="ib fx" id="bgear" title="Ajustes"></button>
-    <div id="menu" class="hide"><button class="fx" id="mpf">Mi perfil</button><button class="fx" id="mam">Modo ambiente</button><a id="adm" class="fx hide" href="admin.html">Panel de administración</a><button class="fx" id="mlk">➕ Agregar por link</button><button class="fx" id="mfy">🎉 Juntada</button><button class="fx" id="out">Cerrar sesión</button></div></div>
+    <div id="menu" class="hide"><button class="fx" id="mpf">Mi perfil</button><button class="fx" id="mam">Modo ambiente</button><a id="adm" class="fx hide" href="admin.html">Panel de administración</a><button class="fx hide" id="mlk">➕ Agregar por link</button><button class="fx" id="mfy">🎉 Juntada</button><button class="fx" id="out">Cerrar sesión</button></div></div>
    <span id="clk"></span></div>
   <div id="main"></div>
   <div id="mbar"><button type="button" class="sdn fx" data-t="main" data-d="-1" aria-label="Subir">▲</button><button type="button" class="sdn fx" data-t="main" data-d="1" aria-label="Bajar">▼</button></div>
@@ -758,11 +758,11 @@ async function buildList(C,pre,lx,skipLive){
     const cr=`${base(C)}/%T/${encodeURIComponent(C.username)}/${encodeURIComponent(C.password)}/`;
     const cm=a=>Object.fromEntries((a||[]).map(c=>[c.category_id,c.category_name])),ord=a=>Object.fromEntries((a||[]).map((c,n)=>[String(c.category_id),n])),off=lx*1000;
     const doLive=async()=>{if(skipLive||C.loadLive===false)return;const [lc,ls]=await Promise.all([xt(C,"get_live_categories"),xt(C,"get_live_streams")]),lcm=cm(lc),lo=ord(lc);
-      T.live=(ls||[]).map(x=>tag({name:x.name,logo:x.stream_icon,cat:lcm[x.category_id]||"Otros",url:cr.replace("%T","live")+x.stream_id+".ts",alt:cr.replace("%T","live")+x.stream_id+".m3u8",id:pre+x.stream_id,rid:String(x.stream_id),cid:pre+x.category_id,o:(lo[x.category_id]??999)+off}));};
+      T.live=(ls||[]).map(x=>tag({name:x.name,logo:x.stream_icon,cat:lcm[x.category_id]||"Otros",url:cr.replace("%T","live")+x.stream_id+".ts",alt:cr.replace("%T","live")+x.stream_id+".m3u8",id:pre+x.stream_id,rid:String(x.stream_id),cid:pre+(lcm[x.category_id]?x.category_id:"__otros"),o:(lo[x.category_id]??999)+off}));};
     const doVod=async()=>{if(C.loadMovies===false)return;const [vc,vs]=await Promise.all([xt(C,"get_vod_categories"),xt(C,"get_vod_streams")]),vcm=cm(vc),vo=ord(vc);
-      T.movies=(vs||[]).map(x=>tag({name:x.name,logo:x.stream_icon,cat:vcm[x.category_id]||"Otros",url:cr.replace("%T","movie")+x.stream_id+"."+(x.container_extension||"mp4"),poster:1,id:pre+x.stream_id,rid:String(x.stream_id),cid:pre+x.category_id,o:(vo[x.category_id]??999)+off}));};
+      T.movies=(vs||[]).map(x=>tag({name:x.name,logo:x.stream_icon,cat:vcm[x.category_id]||"Otros",url:cr.replace("%T","movie")+x.stream_id+"."+(x.container_extension||"mp4"),poster:1,id:pre+x.stream_id,rid:String(x.stream_id),cid:pre+(vcm[x.category_id]?x.category_id:"__otros"),o:(vo[x.category_id]??999)+off}));};
     const doSer=async()=>{if(C.loadSeries===false)return;const [sc,ss]=await Promise.all([xt(C,"get_series_categories").catch(()=>[]),xt(C,"get_series").catch(()=>[])]),scm=cm(sc),so=ord(sc);
-      T.series=(ss||[]).map(x=>tag({name:x.name,logo:x.cover,cat:scm[x.category_id]||"Otros",id:pre+x.series_id,rid:String(x.series_id),cid:pre+x.category_id,poster:1,o:(so[x.category_id]??999)+off}));};
+      T.series=(ss||[]).map(x=>tag({name:x.name,logo:x.cover,cat:scm[x.category_id]||"Otros",id:pre+x.series_id,rid:String(x.series_id),cid:pre+(scm[x.category_id]?x.category_id:"__otros"),poster:1,o:(so[x.category_id]??999)+off}));};
     if(window.__LITE){await doLive();await doVod();await doSer()}   // una por vez: baja el pico de memoria (iPhone)
     else await Promise.all([doLive(),doVod(),doSer()]);
   }else{
@@ -1933,6 +1933,7 @@ function mlList(){
   });
 }
 async function mlAdd(){
+  if(!isAdm){mlMsg("Solo el administrador puede agregar links.","#FF5B7A");return}
   const name=$("#mln").value.trim().slice(0,80),logo=$("#mli").value.trim(),cat=$("#mlc").value.trim().slice(0,40),mode=$("#mlk2").value;
   if(GUEST||!auth.currentUser){mlMsg("Necesitás iniciar sesión con tu cuenta para guardar links.","#FF5B7A");return}
   if(!name){mlMsg("Poné un nombre.","#FFC857");$("#mln").focus();return}
@@ -1959,6 +1960,7 @@ async function mlAdd(){
   mlList();
 }
 function mlOpen(){
+  if(!isAdm){gt("Solo el administrador puede agregar links.",false);return}
   if(GUEST){gt("Los invitados no pueden agregar links.",false);return}
   $("#menu").classList.add("hide");mlMsg("");mlType(mlT);mlList();$("#ml").classList.remove("hide");$("#ml").scrollTop=0;$("#mln").focus({preventScroll:true});
 }
@@ -1984,11 +1986,12 @@ async function startApp(u){
   const cached=!window.__IOS&&!window.__SAFE&&c&&c.uid===u.uid&&Date.now()-c.t<6048e5?c:null;   // en iPhone no se guarda copia del catálogo: duplicarlo en memoria cerraba Safari
   if(ok instanceof Error){if(!cached)throw ok}          // sin conexión: si hay copia, entra igual
   else if(!ok){if(JC)return guestStart(u);await signOut(auth);$("#err").textContent="Tu cuenta está vencida o desactivada.";return}
-  $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#adm").classList.toggle("hide",!isAdm);hideBoot();
+  $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#adm").classList.toggle("hide",!isAdm);$("#mlk").classList.toggle("hide",!isAdm);hideBoot();
   try{localStorage.setItem("pixeltv_in","1")}catch{}
   if(cached){                                           // entra al instante con lo guardado y actualiza por detrás
     items=cached.items;cfg=cached.cfg;CIMG=cached.CIMG||{};LISTS=cached.LISTS||{"":cfg};await loadUserData();
-    loadCatalog().then(cacheSave).catch(()=>{});
+    const sig=()=>["live","movies","series"].map(k=>k+items[k].length+[...new Set(items[k].map(i=>i.cid+"="+i.cat))].join("|")).join("~"),s0=sig();
+    loadCatalog().then(()=>{cacheSave();if(sig()!==s0&&$("#pl").style.display!=="block"){buildSide();render(false)}}).catch(()=>{});   /* lo que el admin cambió en la app (ocultar, renombrar) se ve sin cerrar y abrir de nuevo */
   }else{$("#main").innerHTML='<p class="empty">Cargando catálogo…</p>';await loadCatalog();cacheSave()}
   restoring=true;
   if(st){mode=st.mode||"live";sel=st.sel??null;full=!!st.full}else{mode="live";sel=null;full=false}
