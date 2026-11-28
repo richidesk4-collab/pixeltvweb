@@ -1,0 +1,275 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      // NOTE: the app saves the user's role in lowercase ("admin"), so the
+      // comparison here must be case-insensitive. Comparing against the
+      // literal 'ADMIN' meant any admin account other than the hardcoded
+      // admin@pixeltv.app email silently failed every admin write (categories,
+      // movies, series, hidden items, images, live channel overrides, etc.)
+      // with a Firestore permission-denied error.
+      return isAuthenticated() && 
+        (
+          request.auth.token.email == 'admin@pixeltv.app' ||
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role.lower() == 'admin'
+        );
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // true si el campo [k] existe, es texto y mide como maximo [max] caracteres.
+    function strMax(d, k, max) {
+      return d.get(k, '') is string && d.get(k, '').size() <= max;
+    }
+
+    // Watch Party rooms (synced VOD watch sessions + chat, see WatchPartyRepository).
+    // The 6-char room code is the capability: signed-in users share it with each other.
+    // Only an authenticated user can create a room, and only as themselves (hostUid must
+    // match their own uid); anyone signed in who has the code can read it, push playback
+    // updates (host device) or increment/decrement participantCount (join/leave), and
+    // read/send chat messages in its "messages" subcollection.
+    match /watch_parties/{code} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.data.hostUid == request.auth.uid;
+      // Control compartido (ver index.html: pushState / switchParty / joinParty / endParty).
+      // Cualquier usuario con sesion (tambien invitados anonimos) puede pausar, avanzar y cambiar
+      // de pelicula o serie: eso escribe positionMs, isPlaying, updatedAt, by, byName, contentUrl,
+      // contentTitle, contentType, contentId, contentPoster, contentSubtitle, seriesId.
+      // Lo que NO se puede tocar nunca: hostUid y code. El resto del "perfil" de la sala
+      // (hostName, createdAt, active, cat) solo lo cambia el anfitrion (cierra la sala y borra "cat").
+      // participantCount siempre sube o baja de a 1 (unirse / salir).
+      allow update: if isAuthenticated() &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['hostUid', 'code']) && (
+          resource.data.hostUid == request.auth.uid ||
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['hostName', 'createdAt', 'active', 'cat'])
+        ) && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['participantCount']) ||
+          math.abs(request.resource.data.participantCount - resource.data.participantCount) == 1
+        );
+
+      match /messages/{messageId} {
+        allow read: if isAuthenticated();
+        allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      }
+    }
+
+    // Datos de cada cuenta que se sincronizan entre dispositivos (favoritos, "para ver despues",
+    // "Seguir viendo"; ver CloudSyncRepository): cada usuario lee y escribe SOLO lo suyo.
+    match /user_data/{userId}/{collectionName}/{docId} {
+      allow read: if isOwner(userId);
+      // «Agregar por link» (my_links): solo lo puede escribir un administrador.
+      allow write: if isOwner(userId) && (collectionName != 'my_links' || isAdmin());
+    }
+
+    // Reportes de "no funciona" (ver ReportsRepository): cada usuario crea/actualiza SOLO su
+    // propio reporte; los lee y borra (marcar resuelto) solo el admin.
+    match /broken_reports/{reportId} {
+      allow create, update: if isAuthenticated() && request.resource.data.reporterUid == request.auth.uid;
+      allow read, delete: if isAdmin();
+    }
+
+    // Pedidos de contenido (película / serie / canal que el cliente no encuentra; ver «Pedir» en la página).
+    //  - cada usuario crea SOLO sus pedidos (requesterUid == su uid) y siempre como «pending»;
+    //  - el cliente lee y borra los suyos; el admin lee, cambia el estado (agregado / no disponible) y borra todos.
+    match /content_requests/{reqId} {
+      allow create: if isAuthenticated() && request.resource.data.requesterUid == request.auth.uid &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.get('title', '') is string && request.resource.data.get('title', '').size() >= 2 &&
+        strMax(request.resource.data, 'title', 120) && strMax(request.resource.data, 'note', 200) &&
+        strMax(request.resource.data, 'type', 20) && strMax(request.resource.data, 'requesterName', 80) && strMax(request.resource.data, 'profile', 40);
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.requesterUid == request.auth.uid);
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (isAuthenticated() && resource.data.requesterUid == request.auth.uid);
+    }
+
+    // Users collection:
+    // - Authenticated users can read their own profile.
+    // - Admins can read, create, update, delete all users.
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Settings collection:
+    // - Server and Public settings can be read by any authenticated client.
+    // - Only Admins can modify settings.
+    // Links de descarga de la app: los lee cualquiera (el botón «Descargar» de la página se ve
+    // antes de iniciar sesión) y solo los cambia un admin (Panel admin → Descargas).
+    match /public_links/{linkDoc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{settingDoc} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Announcements collection:
+    // - Clients can read active announcements.
+    // - Only Admins can write/delete announcements.
+    match /announcements/{announcementId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Custom Movies collection:
+    // - All authenticated users can read the catalog.
+    // - Only Admins can create, edit, or delete custom movies.
+    match /movies/{movieId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Custom Series collection:
+    // - All authenticated users can read the series catalog.
+    // - Only Admins can create, edit, or delete custom series.
+    match /series/{seriesId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Hidden Categories collection:
+    // - All authenticated users need to read this to filter their catalog view.
+    // - Only Admins can hide/unhide categories.
+    match /hidden_categories/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Hidden Items collection (channels/movies/series marked as removed by an admin):
+    // - All authenticated users need to read this to filter their catalog view.
+    // - Only Admins can hide/unhide items.
+    match /hidden_items/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Content Images collection (custom artwork an admin set for a category,
+    // channel, movie or series, overriding/filling in the provider's own icon):
+    // - All authenticated users need to read this so the custom artwork shows
+    //   up in their catalog.
+    // - Only Admins can set or remove a custom image.
+    match /content_images/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Custom Live Channels collection (admin-created live channels -- direct URL or
+    // YouTube -- see AdminLiveChannelsScreen. "custom_live_channels" in Firestore):
+    // - All authenticated users need to read this so these channels show up in their
+    //   Live TV catalog alongside the provider's own channels.
+    // - Only Admins can create, edit, or delete a custom live channel.
+    match /custom_live_channels/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Live Channel Overrides collection (admin-set rename/re-category for a
+    // live channel, see AdminManageLiveChannelsScreen):
+    // - All authenticated users need to read this so the renamed
+    //   name/category shows up in their catalog.
+    // - Only Admins can set or remove an override.
+    match /live_channel_overrides/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Nombres de categorias cambiados / categorias propias creadas por el admin
+    // (colección "category_overrides"). Todos los usuarios leen; solo el admin escribe.
+    match /category_overrides/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Crash reports (mirrored by util/CrashReporter.kt + Telemetry.logNonFatal, in
+    // addition to Crashlytics itself) so AdminDiagnosticsScreen can list them:
+    // - Any device can report its OWN crash (create only, no update). Deliberately NOT
+    //   gated on isAuthenticated(): a crash on the login screen (before any session
+    //   exists) is exactly the kind of thing this is meant to catch, so it can't require
+    //   being logged in first. The write only ever contains stack traces/device info,
+    //   never user data.
+    // - Only Admins can read or delete reports.
+    match /crash_reports/{docId} {
+      // Sigue sin exigir sesion (ver comentario de arriba), pero ahora solo acepta documentos
+      // con la forma exacta que escribe la app y con tamanos acotados, para que nadie pueda
+      // llenar la coleccion de basura ni de documentos gigantes.
+      allow create: if request.resource.data.keys().hasOnly([
+          'message', 'context', 'exceptionType', 'stackTrace', 'fatal',
+          'deviceType', 'deviceModel', 'appVersion', 'timestamp'
+        ]) &&
+        request.resource.data.keys().hasAll(['message', 'exceptionType', 'fatal', 'timestamp']) &&
+        request.resource.data.fatal is bool &&
+        request.resource.data.timestamp is int &&
+        strMax(request.resource.data, 'message', 2000) &&
+        strMax(request.resource.data, 'context', 300) &&
+        strMax(request.resource.data, 'exceptionType', 300) &&
+        strMax(request.resource.data, 'stackTrace', 4100) &&
+        strMax(request.resource.data, 'deviceType', 100) &&
+        strMax(request.resource.data, 'deviceModel', 150) &&
+        strMax(request.resource.data, 'appVersion', 50);
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // Analytics daily counters (mirrored by util/Telemetry.kt alongside the real
+    // Firebase Analytics event) so AdminDiagnosticsScreen can show basic usage stats
+    // in-app without BigQuery export (which needs the Blaze plan):
+    // - Any device can bump today's counter for an event it just fired (e.g. a failed
+    //   login attempt happens before there's a session, same reasoning as above).
+    // - Only Admins can read the aggregated counts.
+    match /analytics_daily/{docId} {
+      allow read, delete: if isAdmin();
+      // Cada documento es "<fecha>_<evento>" y solo se puede crear con count == 1 o subir el
+      // contador de a 1 (como hace FieldValue.increment(1) en Telemetry.kt). Antes era
+      // `write: if true`, o sea cualquiera podia poner cualquier numero o borrar todo.
+      allow create: if request.resource.data.keys().hasOnly(['date', 'event', 'count', 'updatedAt']) &&
+        request.resource.data.count == 1 &&
+        request.resource.data.date is string && request.resource.data.date.size() == 10 &&
+        request.resource.data.event is string && request.resource.data.event.size() <= 60 &&
+        docId == request.resource.data.date + '_' + request.resource.data.event;
+      allow update: if request.resource.data.keys().hasOnly(['date', 'event', 'count', 'updatedAt']) &&
+        request.resource.data.count == resource.data.count + 1 &&
+        request.resource.data.date == resource.data.date &&
+        request.resource.data.event == resource.data.event;
+    }
+
+    // ---- Juntadas: en linea, directorio y amigos (ver LEEME seccion 9 y 10B) ----
+
+    // Estado "en linea" de cada usuario: todos con sesion lo leen, cada uno escribe solo el suyo.
+    match /presence/{uid} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Directorio usuario -> uid, para que tus amigos te encuentren por nombre de usuario.
+    match /directory/{u} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      allow update: if isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
+    // Solicitudes de amistad. Id del documento: "<usuarioDestino>__<uidOrigen>".
+    //  - cualquiera con sesion las lee (la pantalla filtra por toUsername / fromUid);
+    //  - solo se crean a nombre propio (fromUid == tu uid);
+    //  - el que la envio puede volver a enviarla; el destinatario solo cambia status / toUid / toName (aceptar);
+    //  - se borran al rechazar o cuando el emisor ve que fue aceptada.
+    match /friend_requests/{id} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.data.fromUid == request.auth.uid;
+      allow update: if isAuthenticated() && (
+        resource.data.fromUid == request.auth.uid ||
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'toUid', 'toName'])
+      );
+      allow delete: if isAuthenticated();
+    }
+  }
+}
