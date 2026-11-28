@@ -76,6 +76,20 @@ service cloud.firestore {
       allow read, delete: if isAdmin();
     }
 
+    // Pedidos de contenido (película / serie / canal que el cliente no encuentra; ver «Pedir» en la página).
+    //  - cada usuario crea SOLO sus pedidos (requesterUid == su uid) y siempre como «pending»;
+    //  - el cliente lee y borra los suyos; el admin lee, cambia el estado (agregado / no disponible) y borra todos.
+    match /content_requests/{reqId} {
+      allow create: if isAuthenticated() && request.resource.data.requesterUid == request.auth.uid &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.get('title', '') is string && request.resource.data.get('title', '').size() >= 2 &&
+        strMax(request.resource.data, 'title', 120) && strMax(request.resource.data, 'note', 200) &&
+        strMax(request.resource.data, 'type', 20) && strMax(request.resource.data, 'requesterName', 80) && strMax(request.resource.data, 'profile', 40);
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.requesterUid == request.auth.uid);
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (isAuthenticated() && resource.data.requesterUid == request.auth.uid);
+    }
+
     // Users collection:
     // - Authenticated users can read their own profile.
     // - Admins can read, create, update, delete all users.

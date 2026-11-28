@@ -1,6 +1,6 @@
 // Service worker de Pixel TV (PWA). Solo guarda la "cáscara" de la página; nunca toca
 // Firebase, el proxy ni los streams (todo lo que no sea de este mismo dominio pasa directo).
-const V = "pixeltv-v30";
+const V = "pixeltv-v31";
 const SHELL = ["./", "index.html", "icon.png", "logo.png", "manifest.webmanifest"];
 
 self.addEventListener("install", e => {
