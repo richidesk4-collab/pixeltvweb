@@ -90,6 +90,40 @@ service cloud.firestore {
       allow delete: if isAdmin() || (isAuthenticated() && resource.data.requesterUid == request.auth.uid);
     }
 
+    // Calendario de partidos y eventos: lo carga el admin (Panel → Calendario) y lo ven todos los clientes.
+    match /calendar_events/{eventId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Reseñas y votos 👍/👎. Cada cliente maneja SOLO su voto por título (el id es «clave__uid»); el admin los modera.
+    match /content_votes/{voteId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && request.resource.data.uid == request.auth.uid &&
+        voteId == request.resource.data.key + '__' + request.auth.uid &&
+        (request.resource.data.v == 1 || request.resource.data.v == -1) &&
+        strMax(request.resource.data, 'text', 280) && strMax(request.resource.data, 'name', 40) && strMax(request.resource.data, 'title', 100) && strMax(request.resource.data, 'key', 90);
+      allow delete: if isAdmin() || (isAuthenticated() && resource.data.uid == request.auth.uid);
+    }
+
+    // Datos de contacto del cliente: WhatsApp (para avisarle antes de que venza el plan) y fecha de nacimiento (para saludarlo).
+    // Cada cliente carga y ve SOLO los suyos; el admin los ve y edita todos (también marca «avisado»).
+    match /contacts/{uid} {
+      allow create, update: if isAuthenticated() && request.auth.uid == uid && request.resource.data.uid == uid &&
+        strMax(request.resource.data, 'phone', 16) && strMax(request.resource.data, 'username', 60) && strMax(request.resource.data, 'name', 80) &&
+        (!('d' in request.resource.data) || (request.resource.data.d is int && request.resource.data.d >= 1 && request.resource.data.d <= 31)) &&
+        (!('m' in request.resource.data) || (request.resource.data.m is int && request.resource.data.m >= 1 && request.resource.data.m <= 12)) &&
+        (!('y' in request.resource.data) || (request.resource.data.y is int && request.resource.data.y >= 1900 && request.resource.data.y <= 2100));
+      allow create, update, delete: if isAdmin();
+      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == uid);
+      allow delete: if isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Datos solo del admin (plantillas de WhatsApp, etc.).
+    match /admin_data/{docId} {
+      allow read, write: if isAdmin();
+    }
+
     // Users collection:
     // - Authenticated users can read their own profile.
     // - Admins can read, create, update, delete all users.

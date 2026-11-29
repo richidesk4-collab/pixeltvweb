@@ -75,10 +75,14 @@ a{color:#b697ff}
  .tab{width:auto;flex:none;padding:9px 13px;white-space:nowrap}
  #top{padding:18px 16px 2px}#ptitle{font-size:1.35rem}main{padding:10px 16px 50px}
 }
+
+#wam,#waq{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}#wam.hide,#waq.hide{display:none}
+.wamc{width:min(100%,520px);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 </style></head><body>
 <div id="login" class="hide"><div class="lc"><img src="logo.png" alt="Pixel TV"><h2>Panel de administración</h2><p class="sub">Ingresá con tu cuenta de administrador</p><input id="lu" placeholder="Usuario o correo admin" autocomplete="username" autocapitalize="none"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="btn" id="go">Entrar</button><p id="err" class="bad"></p></div></div>
 
-<div id="app" class="hide"><aside id="side"><div class="brand"><img src="icon.png" alt=""><div>Pixel TV<small>Panel de administración</small></div></div><div class="grp">General</div><button class="tab on" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Resumen</span></button><button class="tab" data-t="users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5a6 6 0 013.5 5.5"/></svg><span>Usuarios</span></button><button class="tab" data-t="server"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>Listas de canales</span></button><div class="grp">Contenido</div><button class="tab" data-t="cat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>Categorías</span></button><button class="tab" data-t="ch"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M8 2.5l4 3.5 4-3.5"/></svg><span>Canales extra</span></button><button class="tab" data-t="mv"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 3v18M17 3v18M3 12h18M3 7.5h4M3 16.5h4M17 7.5h4M17 16.5h4"/></svg><span>Películas extra</span></button><button class="tab" data-t="sr"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Series extra</span></button><div class="grp">Sistema</div><button class="tab" data-t="ann"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg><span>Anuncios</span></button><button class="tab" data-t="rep"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><span>Errores de la app</span></button><button class="tab" data-t="dg"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Probar conexión</span></button><button class="tab" data-t="pub"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 005 5L21 13l-8 8-5-5 8-8z"/><path d="M3 21l4-4"/></svg><span>Modo mantenimiento</span></button><button class="tab" data-t="dl"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span>Descargas</span></button><button class="tab" data-t="req"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v14"/></svg><span>Pedidos</span></button><button class="tab" data-t="plans"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 6.5H9.5a3 3 0 000 6h5a3 3 0 010 6H6"/></svg><span>Precios</span></button><div class="sp"></div><a href="index.html" class="tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg><span>Ver app</span></a><button class="tab" id="out"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M16 8l4 4-4 4M20 12H9"/></svg><span>Salir</span></button></aside><div id="content"><div id="top"><h1 id="ptitle"></h1><p id="psub"></p></div><main id="main"></main></div></div><div id="toast"></div>
+<div id="app" class="hide"><aside id="side"><div class="brand"><img src="icon.png" alt=""><div>Pixel TV<small>Panel de administración</small></div></div><div class="grp">General</div><button class="tab on" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Resumen</span></button><button class="tab" data-t="users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5a6 6 0 013.5 5.5"/></svg><span>Usuarios</span></button><button class="tab" data-t="server"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>Listas de canales</span></button><div class="grp">Contenido</div><button class="tab" data-t="cat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>Categorías</span></button><button class="tab" data-t="ch"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M8 2.5l4 3.5 4-3.5"/></svg><span>Canales extra</span></button><button class="tab" data-t="mv"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 3v18M17 3v18M3 12h18M3 7.5h4M3 16.5h4M17 7.5h4M17 16.5h4"/></svg><span>Películas extra</span></button><button class="tab" data-t="sr"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Series extra</span></button><div class="grp">Sistema</div><button class="tab" data-t="ann"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg><span>Anuncios</span></button><button class="tab" data-t="rep"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><span>Errores de la app</span></button><button class="tab" data-t="dg"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Probar conexión</span></button><button class="tab" data-t="pub"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 005 5L21 13l-8 8-5-5 8-8z"/><path d="M3 21l4-4"/></svg><span>Modo mantenimiento</span></button><button class="tab" data-t="dl"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span>Descargas</span></button><button class="tab" data-t="req"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v14"/></svg><span>Pedidos</span></button><button class="tab" data-t="plans"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 6.5H9.5a3 3 0 000 6h5a3 3 0 010 6H6"/></svg><span>Precios</span></button><button class="tab" data-t="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Calendario</span></button><button class="tab" data-t="rev"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span>Reseñas</span></button><button class="tab" data-t="faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg><span>Ayuda</span></button><button class="tab" data-t="wat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.8 7L4 20l1.1-4.7A8 8 0 1121 12z"/></svg><span>Plantillas</span></button><div class="sp"></div><a href="index.html" class="tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg><span>Ver app</span></a><button class="tab" id="out"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M16 8l4 4-4 4M20 12H9"/></svg><span>Salir</span></button></aside><div id="content"><div id="top"><h1 id="ptitle"></h1><p id="psub"></p></div><main id="main"></main></div></div><div id="toast"></div>
 
 <script>
 /* Al ocultar una categoría (o guardar/borrar cualquier cosa) la pantalla se vuelve a dibujar, pero ya NO te manda arriba:
@@ -129,9 +133,9 @@ onAuthStateChanged(auth,async u=>{
   $("#login").classList.add("hide");$("#app").classList.remove("hide");show();
 });
 document.querySelectorAll(".tab[data-t]").forEach(t=>t.onclick=()=>{tab=t.dataset.t;document.querySelectorAll(".tab[data-t]").forEach(x=>x.classList.toggle("on",x===t));show()});
-const TIPS={req:"Lo que tus clientes piden desde la página (películas, series o canales que no encuentran). Marcá «Ya está agregado» cuando lo cargues: el cliente lo ve en «Mis pedidos».",plans:"Precio por mes, descuentos por cantidad de meses, formas de pago y WhatsApp que usa la página en «Crear cuenta» y «Renovar». Se aplica sola, sin tocar el código.",dl:"Cambiá acá los links de descarga de la app (Android, Smart TV, iPhone y PC). La página los toma sola: no hace falta tocar el código.",home:"Un vistazo rápido: cuántos usuarios hay, qué listas están conectadas y cómo anda la app.",users:"Acá creás las cuentas de tus clientes: usuario, contraseña y cuándo vencen. Con «+30 días» renovás en un toque.",server:"Acá cargás las LISTAS de canales, películas y series (tu servicio IPTV). La principal es la que usa la app; las adicionales se suman en la web.",cat:"Ordená cómo se ven las categorías: cambiales el nombre, ponele una imagen o escondelas. Elegí arriba si son de TV, Películas o Series.",ch:"Canales sueltos que agregás vos (link directo o YouTube), aparte de tus listas.",mv:"Películas sueltas que subís vos con su link, aparte de tus listas.",sr:"Series sueltas con sus episodios, aparte de tus listas.",ann:"Mensajes que les aparecen a todos los usuarios en la app (novedades, avisos de corte, etc.).",rep:"Arriba: contenido que los usuarios reportaron como «no funciona» (botón Reportar). Abajo: errores técnicos de la app. Si está vacío, todo va bien.",dg:"Tocá «Probar todo»: revisa Firebase, el proxy y tu lista, y te dice qué está fallando.",pub:"Pausá toda la app con el modo mantenimiento y dejá un mensaje, o poné un aviso fijo y tu contacto de soporte."};
+const TIPS={cal:"Partidos y eventos que ven los clientes en 📅 Calendario. Poné el canal (o varios separados por coma): el botón «Ver ahora» lo busca solo.",rev:"Opiniones y votos 👍/👎 que dejan los clientes en cada película o serie. Podés borrar las que no corresponden.",faq:"Las preguntas frecuentes del Centro de ayuda de la página. Una pregunta por bloque, separadas por una línea en blanco.",wat:"Mensajes listos para mandar por WhatsApp desde Usuarios y desde las alertas. Podés usar {nombre} {usuario} {vence} {cuando} {precio}.",req:"Lo que tus clientes piden desde la página (películas, series o canales que no encuentran). Marcá «Ya está agregado» cuando lo cargues: el cliente lo ve en «Mis pedidos».",plans:"Precio por mes, descuentos por cantidad de meses, formas de pago y WhatsApp que usa la página en «Crear cuenta» y «Renovar». Se aplica sola, sin tocar el código.",dl:"Cambiá acá los links de descarga de la app (Android, Smart TV, iPhone y PC). La página los toma sola: no hace falta tocar el código.",home:"Un vistazo rápido: cuántos usuarios hay, qué listas están conectadas y cómo anda la app.",users:"Acá creás las cuentas de tus clientes: usuario, contraseña y cuándo vencen. Con «+30 días» renovás en un toque.",server:"Acá cargás las LISTAS de canales, películas y series (tu servicio IPTV). La principal es la que usa la app; las adicionales se suman en la web.",cat:"Ordená cómo se ven las categorías: cambiales el nombre, ponele una imagen o escondelas. Elegí arriba si son de TV, Películas o Series.",ch:"Canales sueltos que agregás vos (link directo o YouTube), aparte de tus listas.",mv:"Películas sueltas que subís vos con su link, aparte de tus listas.",sr:"Series sueltas con sus episodios, aparte de tus listas.",ann:"Mensajes que les aparecen a todos los usuarios en la app (novedades, avisos de corte, etc.).",rep:"Arriba: contenido que los usuarios reportaron como «no funciona» (botón Reportar). Abajo: errores técnicos de la app. Si está vacío, todo va bien.",dg:"Tocá «Probar todo»: revisa Firebase, el proxy y tu lista, y te dice qué está fallando.",pub:"Pausá toda la app con el modo mantenimiento y dejá un mensaje, o poné un aviso fijo y tu contacto de soporte."};
 const goTab=t=>document.querySelector(`.tab[data-t="${t}"]`)?.click();
-const show=()=>{const t=document.querySelector(".tab[data-t].on");$("#ptitle").textContent=t?t.textContent.trim():"";$("#psub").textContent=TIPS[tab]||"";window.__admFresh&&window.__admFresh();scrollTo(0,0);return show_()};const show_=()=>({home:homeView,rep:repView,dg:dgView,cat:catView,ch:chView,mv:mvView,sr:srView,req:reqView,plans:plansView,users:usersView,server:serverView,pub:pubView,dl:dlView,ann:annView}[tab])();
+const show=()=>{const t=document.querySelector(".tab[data-t].on");$("#ptitle").textContent=t?t.textContent.trim():"";$("#psub").textContent=TIPS[tab]||"";window.__admFresh&&window.__admFresh();scrollTo(0,0);return show_()};const show_=()=>({home:homeView,rep:repView,dg:dgView,cat:catView,ch:chView,mv:mvView,sr:srView,req:reqView,plans:plansView,cal:calView,rev:revView,faq:faqView,wat:watView,users:usersView,server:serverView,pub:pubView,dl:dlView,ann:annView}[tab])();
 
 
 const px=u=>PROXY&&/^http:/i.test(u)?PROXY+encodeURIComponent(u):u;
@@ -246,11 +250,11 @@ async function homeView(){
   const ev={};an.filter(a=>a.date>=day(7)).forEach(a=>ev[a.event]=(ev[a.event]||0)+(a.count||0));
   const evs=Object.entries(ev).sort((a,b)=>b[1]-a[1]).slice(0,12),c7=cr.filter(c=>c.timestamp>now-7*DAY).length;
   const S=(v,t,c="")=>`<div><b class="${c}">${v}</b><small>${t}</small></div>`;
-  $("#main").innerHTML=listsBox+`<div class="box"><h3>Usuarios</h3><div class="st">${S(us.length,"Total")}${S(act.length,"Activos","ok")}${S(exp.length,"Vencidos","bad")}${S(soon.length,"Vencen en 7 días")}${S(us.filter(u=>u.role==="admin").length,"Admins")}</div></div>
+  const AL=await admAlerts();admAlertBadge(AL);$("#main").innerHTML=admAlertsHtml(AL)+listsBox+`<div class="box"><h3>Usuarios</h3><div class="st">${S(us.length,"Total")}${S(act.length,"Activos","ok")}${S(exp.length,"Vencidos","bad")}${S(soon.length,"Vencen en 7 días")}${S(us.filter(u=>u.role==="admin").length,"Admins")}</div></div>
   <div class="box"><h3>Contenido agregado a mano</h3><div class="st">${S(ch.length,"Canales")}${S(mv.length,"Películas")}${S(sr.length,"Series")}${S(ann.length,"Anuncios")}</div></div>
   <div class="box"><h3>Salud de la app (7 días)</h3><div class="st">${S(c7,"Errores reportados",c7?"bad":"ok")}${S(cr.length,"Errores guardados")}</div></div>
   <div class="box"><h3>Eventos más usados (7 días)</h3>${evs.length?evs.map(([e,c])=>`<div class="u"><span>${esc(e)}</span><b>${c}</b></div>`).join(""):"<small>Sin datos todavía</small>"}</div>`;
-  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goTab(b.dataset.go));
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goTab(b.dataset.go));admAlertsWire(AL);
 }
 /* ---------- REPORTES DE ERRORES ---------- */
 async function repView(){
@@ -317,16 +321,17 @@ async function usersView(){
   $("#main").innerHTML='<div class="box">Cargando…</div>';
   const snap=await getDocs(collection(db,"users"));
   const list=snap.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>(a.username||"").localeCompare(b.username||""));
+  const CT=await contactsMap();list.forEach(u=>mergeContact(u,CT[u.uid]));
   $("#main").innerHTML=`<div class="box"><h3>Nuevo usuario</h3><div class="row">
   <div><label>Usuario</label><input id="nu"></div><div><label>Contraseña (mín. 6)</label><input id="np"></div>
   <div><label>Nombre</label><input id="nn"></div><div><label>Vence (vacío = nunca)</label><input id="ne" type="date"></div>
-  <div><label>Dispositivos</label><input id="nd" type="number" value="1" min="1"></div><div><label>Rol</label><select id="nr"><option value="user">Usuario</option><option value="admin">Admin</option></select></div></div>
+  <div><label>Dispositivos</label><input id="nd" type="number" value="1" min="1"></div><div><label>WhatsApp (opcional)</label><input id="nph" placeholder="3865740218"></div><div><label>Nacimiento (opcional)</label><input id="nbd" type="date"></div><div><label>Rol</label><select id="nr"><option value="user">Usuario</option><option value="admin">Admin</option></select></div></div>
   <button class="btn" id="mk">Crear usuario</button></div>
   <div class="box"><h3>Usuarios (${list.length})</h3>${list.map(u=>{
     const exp=u.expirationDate>0&&Date.now()>u.expirationDate,st=!exp&&u.active!==false&&(u.status||"active")==="active";
     return `<div class="u"><div><b>${esc(u.username||u.email)}</b> <small>${esc(u.role||"user")} · ${u.maxDevices||1} disp.</small><br>
-    <small class="${st?"ok":"bad"}">${exp?"Vencido":st?"Activo":"Desactivado"}</small> <small>· vence: ${fmt(u.expirationDate)}</small></div>
-    <div class="row" style="flex:0 0 auto"><button class="btn s" data-r="${u.uid}">+30 días</button>
+    <small class="${st?"ok":"bad"}">${exp?"Vencido":st?"Activo":"Desactivado"}</small> <small>· vence: ${fmt(u.expirationDate)}</small>${u.phone?` <small>· 📞 ${esc(u.phone)}</small>`:` <small class="bad">· sin WhatsApp</small>`}${u.bd?` <small>· 🎂 ${bdTxt(u.bd)}</small>`:""}${u.noticed&&u.noticed===u.expirationDate?` <small class="ok">· ✓ avisado</small>`:""}</div>
+    <div class="row" style="flex:0 0 auto"><button class="btn s" data-w="${u.uid}">💬 WhatsApp</button><button class="btn s" data-ph="${u.uid}" title="Cargar o cambiar el WhatsApp y la fecha de nacimiento del cliente">📇</button><button class="btn s" data-r="${u.uid}">+30 días</button>
     <button class="btn s" data-t="${u.uid}">${st?"Desactivar":"Activar"}</button><button class="btn d" data-x="${u.uid}">Borrar</button></div></div>`}).join("")}</div>`;
   $("#mk").onclick=async()=>{
     const un=$("#nu").value.trim().toLowerCase(),pw=$("#np").value;
@@ -337,10 +342,15 @@ async function usersView(){
       const c=await createUserWithEmailAndPassword(sa,email,pw);await signOut(sa);
       await setDoc(doc(db,"users",c.user.uid),{uid:c.user.uid,email,username:un.split("@")[0],displayName:$("#nn").value||un,role:$("#nr").value,status:"active",active:true,
         expirationDate:$("#ne").value?new Date($("#ne").value+"T23:59:59").getTime():0,plan:"VIP",maxDevices:+$("#nd").value||1,createdAt:Date.now(),updatedAt:Date.now()},{merge:true});
-      toast("Usuario creado");usersView();
+      await saveContact({uid:c.user.uid,username:un.split("@")[0],displayName:$("#nn").value||un},{phone:waPhone($("#nph").value),bd:$("#nbd").value});toast("Usuario creado");usersView();
     }catch(e){toast(/email-already/.test(e.code)?"Ese usuario ya existe":"Error: "+e.code)}
   };
   const by=id=>list.find(u=>u.uid===id);
+  document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>watOpen(by(b.dataset.w)));
+  document.querySelectorAll("[data-ph]").forEach(b=>b.onclick=async()=>{const u=by(b.dataset.ph);
+    const v=prompt("WhatsApp de "+(u.username||u.email)+" (con código de país, o solo el número con el área: 3865740218). Vacío = borrar:",u.phone||"");if(v===null)return;
+    const bd=prompt("Fecha de nacimiento (dd/mm/aaaa, o solo dd/mm). Vacío = sin fecha:",u.bd?bdTxt(u.bd):"");if(bd===null)return;
+    const r=await saveContact(u,{phone:waPhone(v),bdText:bd});if(r)toast("Guardado");usersView()});
   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{const u=by(b.dataset.r);
     await setDoc(doc(db,"users",u.uid),{expirationDate:Math.max(u.expirationDate||0,Date.now())+30*DAY,status:"active",active:true,updatedAt:Date.now()},{merge:true});toast("Renovado 30 días");usersView()});
   document.querySelectorAll("[data-t]:not(.tab)").forEach(b=>b.onclick=async()=>{const u=by(b.dataset.t),on=u.active!==false&&(u.status||"active")==="active";
@@ -491,13 +501,15 @@ async function reqView(){
 /* ---------- PRECIOS (Crear cuenta / Renovar en la página) ---------- */
 async function plansView(){
   let d={};try{const s=await getDoc(doc(db,"public_links","plans"));if(s.exists())d=s.data()}catch{}
-  const v={price:d.price||7000,cur:d.cur||"$",wa:d.wa||"5493865740218",tiers:d.tiers!==undefined?d.tiers:"2:5, 3:10, 6:15, 12:20",pay:d.pay||"Mercado Pago, Tarjeta Naranja, BNA, Brubank"};
+  const v={price:d.price||7000,cur:d.cur||"$",wa:d.wa||"5493865740218",tiers:d.tiers!==undefined?d.tiers:"2:5, 3:10, 6:15, 12:20",pay:d.pay||"Mercado Pago, Tarjeta Naranja, BNA, Brubank",bday:d.bday||"🎂 ¡Feliz cumpleaños, {nombre}! Gracias por ser parte de Pixel TV. Hoy elegís vos qué ver.",bgift:d.bgift||""};
   const f=(id,l,val,ph,h)=>`<label>${l}</label><input id="${id}" value="${esc(val)}" placeholder="${ph}"><small style="display:block;color:#9aa;margin:.2rem 0 .8rem">${h}</small>`;
   $("#main").innerHTML=`<div class="box"><h3>Precios y descuentos de la página</h3>
   ${f("plp","Precio de 1 mes",v.price,"7000","Solo el número, sin puntos. Ej: 7000")}
   ${f("plc","Símbolo de moneda",v.cur,"$","Ej: $")}
   ${f("plt","Descuentos por cantidad de meses",v.tiers,"2:5, 3:10, 6:15, 12:20","Formato «meses:porcentaje», separados por coma. Ej: 3:10 = con 3 o más meses, 10% de descuento. Vacío = sin descuentos.")}
   ${f("plm","Formas de pago",v.pay,"Mercado Pago, Tarjeta Naranja, BNA, Brubank","Separadas por coma. Es lo que el cliente elige al pedir su cuenta.")}
+  ${f("pbd","Mensaje de cumpleaños",v.bday,"🎂 ¡Feliz cumpleaños, {nombre}! …","Lo ve el cliente el día de su cumpleaños (si cargó la fecha). Usá {nombre}.")}
+  ${f("pbg","Botón de regalo (opcional)",v.bgift,"Pedir mi regalo","Si lo completás, aparece un botón que abre WhatsApp con «hoy es mi cumpleaños». Vacío = sin botón.")}
   ${f("plw","WhatsApp que recibe los pedidos",v.wa,"5493865740218","Con código de país y sin + ni espacios (Argentina celular: 549 + código de área + número).")}
   <div id="plpv" style="margin:.4rem 0 1rem"></div>
   <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn" id="pls">Guardar</button></div><p id="plmsg" style="margin-top:.8rem;color:#9aa"></p></div>`;
@@ -508,8 +520,179 @@ async function plansView(){
     if(!(price>0)){msg.textContent="Poné un precio válido.";return}
     const wa=$("#plw").value.replace(/\D/g,"");if(wa.length<8){msg.textContent="Poné el WhatsApp con código de país.";return}
     msg.textContent="Guardando…";
-    try{await setDoc(doc(db,"public_links","plans"),{price,cur:$("#plc").value.trim()||"$",tiers:tiers().map(a=>a.join(":")).join(", "),pay:$("#plm").value.trim(),wa,updatedAt:Date.now()});toast("Guardado");msg.textContent="✅ Listo. La página usa estos precios desde la próxima vez que se abra (o al recargar)."}
+    try{await setDoc(doc(db,"public_links","plans"),{price,cur:$("#plc").value.trim()||"$",tiers:tiers().map(a=>a.join(":")).join(", "),pay:$("#plm").value.trim(),wa,bday:$("#pbd").value.trim().slice(0,300),bgift:$("#pbg").value.trim().slice(0,40),updatedAt:Date.now()});toast("Guardado");msg.textContent="✅ Listo. La página usa estos precios desde la próxima vez que se abra (o al recargar)."}
     catch(e){msg.innerHTML="⚠ No se pudo guardar ("+esc(e.code||e.message)+"). Se necesita la regla de <code>public_links</code> (ver <code>firestore.rules</code>)."}}}
+
+
+/* ============ v32: teléfono, plantillas de WhatsApp, alertas, calendario, reseñas, ayuda ============ */
+const waPhone=p=>{let d=String(p||"").replace(/\D/g,"");if(!d)return"";if(d.startsWith("549"))return d;if(d.startsWith("54")&&d.length===12)return"549"+d.slice(2);if(d[0]==="0"){d=d.slice(1);if(d.length===12){for(const a of[2,3,4])if(d.substr(a,2)==="15"){d=d.slice(0,a)+d.slice(a+2);break}}}return d.length===10?"549"+d:d};
+const waLink=(ph,t)=>(ph?"https://wa.me/"+ph:"https://api.whatsapp.com/send")+(ph?"?":"?")+"text="+encodeURIComponent(t);
+const WAT_DEF=[
+ {id:"bienvenida",name:"Bienvenida",text:"¡Hola {nombre}! 👋 Tu cuenta de Pixel TV ya está lista.\nUsuario: {usuario}\nVence: {vence}\nCualquier duda escribime por acá. ¡Que lo disfrutes!"},
+ {id:"vence",name:"Aviso de vencimiento",text:"Hola {nombre}! Te aviso que tu plan de Pixel TV vence {cuando} ({vence}). Renovar cuesta {precio} por mes, con descuento si pagás más meses. ¿Querés que te pase los datos?"},
+ {id:"vencido",name:"Cuenta vencida",text:"Hola {nombre}! Tu plan de Pixel TV venció el {vence}. Si renovás hoy te lo reactivo al instante. ¿Te paso los datos para pagar?"},
+ {id:"renovado",name:"Renovación confirmada",text:"¡Listo {nombre}! Renové tu plan de Pixel TV, ahora vence el {vence}. ¡Gracias!"},
+ {id:"bday",name:"Cumpleaños",text:"🎂 ¡Feliz cumpleaños {nombre}! Que tengas un día increíble. De parte de todo el equipo de Pixel TV."},
+ {id:"pedido",name:"Pedido agregado",text:"¡Hola {nombre}! Ya cargué lo que pediste. Lo encontrás en Pixel TV. ¡Que lo disfrutes!"},
+ {id:"soporte",name:"Soporte: probá esto",text:"Hola {nombre}! Probá cerrar y volver a abrir la app. Si sigue igual, contame qué canal o película es y qué dispositivo usás así lo reviso."}];
+/* ---- contactos de los clientes (WhatsApp y fecha de nacimiento): los carga el cliente en «Mis datos» o el admin con 📇 ---- */
+const bdTxt=c=>String(c.d).padStart(2,"0")+"/"+String(c.m).padStart(2,"0")+(c.y?"/"+c.y:"");
+async function contactsMap(){const M={};try{(await getDocs(collection(db,"contacts"))).docs.forEach(d=>M[d.id]=d.data())}catch{}return M}
+function mergeContact(u,c){if(!u)return;c=c||{};u.phone=c.phone||u.phone||"";u.bd=c.d&&c.m?c:null;u.noticed=c.noticed||0;u._c=c}
+async function saveContact(u,o){   // o: {phone, bd (YYYY-MM-DD) o bdText (dd/mm/aaaa)}
+  const uid=u.uid||u.id,c={...(u._c||{}),uid,username:u.username||"",name:u.displayName||u.username||"",at:Date.now()};
+  if("phone" in o){if(o.phone)c.phone=o.phone;else delete c.phone}
+  let d=0,m=0,y=0;
+  if(o.bd){const x=String(o.bd).split("-").map(Number);y=x[0];m=x[1];d=x[2]}
+  else if("bdText" in o&&String(o.bdText).trim()){const x=String(o.bdText).trim().split(/[\/.\-\s]+/).map(Number);d=x[0];m=x[1];y=x[2]||0;
+    if(!(d>=1&&d<=31&&m>=1&&m<=12)){toast("Fecha no válida: usá dd/mm/aaaa");return false}}
+  if("bdText" in o||o.bd!==undefined){if(d&&m){c.d=d;c.m=m;if(y>1900)c.y=y;else delete c.y}else{delete c.d;delete c.m;delete c.y}}
+  if(!c.phone&&!c.d&&!c.noticed)try{await deleteDoc(doc(db,"contacts",uid));return true}catch{return true}
+  try{await setDoc(doc(db,"contacts",uid),c);return true}catch(e){toast("No se pudo guardar ("+(e.code||e.message)+"). Falta publicar firestore.rules (bloque contacts).");return false}}
+/* ---- cola «avisar a los que vencen»: un toque por cliente (WhatsApp no deja mandar solo desde una página) ---- */
+async function waQueueOpen(users){
+  const L=await watLoad();let box=document.getElementById("waq");
+  const Q=users.filter(u=>u.phone&&u.noticed!==u.expirationDate),NP=users.filter(u=>!u.phone);let k=0;
+  if(!box){box=document.createElement("div");box.id="waq";box.className="hide";box.innerHTML='<div class="wamc"><h3 id="waqh"></h3><div id="waqb"></div></div>';document.body.append(box);box.onclick=e=>{if(e.target===box)box.classList.add("hide")}}
+  const draw=()=>{const b=document.getElementById("waqb");
+    const miss=NP.length?`<p style="color:var(--mu);font-size:.85rem">Sin WhatsApp cargado (cargalo con 📇 en Usuarios): ${NP.map(u=>esc(u.displayName||u.username)).join(", ")}</p>`:"";
+    if(k>=Q.length){document.getElementById("waqh").textContent="📨 Listo";b.innerHTML=`<p>${Q.length?"Avisaste a "+Q.length+" cliente"+(Q.length>1?"s":"")+". Los marqué como «avisados» para no repetir.":"No hay clientes con WhatsApp para avisar ahora."}</p>${miss}<button class="btn s" id="waqx">Cerrar</button>`;document.getElementById("waqx").onclick=()=>{box.classList.add("hide");if(Q.length)homeView()};return}
+    const u=Q[k],exp=u.expirationDate<Date.now(),tpl=L.find(x=>x.id===(exp?"vencido":"vence"))||L[0],msg=watFill(tpl?tpl.text:"",u);
+    document.getElementById("waqh").textContent=`📨 Avisos de vencimiento (${k+1} de ${Q.length})`;
+    b.innerHTML=`<p><b>${esc(u.displayName||u.username)}</b> · ${exp?"venció":"vence"} el ${new Date(u.expirationDate).toLocaleDateString("es-AR")}<br><small style="color:var(--mu)">📞 +${esc(u.phone)}</small></p><label>Mensaje (podés editarlo)</label><textarea id="waqt" rows="5">${esc(msg)}</textarea>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="waqo">Abrir WhatsApp y pasar al siguiente</button><button class="btn s" id="waqs">Saltear</button><button class="btn s" id="waqx">Cerrar</button></div>${miss}`;
+    document.getElementById("waqo").onclick=async()=>{window.open(waLink(u.phone,document.getElementById("waqt").value),"_blank","noopener");
+      try{await setDoc(doc(db,"contacts",u.uid||u.id),{...(u._c||{}),uid:u.uid||u.id,username:u.username||"",name:u.displayName||u.username||"",phone:u.phone,noticed:u.expirationDate,noticedAt:Date.now()})}catch{}
+      u.noticed=u.expirationDate;k++;draw()};
+    document.getElementById("waqs").onclick=()=>{k++;draw()};document.getElementById("waqx").onclick=()=>box.classList.add("hide")};
+  box.classList.remove("hide");draw()}
+let WAT=null,WATPLAN=null;
+async function watLoad(force){
+  if(WAT&&!force)return WAT;
+  try{const s=await getDoc(doc(db,"admin_data","wa_templates"));WAT=s.exists()&&Array.isArray(s.data().items)&&s.data().items.length?s.data().items:WAT_DEF.map(x=>({...x}))}catch{WAT=WAT_DEF.map(x=>({...x}))}
+  try{const p=await getDoc(doc(db,"public_links","plans"));WATPLAN=p.exists()?p.data():{}}catch{WATPLAN={}}
+  return WAT}
+function watFill(t,u){
+  const now=Date.now(),e=u&&u.expirationDate>0?u.expirationDate:0,a=new Date(e),b=new Date(),d=e?Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5):null;
+  const cuando=d===null?"pronto":d<0?"hace "+(-d)+(d===-1?" día":" días"):d===0?"hoy":d===1?"mañana":"en "+d+" días";
+  const price=(WATPLAN&&WATPLAN.price>0?WATPLAN.price:7000),cur=(WATPLAN&&WATPLAN.cur)||"$";
+  const nm=String((u&&(u.displayName||u.username||u.email))||"").trim().split(/[\s@]/)[0];
+  return String(t).replace(/\{nombre\}/gi,nm||"").replace(/\{usuario\}/gi,(u&&(u.username||u.email))||"").replace(/\{vence\}/gi,e?new Date(e).toLocaleDateString("es-AR"):"sin vencimiento").replace(/\{cuando\}/gi,cuando).replace(/\{precio\}/gi,cur+" "+Math.round(price).toLocaleString("es-AR"))}
+async function watOpen(u,tpl){
+  if(!u)return;const L=await watLoad();let box=document.getElementById("wam");
+  if(!box){box=document.createElement("div");box.id="wam";box.innerHTML='<div class="wamc"><h3 id="wamh"></h3><label>Plantilla</label><select id="wams"></select><label>Mensaje</label><textarea id="wamt" rows="6"></textarea><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="wamo">Abrir WhatsApp</button><button class="btn s" id="wamc">Copiar</button><button class="btn s" id="wamx">Cerrar</button></div><small id="wamn" style="color:var(--mu)"></small></div>';document.body.append(box);
+    box.onclick=e=>{if(e.target===box)box.classList.add("hide")};document.getElementById("wamx").onclick=()=>box.classList.add("hide")}
+  const now=Date.now(),exp=u.expirationDate>0,def=tpl||(exp&&u.expirationDate<now?"vencido":exp&&u.expirationDate<now+3*DAY?"vence":"bienvenida");
+  document.getElementById("wamh").textContent="💬 Mensaje para "+(u.displayName||u.username||u.email||"");
+  const sel=document.getElementById("wams");sel.innerHTML=L.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");sel.value=L.some(x=>x.id===def)?def:L[0].id;
+  const ph=waPhone(u.phone),ta=document.getElementById("wamt"),fill=()=>{const t=L.find(x=>x.id===sel.value);ta.value=watFill(t?t.text:"",u)};fill();sel.onchange=fill;
+  document.getElementById("wamn").textContent=ph?"Se envía a +"+ph:"Este cliente no tiene WhatsApp cargado: se abre WhatsApp para que elijas el contacto (cargalo con el botón 📞 de Usuarios).";
+  document.getElementById("wamo").onclick=()=>window.open(waLink(ph,ta.value),"_blank","noopener");
+  document.getElementById("wamc").onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);toast("Copiado")}catch{ta.select();document.execCommand("copy");toast("Copiado")}};
+  box.classList.remove("hide")}
+async function watView(){
+  const L=(await watLoad(true)).map(x=>({...x}));
+  const draw=()=>{$("#main").innerHTML=`<div class="box"><h3>Plantillas de mensajes de WhatsApp</h3><small style="color:var(--mu)">Variables: <code>{nombre}</code> <code>{usuario}</code> <code>{vence}</code> <code>{cuando}</code> (hoy, mañana, en 3 días) <code>{precio}</code> (1 mes, tomado de «Precios»).</small></div>
+  ${L.map((x,i)=>`<div class="box"><label>Nombre</label><input data-n="${i}" value="${esc(x.name)}"><label>Mensaje</label><textarea data-t="${i}" rows="4">${esc(x.text)}</textarea><button class="btn d" data-d="${i}">Borrar</button></div>`).join("")}
+  <div class="box" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" id="wan">+ Nueva plantilla</button><button class="btn" id="was">Guardar</button><button class="btn s" id="war">Volver a las originales</button></div><p id="wam2" style="color:var(--mu)"></p>`;
+    document.querySelectorAll("[data-n]").forEach(e=>e.oninput=()=>{L[+e.dataset.n].name=e.value});
+    document.querySelectorAll("textarea[data-t]").forEach(e=>e.oninput=()=>{L[+e.dataset.t].text=e.value});
+    document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(confirm("¿Borrar esta plantilla?")){L.splice(+b.dataset.d,1);draw()}});
+    $("#wan").onclick=()=>{L.push({id:"t"+Date.now().toString(36),name:"Nueva plantilla",text:"Hola {nombre}! "});draw()};
+    $("#war").onclick=()=>{if(confirm("¿Reemplazar todo por las plantillas originales?")){L.length=0;WAT_DEF.forEach(x=>L.push({...x}));draw()}};
+    $("#was").onclick=async()=>{const items=L.filter(x=>x.name.trim()&&x.text.trim()).map(x=>({id:x.id,name:x.name.trim().slice(0,40),text:x.text.slice(0,800)}));
+      try{await setDoc(doc(db,"admin_data","wa_templates"),{items,updatedAt:Date.now()});WAT=items;toast("Guardado");$("#wam2").textContent="✅ Guardado."}catch(e){$("#wam2").innerHTML="⚠ No se pudo guardar ("+esc(e.code||e.message)+"). Falta la regla <code>admin_data</code> en <code>firestore.rules</code>."}}};
+  draw()}
+
+/* ---------- ALERTAS AUTOMÁTICAS (se calculan al abrir el panel y cada 5 min mientras esté abierto) ---------- */
+const ALK="adm_alert_cfg";
+const alCfg=()=>{try{return Object.assign({perHour:5,distinct:4,same:3},JSON.parse(localStorage.getItem(ALK)||"{}"))}catch{return{perHour:5,distinct:4,same:3}}};
+async function admAlerts(){
+  const c=alCfg(),now=Date.now(),H=36e5,out=[];
+  const rd=async n=>{try{return(await getDocs(collection(db,n))).docs.map(d=>({id:d.id,...d.data()}))}catch{return[]}};
+  const [br,cr,rq,us,bd]=await Promise.all(["broken_reports","crash_reports","content_requests","users","contacts"].map(rd));
+  const bt=x=>x.title||x.contentTitle||x.name||x.contentName||"(sin nombre)",bdt=x=>x.createdAt||x.timestamp||x.reportedAt||0,nm=u=>u.displayName||u.username||u.email||"?";
+  const h1=br.filter(x=>bdt(x)>now-H),m30=br.filter(x=>bdt(x)>now-H/2);
+  if(h1.length>=c.perHour)out.push({lv:3,t:`🔴 ${h1.length} reportes de contenido en la última hora: puede haber una caída del servidor`,go:"rep"});
+  const dist=new Set(m30.map(x=>String(x.contentId||x.streamId||bt(x))));
+  if(dist.size>=c.distinct)out.push({lv:3,t:`🔴 ${dist.size} canales o títulos distintos con problemas en los últimos 30 minutos`,go:"rep"});
+  const g={};br.filter(x=>bdt(x)>now-24*H).forEach(x=>{const k=bt(x);g[k]=(g[k]||0)+1});
+  Object.entries(g).filter(([,n])=>n>=c.same).sort((a,b)=>b[1]-a[1]).slice(0,5).forEach(([k,n])=>out.push({lv:2,t:`🟠 «${k}» reportado ${n} veces en 24 h`,go:"rep"}));
+  const c1=cr.filter(x=>(x.timestamp||0)>now-H).length;if(c1>=5)out.push({lv:2,t:`🟠 ${c1} errores de la app en la última hora`,go:"rep"});
+  const pend=rq.filter(r=>(r.status||"pending")==="pending");if(pend.length)out.push({lv:1,t:`🟡 ${pend.length} pedido${pend.length>1?"s":""} de clientes sin resolver`,go:"req"});
+  const dl=u=>{const a=new Date(u.expirationDate),b=new Date();return Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5)};
+  const CTm={};bd.forEach(c=>CTm[c.id]=c);us.forEach(u=>mergeContact(u,CTm[u.uid||u.id]));
+  const act=us.filter(u=>u.role!=="admin"&&u.active!==false&&u.expirationDate>0);
+  act.filter(u=>u.expirationDate>now&&dl(u)<=3).sort((a,b)=>a.expirationDate-b.expirationDate).forEach(u=>out.push({lv:1,t:`⏳ ${nm(u)} vence ${dl(u)<=0?"hoy":dl(u)===1?"mañana":"en "+dl(u)+" días"}${u.phone?"":" (sin WhatsApp)"}${u.noticed===u.expirationDate?" · ✓ avisado":""}`,user:u,tpl:"vence",q:1}));
+  act.filter(u=>u.expirationDate<=now&&u.expirationDate>now-3*DAY).forEach(u=>out.push({lv:1,t:`⛔ ${nm(u)} venció el ${new Date(u.expirationDate).toLocaleDateString("es-AR")}${u.phone?"":" (sin WhatsApp)"}${u.noticed===u.expirationDate?" · ✓ avisado":""}`,user:u,tpl:"vencido",q:1}));
+  const t=new Date();bd.filter(b=>b.d===t.getDate()&&b.m===t.getMonth()+1).forEach(b=>{const u=us.find(x=>(x.uid||x.id)===b.id)||{uid:b.id,username:b.username,displayName:b.name};mergeContact(u,b);out.push({lv:1,t:`🎂 Hoy cumple ${b.name||b.username}${b.y?" ("+(t.getFullYear()-b.y)+" años)":""}`,user:u,tpl:"bday"})});
+  return out.sort((a,b)=>b.lv-a.lv)}
+const ALSEEN=new Set();
+function admAlertBadge(A){
+  const hi=A.filter(a=>a.lv>=2);document.title=(hi.length?`(${hi.length}) `:"")+"Panel de administración";
+  A.filter(a=>a.lv===3&&!ALSEEN.has(a.t)).forEach(a=>{ALSEEN.add(a.t);try{if("Notification" in window&&Notification.permission==="granted")new Notification("Pixel TV · alerta",{body:a.t.replace(/^\S+\s/,"")})}catch{}})}
+function admAlertsHtml(A){
+  const c=alCfg();
+  return `<div class="box"><div class="bh"><h3>🚨 Alertas ${A.length?`(${A.length})`:""}</h3><span class="row" style="flex:0 0 auto;gap:6px">${A.some(a=>a.q&&a.user&&a.user.phone&&a.user.noticed!==a.user.expirationDate)?`<button class="btn" id="alq">📨 Avisar a los que vencen (${A.filter(a=>a.q&&a.user&&a.user.phone&&a.user.noticed!==a.user.expirationDate).length})</button>`:""}<button class="btn s" id="alcfg">Ajustar avisos</button></span></div>
+  ${A.length?A.map((a,i)=>`<div class="u"><span class="${a.lv===3?"bad":a.lv===2?"":""}">${esc(a.t)}</span><span class="row" style="flex:0 0 auto;gap:6px">${a.go?`<button class="btn s" data-go="${a.go}">Ver</button>`:""}${a.user?`<button class="btn s" data-al="${i}">💬 Mensaje</button>`:""}</span></div>`).join(""):'<small class="ok">Todo en orden: sin caídas, pedidos ni vencimientos urgentes.</small>'}
+  <div id="alcb" class="hide" style="margin-top:12px"><div class="row"><div><label>Reportes en 1 hora para avisar</label><input id="al1" type="number" min="1" value="${c.perHour}"></div><div><label>Canales distintos en 30 min</label><input id="al2" type="number" min="1" value="${c.distinct}"></div><div><label>Mismo título en 24 h</label><input id="al3" type="number" min="1" value="${c.same}"></div></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="alsv">Guardar</button><button class="btn s" id="alnt">🔔 Avisarme en esta pestaña</button></div><small style="color:var(--mu)">Las alertas se revisan al abrir el panel y cada 5 minutos mientras esta pestaña esté abierta. Con el panel cerrado no llegan avisos.</small></div></div>`}
+function admAlertsWire(A){
+  document.querySelectorAll("[data-al]").forEach(b=>b.onclick=()=>{const a=A[+b.dataset.al];watOpen(a.user,a.tpl)});
+  $("#alq")&&($("#alq").onclick=()=>waQueueOpen(A.filter(a=>a.q&&a.user).map(a=>a.user)));
+  $("#alcfg")&&($("#alcfg").onclick=()=>$("#alcb").classList.toggle("hide"));
+  $("#alsv")&&($("#alsv").onclick=()=>{localStorage.setItem(ALK,JSON.stringify({perHour:Math.max(1,+$("#al1").value||5),distinct:Math.max(1,+$("#al2").value||4),same:Math.max(1,+$("#al3").value||3)}));toast("Guardado");homeView()});
+  $("#alnt")&&($("#alnt").onclick=async()=>{try{const r=await Notification.requestPermission();toast(r==="granted"?"Avisos activados":"El navegador no lo permitió")}catch{toast("Este navegador no soporta avisos")}})}
+setInterval(async()=>{if(document.visibilityState!=="visible"||document.getElementById("app").classList.contains("hide"))return;try{admAlertBadge(await admAlerts())}catch{}},5*60*1000);
+
+/* ---------- CALENDARIO DE PARTIDOS Y EVENTOS ---------- */
+async function calView(){
+  let L=[],err="";try{L=(await getDocs(collection(db,"calendar_events"))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.start||0)-(b.start||0))}catch(e){err=e.code||e.message}
+  const now=Date.now(),up=L.filter(e=>e.start+(e.durationMin||120)*6e4>=now),old=L.filter(e=>!up.includes(e));
+  const loc=ms=>{const d=new Date(ms-new Date(ms).getTimezoneOffset()*6e4);return d.toISOString().slice(0,16)};
+  const row=e=>`<div class="box"><b>${esc((e.emoji||"⚽")+" "+(e.title||""))}</b> <small>${new Date(e.start).toLocaleString("es-AR")} · ${e.durationMin||120} min</small><br><small>${esc([e.league,e.channel?"📺 "+e.channel:"",e.note].filter(Boolean).join(" · "))}</small><br><div style="display:flex;gap:8px;margin-top:8px"><button class="btn s" data-ce="${esc(e.id)}">Editar</button><button class="btn d" data-cd="${esc(e.id)}">Borrar</button></div></div>`;
+  $("#main").innerHTML=`${err?`<div class="box"><b class="bad">No se pudo leer el calendario (${esc(err)}).</b> Falta publicar <code>firestore.rules</code> (bloque <code>calendar_events</code>).</div>`:""}
+  <div class="box"><h3 id="cth">Nuevo evento</h3><div class="row"><div><label>Título</label><input id="ct" placeholder="Boca vs River"></div><div><label>Emoji</label><input id="cem" value="⚽" maxlength="4"></div></div>
+  <div class="row"><div><label>Torneo / categoría</label><input id="cl" placeholder="Liga Profesional"></div><div><label>Fecha y hora</label><input id="cs" type="datetime-local"></div><div><label>Duración (min)</label><input id="cdu" type="number" value="120" min="15"></div></div>
+  <label>Canal(es) donde se ve</label><input id="cc" placeholder="ESPN Premium, TNT Sports"><small style="display:block;color:var(--mu);margin:-8px 0 12px">Escribí el nombre como aparece en tus listas. «Ver ahora» lo busca solo; si hay varios parecidos, abre el buscador.</small>
+  <label>Nota (opcional)</label><input id="cn" placeholder="Fecha 12 · Estadio …"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="csv">Agregar evento</button><button class="btn s hide" id="ccx">Cancelar edición</button></div><p id="cmsg" style="color:var(--mu)"></p></div>
+  <div class="box"><h3>Próximos (${up.length})</h3></div>${up.map(row).join("")||'<div class="box"><small>No hay eventos cargados.</small></div>'}
+  ${old.length?`<div class="box" style="display:flex;justify-content:space-between;align-items:center"><span>Ya terminaron: ${old.length}</span><button class="btn d" id="cold">Borrar los pasados</button></div>`:""}`;
+  let editId=null;
+  document.querySelectorAll("[data-cd]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"calendar_events",b.dataset.cd));calView()});
+  document.querySelectorAll("[data-ce]").forEach(b=>b.onclick=()=>{const e=L.find(x=>x.id===b.dataset.ce);editId=e.id;$("#cth").textContent="Editar evento";$("#ct").value=e.title||"";$("#cem").value=e.emoji||"⚽";$("#cl").value=e.league||"";$("#cs").value=loc(e.start);$("#cdu").value=e.durationMin||120;$("#cc").value=e.channel||"";$("#cn").value=e.note||"";$("#csv").textContent="Guardar cambios";$("#ccx").classList.remove("hide");scrollTo(0,0)});
+  $("#ccx").onclick=()=>calView();
+  $("#cold")&&($("#cold").onclick=async()=>{if(confirm("¿Borrar los eventos que ya terminaron?")){await Promise.all(old.map(e=>deleteDoc(doc(db,"calendar_events",e.id))));calView()}});
+  $("#csv").onclick=async()=>{const t=$("#ct").value.trim(),st=new Date($("#cs").value).getTime();if(!t||!(st>0)){$("#cmsg").textContent="Poné el título y la fecha y hora.";return}
+    const id=editId||"e"+Date.now().toString(36),data={title:t.slice(0,80),emoji:$("#cem").value.trim().slice(0,4)||"⚽",league:$("#cl").value.trim().slice(0,60),start:st,durationMin:Math.max(15,+$("#cdu").value||120),channel:$("#cc").value.trim().slice(0,120),note:$("#cn").value.trim().slice(0,120),createdAt:Date.now()};
+    try{await setDoc(doc(db,"calendar_events",id),data);toast("Guardado");calView()}catch(e){$("#cmsg").textContent="No se pudo guardar ("+(e.code||e.message)+")."}}}
+
+/* ---------- RESEÑAS Y VOTOS ---------- */
+async function revView(){
+  let L=[],err="";try{L=(await getDocs(collection(db,"content_votes"))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}catch(e){err=e.code||e.message}
+  const by={};L.forEach(v=>{const k=v.key;(by[k]=by[k]||{t:v.title||k,up:0,dn:0});v.v>0?by[k].up++:by[k].dn++});
+  const top=Object.values(by).sort((a,b)=>(b.up-b.dn)-(a.up-a.dn)||b.up-a.up).slice(0,8),txt=L.filter(v=>v.text&&v.text.trim());
+  $("#main").innerHTML=`${err?`<div class="box"><b class="bad">No se pudieron leer las reseñas (${esc(err)}).</b> Falta publicar <code>firestore.rules</code> (bloque <code>content_votes</code>).</div>`:""}
+  <div class="box"><h3>Lo mejor valorado</h3>${top.length?top.map(x=>`<div class="u"><span>${esc(x.t)}</span><b>👍 ${x.up} · 👎 ${x.dn}</b></div>`).join(""):"<small>Todavía no hay votos.</small>"}</div>
+  <div class="box"><h3>Opiniones escritas (${txt.length}) · votos en total: ${L.length}</h3></div>
+  ${txt.slice(0,120).map(v=>`<div class="box"><b>${v.v>0?"👍":"👎"} ${esc(v.title||v.key)}</b> <small>· ${esc(v.name||"")} · ${new Date(v.at||0).toLocaleDateString("es-AR")}</small><br>${esc(v.text)}<br><div style="margin-top:8px"><button class="btn d" data-vd="${esc(v.id)}">Borrar opinión</button></div></div>`).join("")}`;
+  document.querySelectorAll("[data-vd]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"content_votes",b.dataset.vd));revView()})}
+
+/* ---------- AYUDA (preguntas frecuentes) ---------- */
+const FAQ_SAMPLE=`No carga el canal o se ve negro
+1) Tocá «↻ Reintentar». 2) Probá otra calidad o audio en ⚙. 3) Tocá «⚠ Reportar» y nos avisa.
+
+¿Cómo renuevo mi plan?
+Menú ⚙ → «Renovar mi plan». Elegís los meses y se abre WhatsApp con el mensaje armado.`;
+async function faqView(){
+  let t="",has=false;try{const s=await getDoc(doc(db,"public_links","faq"));if(s.exists()){t=s.data().text||"";has=!!t.trim()}}catch{}
+  $("#main").innerHTML=`<div class="box"><h3>Preguntas frecuentes del Centro de ayuda</h3><small style="color:var(--mu)">Una pregunta por bloque: la primera línea es la pregunta y las siguientes son la respuesta. Separá los bloques con una línea en blanco. ${has?"Ahora la página usa <b>tus</b> preguntas.":"Ahora la página usa las preguntas <b>originales</b> (hay 10 de fábrica). Si guardás las tuyas, las reemplazan."}</small>
+  <textarea id="fqt" rows="16" placeholder="${esc(FAQ_SAMPLE)}">${esc(t)}</textarea><div id="fqp" style="color:var(--mu);margin-bottom:10px"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="fqs">Guardar</button><button class="btn s" id="fqe">Cargar un ejemplo</button><button class="btn s" id="fqr">Volver a las originales</button></div><p id="fqm" style="color:var(--mu)"></p></div>`;
+  const cnt=()=>{const n=$("#fqt").value.split(/\n\s*\n/).map(b=>b.trim().split("\n")).filter(a=>a.length>=2&&a[0].trim()).length;$("#fqp").textContent=n+" pregunta"+(n===1?"":"s")+" válida"+(n===1?"":"s")};$("#fqt").oninput=cnt;cnt();
+  $("#fqe").onclick=()=>{$("#fqt").value=FAQ_SAMPLE;cnt()};
+  $("#fqs").onclick=async()=>{try{await setDoc(doc(db,"public_links","faq"),{text:$("#fqt").value.slice(0,12000),updatedAt:Date.now()});toast("Guardado");$("#fqm").textContent="✅ Listo. Los clientes ven los cambios la próxima vez que abran la página."}catch(e){$("#fqm").textContent="⚠ No se pudo guardar ("+(e.code||e.message)+")."}};
+  $("#fqr").onclick=async()=>{if(!confirm("¿Volver a las preguntas originales?"))return;try{await setDoc(doc(db,"public_links","faq"),{text:"",updatedAt:Date.now()});toast("Listo");faqView()}catch(e){$("#fqm").textContent="⚠ "+(e.code||e.message)}}}
 
 /* ---------- AVISOS ---------- */
 async function annView(){

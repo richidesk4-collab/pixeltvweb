@@ -208,3 +208,7 @@ match /public_links/{d} {
 
 ## 22. Versión 31
 Mirá `CAMBIOS_WEB.md`, sección 22. Resumen: calidad y audio, idioma, pedidos, buscador global, saltar intro, transmitir a TV, aviso de vencimiento, crear cuenta / renovar por WhatsApp y perfiles por usuario. Subí `index.html`, `admin.html` y `sw.js` juntos y publicá `firestore.rules`.
+
+
+## 23. Versión 32
+Mirá `CAMBIOS_WEB.md`, sección 23: miniatura en la barra de tiempo, repetir 30 s, calendario, recomendaciones finas, reseñas, canales por país, cumpleaños, ayuda, dispositivos, ahorro de datos, bienvenida y, en el admin, plantillas de WhatsApp y alertas. Subí `index.html`, `admin.html` y `sw.js` juntos y publicá `firestore.rules`.

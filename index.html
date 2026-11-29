@@ -498,6 +498,77 @@ html.lite .hmbg{filter:brightness(.55)!important;animation:none!important;inset:
 html.lite .hms.on{animation:none}
 html.lite .hmtl,html.lite .hmcat,html.lite .hmcw{transition:none}
 @media(prefers-reduced-motion:reduce){.hmbg,.hms.on,.hmlb i{animation:none!important}}
+</style><style id="px32">
+/* ====== v32: miniaturas · repetición · calendario · país · reseñas · ayuda · bienvenida · cumpleaños · dispositivos ====== */
+#cal,#hp,#wl,#bd,#dv{position:fixed;inset:0;z-index:64;display:flex;padding:1rem;overflow:auto;background:radial-gradient(circle at 50% 30%,#2a1478f2,#050310f7 75%)}
+#bd{z-index:65}#wl{z-index:65}
+#cal.hide,#hp.hide,#wl.hide,#bd.hide,#dv.hide{display:none}
+#cal .mdw,#hp .mdw,#dv .mdw{max-height:100%;overflow:auto;scrollbar-width:thin}
+.calw,.hpw{width:min(100%,44rem)}
+
+/* miniatura de la barra de tiempo */
+#skt{position:absolute;bottom:calc(100% + .5rem);width:10rem;padding:.3rem;border-radius:.8rem;background:#0b0820f5;border:1px solid #ffffff40;box-shadow:0 10px 30px #000b;text-align:center;pointer-events:none;z-index:5}
+#skt.hide{display:none}#skt video{display:none;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.5rem;background:#000}#skt.vid video{display:block}
+#skt span{display:block;margin-top:.25rem;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums}
+/* repetición en vivo */
+#rep{display:none;min-width:auto;padding:0 .8rem;font-size:.85rem;white-space:nowrap}#pl.live #rep{display:flex}
+#gol{white-space:nowrap;font-size:.85rem;padding:0 .8rem;background:var(--ac)}#gol.hide{display:none}
+
+/* calendario */
+#bcal{position:relative;font-size:1.15rem;line-height:1}#bcal.hide{display:none}
+#bcal.dot::after{content:attr(data-n);position:absolute;right:-.15rem;top:-.2rem;min-width:1.05rem;height:1.05rem;padding:0 .2rem;border-radius:1rem;background:#e11d74;color:#fff;font-size:.65rem;font-weight:700;display:grid;place-items:center}
+#calt{display:flex;gap:.45rem;flex-wrap:wrap;margin:.2rem 0 .6rem}
+.cae{display:flex;align-items:center;gap:.8rem;padding:.7rem .8rem;margin:.4rem 0;border-radius:1rem;background:#0b1020;border:1px solid #29334B;flex-wrap:wrap}
+.cae.live{border-color:#e11d74;background:#1a0b1a}.cae .cat{flex:none;width:3.6rem;text-align:center}.cae .cat b{font-size:1.1rem;display:block}
+.cae .cat i{font-style:normal;font-size:.65rem;font-weight:700;background:#e11d74;border-radius:1rem;padding:.1rem .4rem}
+.cae .caw{flex:1;min-width:10rem}.cae .caw b{display:block}.cae .caw small{display:block;color:var(--mu)}
+.cae .cab{display:flex;gap:.4rem;flex-wrap:wrap}.cae .cab .tab,.cae .cab .btn{padding:.4rem .9rem;font-size:.88rem}
+#calw h3,#call h3{margin:.9rem 0 .2rem;font-size:1rem;text-transform:capitalize;color:#cdbbff}
+
+/* barra de países */
+#cfb{display:flex;gap:.4rem;overflow-x:auto;padding:.1rem 1rem .6rem;scrollbar-width:none;flex:none}#cfb::-webkit-scrollbar{display:none}#cfb.hide{display:none}
+#cfb .tab{flex:none;display:flex;gap:.4rem;align-items:center;padding:.4rem .85rem;font-size:.88rem;white-space:nowrap}#cfb .tab small{opacity:.7}
+#cfb .cfs{flex:none;width:1px;background:#ffffff30;margin:0 .3rem}
+
+/* reseñas */
+.rvw{padding:.4rem 0 1rem}.rvs{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:.3rem 0 .6rem}.rvs span{color:var(--mu)}
+.rvb{display:flex;gap:.5rem;flex-wrap:wrap}.rvt{display:flex;gap:.5rem;margin-top:.6rem;align-items:flex-end}.rvt.hide{display:none}
+.rvt textarea{flex:1;min-width:0;padding:.6rem .8rem;border-radius:.8rem;border:1px solid #4a3a9a;background:#0b1020;color:#fff;font:inherit;resize:vertical}
+.rvl{display:flex;flex-direction:column;gap:.5rem;margin-top:.7rem}.rvi{padding:.6rem .8rem;border-radius:.8rem;background:#0b1020;border:1px solid #29334B}
+.rvi b{display:block;font-size:.9rem}.rvi span{display:block;margin:.15rem 0;word-break:break-word}.rvi small{color:var(--mu)}
+
+/* ayuda */
+#hpq{width:100%;margin:.2rem 0 .6rem}#hpl{display:flex;flex-direction:column;gap:.45rem}
+.faq{border:1px solid #29334B;border-radius:.9rem;background:#0b1020;overflow:hidden}
+.faq summary{cursor:pointer;padding:.75rem 1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:.6rem}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:#cdbbff}.faq[open] summary::after{content:"－"}
+.faq summary:focus{outline:none;background:var(--ac)}.faq p{margin:0;padding:0 1rem .9rem;color:#d7dcf0;line-height:1.5}
+.hpb{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+
+/* bienvenida */
+#wl .wlw{margin:auto;width:min(100%,32rem);text-align:center;padding:1.6rem 1.4rem;border-radius:1.6rem;background:#0b0820f0;border:1px solid #ffffff2a;box-shadow:0 30px 80px #000c}
+#wle{font-size:4rem;line-height:1.1}#wlt{margin:.6rem 0 .3rem}#wld{color:#d7dcf0;line-height:1.55;margin:0 0 1rem}
+#wlp{display:flex;gap:.4rem;justify-content:center;margin:.8rem 0}#wlp i{width:.55rem;height:.55rem;border-radius:50%;background:#ffffff30}#wlp i.on{background:#a98bff;width:1.4rem;border-radius:1rem}
+#wlb{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:1rem}#wlb.hide{display:none}
+.wlf{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+#wlb input,#pfbdw input{flex:1 1 100%;min-width:0;padding:.5rem .7rem;border-radius:.7rem;border:1px solid #29334B;background:var(--card);color:var(--tx)}
+.bdl{flex-basis:100%;text-align:left;color:var(--mu);margin-top:.2rem}
+#wlb select,#pfbdw select{padding:.45rem .6rem;border-radius:.7rem;border:1px solid #29334B;background:var(--card);color:var(--tx)}
+.bdm{flex-basis:100%;color:#FFC857}#pfbdw{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem;align-items:center}#pfbdw.hide{display:none}
+
+/* cumpleaños */
+#bd .bdw{margin:auto;width:min(100%,30rem);text-align:center;padding:1.8rem 1.4rem;border-radius:1.6rem;background:#0b0820ee;border:1px solid #ffffff30;position:relative;overflow:hidden;box-shadow:0 30px 80px #000c}
+#bdt{font-size:4rem;line-height:1.1}#bdm{font-size:1.2rem;line-height:1.5;margin:.6rem 0 1.2rem;position:relative}
+#bdc{position:absolute;inset:0;pointer-events:none;overflow:hidden}#bdc i{position:absolute;top:-2rem;font-style:normal;animation:bdfall 4.5s linear infinite;opacity:.9}
+@keyframes bdfall{to{transform:translateY(26rem) rotate(300deg);opacity:0}}
+.bdbtn{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* dispositivos */
+.dvme{font-style:normal;font-size:.7rem;background:#16a34a;border-radius:1rem;padding:.1rem .5rem;margin-left:.3rem;vertical-align:middle}
+#dvi{color:var(--mu);margin:.2rem 0 .6rem}#dvl{display:flex;flex-direction:column;gap:.45rem}
+
+@media(prefers-reduced-motion:reduce){#bdc i{animation:none}}
+.lite #bdc{display:none}
 </style><style id="px31">
 /* ====== v31: perfiles · buscador · pedidos · calidad · intro · transmitir · vencimiento · cuenta ====== */
 #pg,#pd,#ac,#rq,#ex,#gs{position:fixed;inset:0;z-index:62;display:flex;padding:1rem;overflow:auto;background:radial-gradient(circle at 50% 30%,#2a1478f2,#050310f7 75%)}
@@ -717,11 +788,11 @@ var api=window.PXINTRO={scrolled:false,left:function(){return(ended||skipped)?0:
  <aside id="side"><img class="logo" src="logo.png" alt="PixelTV"><nav id="cats"></nav><div id="cbar"><button type="button" class="sdn fx" data-t="cats" data-d="-1" aria-label="Subir en categorías">▲</button><button type="button" class="sdn fx" data-t="cats" data-d="1" aria-label="Bajar en categorías">▼ Bajar</button></div><div id="modes"></div></aside>
  <section id="col">
   <div id="top"><input id="q" class="hide" placeholder="Buscar canales, películas, series…">
-   <button class="tab fx hide" id="bexp" type="button"></button><button class="dlb fx" id="bdl" title="Descargar la app"></button><button class="ib fx" id="bs" title="Buscar"></button><button class="ib fx" id="beg" title="Guía de programación"></button><i class="vl"></i><button class="ib fx hide" id="bprof" type="button" title="Perfiles"></button>
+   <button class="ib fx hide" id="bcal" type="button" title="Calendario de partidos y eventos">📅</button><button class="tab fx hide" id="bexp" type="button"></button><button class="dlb fx" id="bdl" title="Descargar la app"></button><button class="ib fx" id="bs" title="Buscar"></button><button class="ib fx" id="beg" title="Guía de programación"></button><i class="vl"></i><button class="ib fx hide" id="bprof" type="button" title="Perfiles"></button>
    <div class="gw"><button class="ib fx" id="bgear" title="Ajustes"></button>
-    <div id="menu" class="hide"><button class="fx" id="mpf">Mi perfil</button><button class="fx" id="mam">Modo ambiente</button><a id="adm" class="fx hide" href="admin.html">Panel de administración</a><button class="fx hide" id="mlk">➕ Agregar por link</button><button class="fx" id="mfy">🎉 Juntada</button><button class="fx" id="mpr">👤 Cambiar de perfil</button><button class="fx" id="mrq">🎬 Pedir película o serie</button><button class="fx" id="mrn">💳 Renovar mi plan</button><button class="fx" id="mlg">🌐 Idioma: Español</button><button class="fx" id="out">Cerrar sesión</button></div></div>
+    <div id="menu" class="hide"><button class="fx" id="mpf">Mi perfil</button><button class="fx" id="mam">Modo ambiente</button><a id="adm" class="fx hide" href="admin.html">Panel de administración</a><button class="fx hide" id="mlk">➕ Agregar por link</button><button class="fx" id="mfy">🎉 Juntada</button><button class="fx" id="mpr">👤 Cambiar de perfil</button><button class="fx" id="mrq">🎬 Pedir película o serie</button><button class="fx" id="mrn">💳 Renovar mi plan</button><button class="fx" id="mcal">📅 Calendario de partidos</button><button class="fx" id="mhp">❓ Ayuda</button><button class="fx" id="mds">📶 Ahorro de datos: Automático</button><button class="fx" id="mlg">🌐 Idioma: Español</button><button class="fx" id="out">Cerrar sesión</button></div></div>
    <span id="clk"></span></div>
-  <div id="main"></div>
+  <div id="cfb" class="hide"></div><div id="main"></div>
   <div id="mbar"><button type="button" class="sdn fx" data-t="main" data-d="-1" aria-label="Subir">▲</button><button type="button" class="sdn fx" data-t="main" data-d="1" aria-label="Bajar">▼</button></div>
  </section>
 </div>
@@ -729,7 +800,7 @@ var api=window.PXINTRO={scrolled:false,left:function(){return(ended||skipped)?0:
 <div id="pf" class="hide"><div class="pfc"><img src="icon.png" style="width:4.5rem;animation:float 4s ease-in-out infinite"><h2 id="pfn" style="margin:.4rem 0 .1rem"></h2><small id="pfu" style="color:var(--mu)"></small>
 <div class="pfr"><span>Plan Activo</span><b id="pfp"></b></div><div class="pfr"><span>Vencimiento</span><b id="pfe"></b></div><div class="pfr"><span>Límite de Dispositivos</span><b id="pfd"></b></div><div class="pfr"><span>Estado de Cuenta</span><b id="pfs"></b></div>
 <a class="btn fx hide" id="pfa" href="admin.html" style="display:block;text-decoration:none;text-align:center;margin-top:1rem">PANEL DE ADMINISTRACIÓN</a>
-<button class="tab fx" id="pfr" style="width:100%;margin-top:.8rem">💳 Renovar mi plan</button><button class="btn fx" id="pfo" style="width:100%;margin-top:.6rem;background:#b3203f">Cerrar Sesión</button><button class="tab fx" id="pfy" style="width:100%;margin-top:1rem">🎉 Juntada</button>
+<button class="tab fx" id="pfdv" type="button" style="width:100%;margin-top:.8rem">📱 Mis dispositivos</button><button class="tab fx" id="pfbd" type="button" style="width:100%;margin-top:.6rem">📇 Mis datos (WhatsApp y cumpleaños)</button><div id="pfbdw" class="hide"></div><button class="tab fx" id="pfr" style="width:100%;margin-top:.8rem">💳 Renovar mi plan</button><button class="btn fx" id="pfo" style="width:100%;margin-top:.6rem;background:#b3203f">Cerrar Sesión</button><button class="tab fx" id="pfy" style="width:100%;margin-top:1rem">🎉 Juntada</button>
 <button class="tab fx" id="pfc" style="width:100%;margin-top:.6rem">Cerrar</button></div></div>
 <div id="dl" class="hide" role="dialog" aria-modal="true" aria-label="Descargar Pixel TV"><div id="dlr"><i style="--s:46rem;--t:26s"></i><i style="--s:34rem;--t:18s;border-color:#c4a3ff44"></i><i style="--s:22rem;--t:12s"></i></div>
 <div id="dls"><button class="fx" id="dlx" title="Cerrar">✕</button>
@@ -761,11 +832,11 @@ var api=window.PXINTRO={scrolled:false,left:function(){return(ended||skipped)?0:
 <div class="gpf"><div id="gpm"><button class="tab fx on" data-k="movies">Películas</button><button class="tab fx" data-k="series">Series</button></div><input id="gpq" placeholder="Buscar…" autocomplete="off"><select id="gpc"></select></div><div id="gpl"></div></div></div>
 <div id="gps" class="hide"></div>
 <div id="am"><img src="logo.png" style="height:3rem;opacity:.85"><div id="amw"><div id="amt"></div><div id="amd"></div></div></div>
-<div id="sd" class="hide"><div id="sdbg"></div><div id="sdw"><div class="sdtop"><button class="kc fx" id="sdb">‹ Volver</button><button class="kc fx" id="sdf">♡</button></div><div id="sdi"></div><div id="sst"></div><div id="sdl"></div><div id="sdr"></div></div></div>
+<div id="sd" class="hide"><div id="sdbg"></div><div id="sdw"><div class="sdtop"><button class="kc fx" id="sdb">‹ Volver</button><button class="kc fx" id="sdf">♡</button></div><div id="sdi"></div><div id="sst"></div><div id="sdl"></div><div id="sdv"></div><div id="sdr"></div></div></div>
 <div id="pl"><div id="amb"></div><div id="stg"><video id="v" playsinline webkit-playsinline preload="auto"></video><iframe id="fr" class="hide" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div><div id="tapz"></div>
 <div id="bar"><button class="kc" id="back" title="Volver"></button><span id="nm"></span><button class="kc" id="fv">♡</button><button class="kc" id="vlc" title="Abrir en VLC">VLC</button><button class="kc hide" id="aut" title="Pasar solo al siguiente episodio">⏭ Auto: SÍ</button><button class="kc" id="rpt" title="Reportar que no funciona">⚠ Reportar</button><button class="kc hide" id="pty">🎉 Juntada</button><button class="kc hide" id="pk">🎬 Elegir otra</button><button class="kc hide" id="psy" title="Sincronizar con la sala">🔄 Sincronizar</button><span class="gpt gonlyg"></span></div>
 <div id="tst"></div><div id="zp" class="hide"></div><div id="spn"><i></i><i></i></div><div id="msg"></div><button class="kc" id="big" aria-label="Reproducir"></button><div id="epg" class="hide"></div>
-<div id="ctl"><div class="r1"><span class="tm" id="tc">0:00</span><input type="range" id="sk" min="0" max="1000" step="1" value="0" aria-label="Posición"><span class="tm" id="td">0:00</span><span id="lv">● EN VIVO</span></div>
+<div id="ctl"><div id="skt" class="hide"><video id="skv" muted playsinline></video><span>0:00</span></div><div class="r1"><span class="tm" id="tc">0:00</span><input type="range" id="sk" min="0" max="1000" step="1" value="0" aria-label="Posición"><span class="tm" id="td">0:00</span><span id="lv">● EN VIVO</span><button class="kc" id="rep" type="button" title="Repetir los últimos 30 segundos">⏪ 30 s</button><button class="kc hide" id="gol" type="button">⏩ Al vivo</button></div>
 <div class="r2"><div class="g"><button class="kc zb" id="chd" title="Canal anterior">CH−</button><button class="kc zb" id="chu" title="Canal siguiente">CH+</button><button class="kc" id="mu"></button><button class="kc hide" id="aud" title="Cambiar audio"></button><button class="kc" id="spd"></button><button class="kc hide" id="qlt" type="button" title="Calidad y audio"></button></div><div class="g"><button class="kc" id="b10"></button><button class="kc pp" id="pp"></button><button class="kc" id="f10"></button></div><div class="g"><button class="kc" id="cst" type="button" title="Transmitir a TV"></button><button class="kc" id="fit"></button><button class="kc" id="pip"></button><button class="kc" id="fs"></button></div></div></div>
 <div id="nxt" class="hide"></div><button class="btn hide" id="sin" type="button">⏭ Saltar intro</button><div id="qpn" class="hide" role="menu" aria-label="Calidad y audio"></div>
 <div id="cso" class="hide"><div class="cs"><span>📺</span><b id="csn"></b><small>Pixel TV</small></div><div class="csb"><button class="kc" id="csb10" type="button">⏪ 10</button><button class="kc" id="cspp" type="button">⏯</button><button class="kc" id="csf10" type="button">10 ⏩</button><button class="kc" id="csx" type="button">⏹ Dejar de transmitir</button></div></div>
@@ -836,6 +907,27 @@ var api=window.PXINTRO={scrolled:false,left:function(){return(ended||skipped)?0:
 <div id="ex" class="hide" role="dialog" aria-modal="true" aria-label="Tu plan está por vencer"><div class="mdw" style="text-align:center">
  <div style="font-size:3rem;line-height:1.2">⏳</div><h2 id="exh" style="margin:.2rem 0">Tu plan está por vencer</h2><p class="mdn" id="exp"></p>
  <div class="mdr"><button class="btn fx" id="exr">Renovar ahora</button><button class="tab fx" id="exl">Más tarde</button></div>
+</div></div>
+
+<!-- ====== v32 ====== -->
+<div id="cal" class="hide" role="dialog" aria-modal="true" aria-label="Calendario de partidos y eventos"><div class="mdw calw">
+ <div class="mdh"><h2>📅 Calendario de partidos y eventos</h2><button class="kc fx" id="calx" title="Cerrar">✕</button></div>
+ <div id="calt"></div><div id="call"></div>
+</div></div>
+<div id="hp" class="hide" role="dialog" aria-modal="true" aria-label="Centro de ayuda"><div class="mdw hpw">
+ <div class="mdh"><h2>❓ Centro de ayuda</h2><button class="kc fx" id="hpx" title="Cerrar">✕</button></div>
+ <input id="hpq" placeholder="Buscar en las preguntas frecuentes…" autocomplete="off"><div id="hpl"></div>
+ <div class="hpb"><button class="btn wa fx" id="hpw">💬 Hablar por WhatsApp</button><button class="tab fx" id="hpc">📋 Copiar datos para soporte</button><button class="tab fx" id="hpg">🎓 Ver la guía de bienvenida</button></div><p class="mdm" id="hpm"></p>
+</div></div>
+<div id="wl" class="hide" role="dialog" aria-modal="true" aria-label="Bienvenida"><div class="wlw">
+ <div id="wle">👋</div><h2 id="wlt"></h2><p id="wld"></p><div id="wlb" class="hide"></div><div id="wlp"></div>
+ <div class="wlf"><button class="tab fx hide" id="wlk">Atrás</button><button class="btn fx" id="wln">Siguiente</button><button class="tab fx" id="wls">Saltar</button></div>
+</div></div>
+<div id="bd" class="hide" role="dialog" aria-modal="true" aria-label="Feliz cumpleaños"><div class="bdw"><div id="bdc"></div><div id="bdt">🎂</div><p id="bdm"></p>
+ <div class="bdbtn"><button class="btn hide fx" id="bdg"></button><button class="tab fx" id="bdx">¡Gracias!</button></div></div></div>
+<div id="dv" class="hide" role="dialog" aria-modal="true" aria-label="Mis dispositivos"><div class="mdw">
+ <div class="mdh"><h2>📱 Mis dispositivos</h2><button class="kc fx" id="dvx" title="Cerrar">✕</button></div>
+ <p id="dvi"></p><div id="dvl"></div>
 </div></div>
 
 <style id="px7">
@@ -1052,7 +1144,7 @@ const srcOf=k=>k==="favs"?[...fav.values()].map(f=>({alt:(items.live.find(x=>f.c
   k==="hist"?hist.map(h=>({name:h.title+(h.subtitle?" · "+h.subtitle:""),sname:h.title,logo:h.iconUrl,url:h.streamUrl,id:h.id,kind:h.contentType||"MOVIE",cat:"Recientes",poster:1,resume:h.positionMs,seriesId:h.seriesId||"",sub:h.subtitle})):(items[k]||[]);
 
 /* ---- pantalla principal ---- */
-function cats(k){const m=new Map();(items[k]||[]).forEach(i=>{const key=i.cid??i.cat;if(!m.has(key))m.set(key,{id:key,name:i.cat,o:i.o??999,list:[]});m.get(key).list.push(i)});return [...m.values()].sort((a,b)=>a.o-b.o)}
+function cats(k){const m=new Map();(k==="live"?pxGeoFilter(items.live):(items[k]||[])).forEach(i=>{const key=i.cid??i.cat;if(!m.has(key))m.set(key,{id:key,name:i.cat,o:i.o??999,list:[]});m.get(key).list.push(i)});return [...m.values()].sort((a,b)=>a.o-b.o)}
 const ini=n=>String(n).replace(/[^\p{L}\p{N} ]/gu,"").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"▶";
 const PAGE=window.__LITE?60:200;
 function mkCard(i,d){
@@ -1087,6 +1179,7 @@ function buildSide(){
 }
 function markSide(){const q=$("#q").value.trim();document.querySelectorAll("#cats .si").forEach(b=>b.classList.toggle("on",!q&&String(b.dataset.id)===String(sel)))}
 function render(anim=true){
+  pxGeoBar();
   const q=$("#q").value.trim().toLowerCase(),main=$("#main");let secs=[],banner=null,limit=10;
   if(!q&&mode==="home"){renderHome(anim);return}
   if(q){secs=searchSecs(q);limit=window.__LITE?60:120}
@@ -1119,12 +1212,9 @@ async function vinfo(m){
   if(!m.rid||!lcOf(m)||String(lcOf(m).sourceType).toLowerCase()!=="xtream")return{};
   try{const i=(await xt(lcOf(m),"get_vod_info","&vod_id="+m.rid)).info||{};INF.set(m.id,i);return i}catch{return{}}
 }
-function related(m){
-  const L=items[m.kind==="SERIES"?"series":"movies"].filter(x=>x.cid===m.cid&&x.id!==m.id).slice(0,14);if(!L.length)return;
-  const w=$("#sdr");w.innerHTML=`<h3 class="rh">Más de ${esc(m.cat)}</h3><div class="rel"></div>`;L.forEach((x,n)=>w.querySelector(".rel").append(mkCard(x,n)));
-}
+function related(m){pxRelated(m)}
 async function openMovie(m){
-  cur=sdCur=m;const sd=$("#sd");sd.classList.remove("hide");sd.scrollTop=0;sync();updFav(m);
+  $("#sdv").innerHTML="";cur=sdCur=m;const sd=$("#sd");sd.classList.remove("hide");sd.scrollTop=0;sync();updFav(m);
   $("#sdbg").style.backgroundImage=m.logo?cssUrl(m.logo):"none";$("#sst").innerHTML=$("#sdl").innerHTML=$("#sdr").innerHTML="";
   const h=hist.find(x=>x.streamUrl===m.url&&x.positionMs>5000&&(!x.durationMs||x.positionMs/x.durationMs<.95));
   const draw=(inf,first)=>{
@@ -1137,7 +1227,7 @@ async function openMovie(m){
     $("#sdp").onclick=()=>play(h?{...m,resume:h.positionMs}:m);if($("#sds"))$("#sds").onclick=()=>play(m);if(tr)$("#sdt2").onclick=()=>trl(tr,m);$("#sdy").onclick=()=>fyOpen(m);
     if(first)$("#sdp").focus({preventScroll:true});
   };
-  draw({},true);draw(await vinfo(m),false);related(m);
+  draw({},true);const pxI=await vinfo(m);draw(pxI,false);pxMetaFrom(m,pxI);related(m);pxVotesShow(m);
 }
 $("#sdi").addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const el=$("#sdi"),r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   el.style.setProperty("--ry",x*8+"deg");el.style.setProperty("--rx",-y*6+"deg");el.style.setProperty("--gx",(x+.5)*100+"%");el.style.setProperty("--gy",(y+.5)*100+"%")});
@@ -1152,7 +1242,7 @@ function customEps(s){
 let sdCur=null;
 const cssUrl=u=>`url("${String(u||"").replace(/["()\\\s]/g,c=>encodeURIComponent(c))}")`;
 async function openSeries(s){
-  cur=sdCur=s;const sd=$("#sd");sd.classList.remove("hide");sd.scrollTop=0;sync();updFav(s);
+  $("#sdv").innerHTML="";cur=sdCur=s;const sd=$("#sd");sd.classList.remove("hide");sd.scrollTop=0;sync();updFav(s);
   $("#sdbg").style.backgroundImage=s.logo?cssUrl(s.logo):"none";
   $("#sdi").classList.remove("upd");$("#sdi").innerHTML=heroHTML({poster:s.logo,title:s.name,chips:[s.cat],plot:"Cargando información…",acts:""});$("#sst").innerHTML="";$("#sdl").innerHTML="";$("#sdr").innerHTML="";
   try{
@@ -1165,7 +1255,7 @@ async function openSeries(s){
     const row=(l,v)=>v?`<div><b>${l}:</b> ${esc(v)}</div>`:"";
     const last=hist.find(h=>String(h.seriesId)===String(s.id)),first=ks.length&&eps[ks[0]][0];
     $("#sdi").classList.add("upd");$("#sdi").innerHTML=heroHTML({poster,title:inf.name||s.name,rating:rt,chips:chips.filter(c=>!/^★/.test(c)),plot:inf.plot||inf.description,cast:inf.cast,director:inf.director,
-      acts:`<button class="btn big fx" id="sdp">${last?"▶ Continuar · "+esc(last.subtitle||""):"▶ Reproducir"+(first?" T"+ks[0]+" E"+(first.episode_num||1):"")}</button>${inf.youtube_trailer?'<button class="tab fx" id="sdt2">🎬 Tráiler</button>':""}`});related(s);
+      acts:`<button class="btn big fx" id="sdp">${last?"▶ Continuar · "+esc(last.subtitle||""):"▶ Reproducir"+(first?" T"+ks[0]+" E"+(first.episode_num||1):"")}</button>${inf.youtube_trailer?'<button class="tab fx" id="sdt2">🎬 Tráiler</button>':""}`});pxMetaFrom(s,inf);related(s);pxVotesShow(s);
     const mk=(k,e)=>({name:`${s.name} · T${k} E${e.episode_num}`,sname:s.name,sub:`T${k} E${e.episode_num}`,logo:s.logo,kind:"SERIES",id:s.id,seriesId:s.id,epId:e.id,cat:s.cat,cid:s.cid,
       url:e.url||`${base(lcOf(s))}/series/${encodeURIComponent(lcOf(s).username)}/${encodeURIComponent(lcOf(s).password)}/${e.id}.${e.container_extension||"mp4"}`});
     $("#sdp").onclick=()=>last?play({name:s.name+" · "+(last.subtitle||""),sname:s.name,sub:last.subtitle,logo:s.logo,kind:"SERIES",id:s.id,seriesId:s.id,epId:String(last.id).replace(/^SERIES_/,""),cat:s.cat,cid:s.cid,url:last.streamUrl,resume:last.positionMs}):first&&play(mk(ks[0],first));
@@ -2048,10 +2138,7 @@ function hmTaste(){
   fav.forEach(f=>{if(f.contentType==="LIVE")return;const id=String(f.streamId),it=f.contentType==="SERIES"?ss.get(id):mm.get(id);if(!it)return;
     seen.add(String(it.id));W.set(it.cid,(W.get(it.cid)||0)+3)});
   return{W,seen,last}}
-function hmBecause(T){
-  const m=T.last;if(!m)return null;
-  const L=items[m.kind==="SERIES"?"series":"movies"].filter(x=>x.cid===m.cid&&x.id!==m.id&&x.logo);if(L.length<4)return null;
-  const nm=String(m.name||"");return hmRow("porque","Porque viste "+(nm.length>34?nm.slice(0,32)+"…":nm),"Del mismo estilo",hmPick(L,16,"bc"+m.id).map(hmCard))}
+function hmBecause(T){return pxBecause(T)}
 function hmForYou(T){
   const all=()=>[...items.movies,...items.series].filter(i=>i.logo);let pool=null,title="Elegidas para vos hoy",sub="Una selección nueva cada día";
   const top=[...T.W.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
@@ -2416,7 +2503,7 @@ async function startApp(u){
   if(ok instanceof Error){if(!cached)throw ok}          // sin conexión: si hay copia, entra igual
   else if(!ok){if(JC)return guestStart(u);await signOut(auth);$("#err").textContent=tx("Tu cuenta está vencida o desactivada.");pxExpiredUI();return}
   await pxProfGate(u).catch(()=>{});   // «¿Quién está viendo?» si la cuenta tiene más de un perfil
-  $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#adm").classList.toggle("hide",!isAdm);$("#mlk").classList.toggle("hide",!isAdm);hideBoot();pxProfChip();pxExpiryInit(u);pxLoadPlans();
+  $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#adm").classList.toggle("hide",!isAdm);$("#mlk").classList.toggle("hide",!isAdm);hideBoot();pxProfChip();pxExpiryInit(u);pxLoadPlans();pxV32Start(u);
   try{localStorage.setItem("pixeltv_in","1")}catch{}
   if(cached){                                           // entra al instante con lo guardado y actualiza por detrás
     items=cached.items;cfg=cached.cfg;CIMG=cached.CIMG||{};LISTS=cached.LISTS||{"":cfg};await loadUserData();
@@ -2442,7 +2529,7 @@ async function authChange(u){
     ivPend=true;$("#app").classList.add("hide");$("#login").classList.add("hide");$("#inv").classList.remove("hide");hideBoot();
     if(!ivDone){ivDone=true;ivInit()}return}
   if(!u){
-    bootUid=null;pxLogout();try{localStorage.removeItem("pixeltv_in");localStorage.removeItem(SKEY)}catch{}IDB.del("catalog");
+    bootUid=null;pxLogout();pxV32Logout();try{localStorage.removeItem("pixeltv_in");localStorage.removeItem(SKEY)}catch{}IDB.del("catalog");
     restoring=true;if($("#pl").style.display==="block")close();$("#sd").classList.add("hide");full=false;restoring=false;sync();
     showLogin();return;
   }
@@ -2574,9 +2661,10 @@ function pxPlansApply(d){
   const w=String(d.wa||"").replace(/\D/g,"");if(w.length>=8&&w.length<=15)o.wa=w;
   const t=pxParseTiers(d.tiers);if(t.length||d.tiers==="")o.tiers=t;
   const p=pxParsePay(d.pay);if(p.length)o.pay=p;
+  if(typeof d.bday==="string")o.bday=d.bday.slice(0,300);if(typeof d.bgift==="string")o.bgift=d.bgift.trim().slice(0,40);
   PLANS=Object.assign(PLANS,o)}
 try{pxPlansApply(JSON.parse(LS("pixeltv_plans")||"null"))}catch{}
-async function pxLoadPlans(){try{const s=await getDoc(doc(db,"public_links","plans"));if(s.exists()){const d=s.data();pxPlansApply(d);LS("pixeltv_plans",JSON.stringify({price:d.price,cur:d.cur,wa:d.wa,tiers:d.tiers,pay:d.pay}))}}catch{}}
+async function pxLoadPlans(){try{const s=await getDoc(doc(db,"public_links","plans"));if(s.exists()){const d=s.data();pxPlansApply(d);LS("pixeltv_plans",JSON.stringify({price:d.price,cur:d.cur,wa:d.wa,tiers:d.tiers,pay:d.pay,bday:d.bday,bgift:d.bgift}))}}catch{}}
 const pxMoney=n=>PLANS.cur+" "+Math.round(n).toLocaleString("es-AR");
 function pxQuote(m){   // precio final de «m» meses, con el descuento que corresponda
   const base=PLANS.price*m;let off=0;for(const [mm,p] of PLANS.tiers)if(m>=mm)off=p;
@@ -2626,9 +2714,7 @@ function pxExpiryInit(u){
   c.textContent=tx(n<=0?"⏳ Vence hoy":n===1?"⏳ Vence mañana":"⏳ Vence en {n} días",{n});pxShow(c);
   if(n>3)return;
   const k="pixeltv_exsnz_"+u.uid;if(LS(k)===pxToday())return;
-  let tries=0;const tryShow=()=>{if(pxOn("#ex"))return;
-    if((PL.style.display==="block"||pxOn("#pg"))&&tries++<20){pxExT=setTimeout(tryShow,45000);return}
-    pxExOpen()};pxExT=setTimeout(tryShow,3500)}
+  pxWhenFree(()=>{if(!pxOn("#ex")&&LS(k)!==pxToday())pxExOpen()},30)}
 function pxExOpen(){
   const n=pxDaysLeft();if(n===null)return;const d=new Date(udoc.expirationDate).toLocaleDateString("es-AR");
   $("#exh").textContent=tx(n<=0?"Tu plan vence hoy":n===1?"Tu plan vence mañana":"Tu plan vence en {n} días",{n});
@@ -2814,7 +2900,7 @@ function pxQSet(k){   // k: índice de nivel o -1 (automática)
   toast(tx("Calidad: {n}",{n:l?(l.height?l.height+"p":Math.round((l.bitrate||0)/1000)+" kbps"):tx("Automática")}))}
 function pxQApplyPref(){   // al empezar a reproducir: vuelve a poner la calidad que elegiste
   if(!hls||hls._pxq)return;const lv=pxQLevels();if(!lv)return;hls._pxq=1;
-  const p=LS(PXQ_KEY);if(!p||p==="auto")return;
+  const p=LS(PXQ_KEY);if(!p||p==="auto"||pxDS())return;
   let t=null;if(/^\d+$/.test(p)){const h=+p;t=lv.find(x=>x.h&&x.h<=h)||lv[lv.length-1]}else if(/^b\d+$/.test(p)){const b=+p.slice(1);t=lv.find(x=>x.br&&x.br<=b)||lv[lv.length-1]}
   if(t){try{hls.currentLevel=t.k}catch{}}}
 const pxSubs=()=>hls&&hls.subtitleTracks&&hls.subtitleTracks.length?hls.subtitleTracks:null;
@@ -2927,9 +3013,407 @@ addEventListener("keydown",e=>{
   for(const [s,f] of o)if(pxOn(s)){e.preventDefault();e.stopImmediatePropagation();f();return}},true);
 $("#mlg").onclick=()=>{pxSetLang(PXLANG==="es"?"en":PXLANG==="en"?"pt":"es")};
 if($("#lgsel"))$("#lgsel").onchange=e=>pxSetLang(e.target.value);
-function pxAfterLang(){try{if(auth.currentUser&&!$("#app").classList.contains("hide")){buildSide();render(false)}}catch{}pxProfChip()}
+function pxAfterLang(){try{if(auth.currentUser&&!$("#app").classList.contains("hide")){buildSide();render(false)}}catch{}pxProfChip();try{pxDSLabel()}catch{}}
 if(PXLANG!=="es"){document.documentElement.lang=PXLANG;pxTrTree(document.body);pxObserve(true)}
 pxLangLabel();pxLoadPlans();
+
+/* ============================ v32 ============================ */
+/* ====== v32 · textos nuevos para el cambio de idioma [español, inglés, portugués] ====== */
+[
+["Calendario de partidos y eventos","Matches and events calendar","Calendário de jogos e eventos"],["📅 Calendario de partidos y eventos","📅 Matches and events calendar","📅 Calendário de jogos e eventos"],["📅 Calendario de partidos","📅 Matches calendar","📅 Calendário de jogos"],
+["❓ Centro de ayuda","❓ Help center","❓ Central de ajuda"],["❓ Ayuda","❓ Help","❓ Ajuda"],["Buscar en las preguntas frecuentes…","Search the FAQ…","Buscar nas perguntas frequentes…"],["💬 Hablar por WhatsApp","💬 Chat on WhatsApp","💬 Falar pelo WhatsApp"],
+["📋 Copiar datos para soporte","📋 Copy support info","📋 Copiar dados para suporte"],["🎓 Ver la guía de bienvenida","🎓 See the welcome guide","🎓 Ver o guia de boas-vindas"],["No encontramos eso en las preguntas frecuentes. Escribinos por WhatsApp.","Not in the FAQ. Message us on WhatsApp.","Não está nas perguntas frequentes. Fale conosco pelo WhatsApp."],
+["✅ Copiado. Pegalo en el chat de soporte.","✅ Copied. Paste it in the support chat.","✅ Copiado. Cole no chat do suporte."],["Atrás","Back","Voltar"],["Siguiente","Next","Próximo"],["Saltar","Skip","Pular"],["¡Gracias!","Thanks!","Obrigado!"],["¡Empezar!","Let's go!","Começar!"],
+["📱 Mis dispositivos","📱 My devices","📱 Meus dispositivos"],["📇 Mis datos (WhatsApp y cumpleaños)","📇 My details (WhatsApp and birthday)","📇 Meus dados (WhatsApp e aniversário)"],
+["Sí","Yes","Sim"],["No","No","Não"],["Automático","Automatic","Automático"],["Ahorro de datos","Data saver","Economia de dados"],["📶 Ahorro de datos activo: calidad limitada a 480p.","📶 Data saver on: quality limited to 480p.","📶 Economia de dados ativa: qualidade limitada a 480p."],
+["📶 Ahorro de datos activado.","📶 Data saver on.","📶 Economia de dados ativada."],["📶 Ahorro de datos desactivado.","📶 Data saver off.","📶 Economia de dados desativada."],
+["Este canal no permite repetir lo último.","This channel doesn't allow replay.","Este canal não permite repetir."],["Todavía no hay nada para repetir. Esperá unos segundos.","Nothing to replay yet. Wait a few seconds.","Ainda não há nada para repetir. Aguarde alguns segundos."],["⏪ Repetición: {s} s atrás","⏪ Replay: {s} s back","⏪ Repetição: {s} s atrás"],
+["Hoy","Today","Hoje"],["Mañana","Tomorrow","Amanhã"],["Próximos 7 días","Next 7 days","Próximos 7 dias"],["No hay eventos cargados para este día.","No events for this day.","Não há eventos para este dia."],["EN VIVO","LIVE","AO VIVO"],["▶ Ver ahora","▶ Watch now","▶ Assistir agora"],
+["🔔 Te aviso","🔔 You'll be notified","🔔 Você será avisado"],["🔔 Avisame","🔔 Remind me","🔔 Avisar"],["🔔 Te avisamos 10 minutos antes (con la página abierta).","🔔 We'll remind you 10 minutes before (with the page open).","🔔 Avisamos 10 minutos antes (com a página aberta)."],["🔔 {t} empieza a las {h}","🔔 {t} starts at {h}","🔔 {t} começa às {h}"],
+["Argentina","Argentina","Argentina"],["México","Mexico","México"],["España","Spain","Espanha"],["Chile","Chile","Chile"],["Colombia","Colombia","Colômbia"],["Perú","Peru","Peru"],["Uruguay","Uruguay","Uruguai"],["Paraguay","Paraguay","Paraguai"],["Bolivia","Bolivia","Bolívia"],["Ecuador","Ecuador","Equador"],["Venezuela","Venezuela","Venezuela"],
+["USA","USA","EUA"],["Reino Unido","United Kingdom","Reino Unido"],["Canadá","Canada","Canadá"],["Brasil","Brazil","Brasil"],["Portugal","Portugal","Portugal"],["Francia","France","França"],["Italia","Italy","Itália"],["Alemania","Germany","Alemanha"],["Turquía","Turkey","Turquia"],["Árabe","Arabic","Árabe"],
+["Parecidas","Similar","Parecidos"],["Más de {c}","More of {c}","Mais de {c}"],["Porque viste ","Because you watched ","Porque você assistiu "],["De la misma saga o parecidas","Same franchise or similar","Da mesma saga ou parecidos"],["Mismo género y elenco","Same genre and cast","Mesmo gênero e elenco"],
+["Opiniones de los clientes","Customer reviews","Opiniões dos clientes"],["{p}% lo recomienda","{p}% recommend it","{p}% recomendam"],["Todavía nadie opinó. ¡Sé el primero!","No reviews yet. Be the first!","Ninguém opinou ainda. Seja o primeiro!"],["Me gustó","I liked it","Gostei"],["No me gustó","I didn't like it","Não gostei"],
+["Tu opinión (opcional)","Your review (optional)","Sua opinião (opcional)"],["Publicar","Post","Publicar"],["No se pudo guardar tu opinión.","Couldn't save your review.","Não foi possível salvar sua opinião."],
+["Día","Day","Dia"],["Mes","Month","Mês"],["Elegí día y mes.","Pick day and month.","Escolha dia e mês."],["Ese día no existe en ese mes.","That day doesn't exist in that month.","Esse dia não existe nesse mês."],["✅ Guardado. Te avisamos antes de que venza tu plan y te saludamos en tu cumpleaños.","✅ Saved. We'll warn you before your plan expires and greet you on your birthday.","✅ Salvo. Avisamos antes de o plano vencer e te cumprimentamos no aniversário."],["No se pudo guardar.","Couldn't save.","Não foi possível salvar."],
+["¡Bienvenido a Pixel TV!","Welcome to Pixel TV!","Bem-vindo ao Pixel TV!"],["Mirá canales en vivo, películas y series en un solo lugar. Te mostramos lo básico en un minuto.","Watch live channels, movies and series in one place. Here's the basics in a minute.","Veja canais ao vivo, filmes e séries em um só lugar. Mostramos o básico em um minuto."],
+["Buscá lo que quieras","Search anything","Busque o que quiser"],["Tocá la lupa (o la tecla /) y escribí un canal, película, serie o categoría. Si no está, pedila con el botón «Pedirlo».","Tap the magnifier (or press /) and type a channel, movie, series or category. If it's not there, request it with “Request it”.","Toque na lupa (ou na tecla /) e digite um canal, filme, série ou categoria. Se não estiver, peça com “Pedir”."],
+["Guardá lo que te gusta","Save what you like","Salve o que você gosta"],["Marcá favoritos con el corazón. Y cada persona de la casa puede tener su propio perfil con sus favoritos y su «Seguir viendo».","Mark favorites with the heart. Everyone at home can have their own profile with their own favorites and “Continue watching”.","Marque favoritos com o coração. Cada pessoa da casa pode ter seu perfil com seus favoritos e “Continuar assistindo”."],
+["Miralo en la tele","Watch on your TV","Veja na TV"],["Con el botón 📺 del reproductor transmitís a tu tele (Chromecast o AirPlay). También hay app para Android TV en el botón de descarga.","Use the 📺 button in the player to cast to your TV (Chromecast or AirPlay). There's also an Android TV app on the download button.","Com o botão 📺 do player você transmite para a TV (Chromecast ou AirPlay). Também há app para Android TV no botão de download."],
+["Tu WhatsApp y tu cumpleaños","Your WhatsApp and birthday","Seu WhatsApp e seu aniversário"],["Opcional: tu WhatsApp para avisarte antes de que venza tu plan, y tu fecha de nacimiento para saludarte. Si algo no anda, en «Ayuda» del menú tenés las preguntas frecuentes.","Optional: your WhatsApp so we can warn you before your plan expires, and your birth date so we can greet you. If something's wrong, “Help” in the menu has the FAQ.","Opcional: seu WhatsApp para avisar antes de o plano vencer e sua data de nascimento para cumprimentar. Se algo não funcionar, em “Ajuda” no menu há as perguntas frequentes."],["WhatsApp (ej: 3865740218)","WhatsApp (e.g. 3865740218)","WhatsApp (ex.: 3865740218)"],["WhatsApp","WhatsApp","WhatsApp"],["Fecha de nacimiento","Date of birth","Data de nascimento"],["Año (opcional)","Year (optional)","Ano (opcional)"],["Completá al menos un dato.","Fill in at least one field.","Preencha pelo menos um dado."],["Revisá el número: poné el código de área sin 0 ni 15. Ej: 3865740218","Check the number: area code without 0 or 15. E.g. 3865740218","Confira o número: código de área sem 0 nem 15. Ex.: 3865740218"],
+["Se cerró tu sesión desde otro dispositivo.","You were signed out from another device.","Sua sessão foi encerrada em outro dispositivo."],["ahora","now","agora"],["hace {n} min","{n} min ago","há {n} min"],["hace {n} h","{n} h ago","há {n} h"],["hace {n} día","{n} day ago","há {n} dia"],["hace {n} días","{n} days ago","há {n} dias"],
+["Sesiones abiertas: {n} · Tu plan permite {m} dispositivo(s) al mismo tiempo.","Open sessions: {n} · Your plan allows {m} device(s) at the same time.","Sessões abertas: {n} · Seu plano permite {m} dispositivo(s) ao mesmo tempo."],["Sesiones abiertas: {n}","Open sessions: {n}","Sessões abertas: {n}"],["No hay dispositivos registrados todavía.","No devices registered yet.","Nenhum dispositivo registrado ainda."],
+["Este dispositivo","This device","Este dispositivo"],["Repetir los últimos 30 segundos","Replay the last 30 seconds","Repetir os últimos 30 segundos"],["⏩ Al vivo","⏩ Go live","⏩ Ao vivo"],["Cerrando sesión…","Signing out…","Encerrando sessão…"],["Último uso: {t}","Last used: {t}","Último uso: {t}"],["Cerrar sesión ahí","Sign out there","Sair de lá"]
+].forEach(r=>{PXM.en.set(r[0],r[1]);PXM.pt.set(r[0],r[2])});
+
+/* ====== v32 · utilidades ====== */
+OVS.push("#cal","#hp","#wl","#bd","#dv");
+["#hp"].forEach(s=>modalKeys($(s)));
+const pxLiveNow=()=>PL.classList.contains("live");
+const pxLocale=()=>PXLANG==="en"?"en-US":PXLANG==="pt"?"pt-BR":"es-AR";
+const pxSameDay=(a,b)=>{const x=new Date(a),y=new Date(b);return x.getFullYear()===y.getFullYear()&&x.getMonth()===y.getMonth()&&x.getDate()===y.getDate()};
+const pxHM=t=>new Date(t).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false});
+function pxAnyOverlay(){return PL.style.display==="block"||["#ex","#wl","#bd","#pg","#pd","#gs","#ac","#rq","#cal","#hp","#dv"].some(pxOn)}
+function pxWhenFree(fn,tries){   // muestra un cartel solo cuando no hay otro abierto ni se está mirando algo
+  let n=tries??30;const t=()=>{if(!auth.currentUser)return;if(pxAnyOverlay()){if(n-->0)setTimeout(t,3500);return}fn()};setTimeout(t,2500)}
+const pxCopy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch{try{const a=document.createElement("textarea");a.value=s;a.style.position="fixed";a.style.opacity="0";document.body.append(a);a.select();const r=document.execCommand("copy");a.remove();return r}catch{return false}}};
+const pxDevName=()=>{const u=navigator.userAgent;
+  const br=/Edg\//.test(u)?"Edge":/OPR\//.test(u)?"Opera":/Firefox\//.test(u)?"Firefox":/(CriOS|Chrome)\//.test(u)?"Chrome":/Safari\//.test(u)?"Safari":"Navegador";
+  let os=/Android/.test(u)?"Android":/iPhone|iPad|iPod/.test(u)?"iPhone/iPad":/Windows/.test(u)?"Windows":/Mac OS/.test(u)?"Mac":/Linux/.test(u)?"Linux":"";
+  if(/Tizen|Web0S|SmartTV|NetCast|HbbTV|VIDAA|AFT|BRAVIA/i.test(u))os="Smart TV";return br+(os?" · "+os:"")};
+
+/* ====== v32 · modo ahorro de datos ====== */
+const PXDS_KEY="pixeltv_ds";   // "auto" | "on" | "off"
+const pxConn=()=>navigator.connection||navigator.mozConnection||navigator.webkitConnection||null;
+function pxDS(){const m=LS(PXDS_KEY)||"auto";if(m==="on")return true;if(m==="off")return false;const c=pxConn();return !!(c&&(c.saveData||c.type==="cellular"||/^(slow-2g|2g|3g)$/.test(c.effectiveType||"")))}
+function pxDSLabel(){const m=LS(PXDS_KEY)||"auto";const a=m==="on"?tx("Sí"):m==="off"?tx("No"):tx("Automático");const b=$("#mds");if(b)b.textContent="📶 "+tx("Ahorro de datos")+": "+a}
+function pxDSApply(){
+  document.documentElement.classList.toggle("lite",!!window.__LITE||pxDS());
+  if(hls&&hls.levels&&hls.levels.length>1){
+    if(pxDS()){let k=-1,best=-1;hls.levels.forEach((l,n)=>{const h=l.height||0;if(h&&h<=480&&h>best){best=h;k=n}});if(k<0){let lo=0;hls.levels.forEach((l,n)=>{if((l.bitrate||1e12)<(hls.levels[lo].bitrate||1e12))lo=n});k=lo}hls.autoLevelCapping=k;hls.config.maxBufferLength=20;hls.config.maxMaxBufferLength=30}
+    else{hls.autoLevelCapping=-1}}
+  pxDSLabel()}
+let pxDSToast=0;
+V.addEventListener("playing",()=>{if(pxDS()){setTimeout(pxDSApply,1500);if(!pxDSToast&&hls&&hls.levels&&hls.levels.length>1){pxDSToast=1;toast(tx("📶 Ahorro de datos activo: calidad limitada a 480p."))}}});
+$("#mds").onclick=()=>{const m=LS(PXDS_KEY)||"auto";LS(PXDS_KEY,m==="auto"?"on":m==="on"?"off":"auto");pxDSApply();toast(tx(pxDS()?"📶 Ahorro de datos activado.":"📶 Ahorro de datos desactivado."))};
+try{const c=pxConn();c&&c.addEventListener&&c.addEventListener("change",pxDSApply)}catch{}
+pxDSApply();
+
+/* ====== v32 · miniatura al pasar por la barra de tiempo ====== */
+let pxTvH=null,pxTvSrc="",pxTvT=0;
+const pxThumbCan=()=>!window.__IOS&&!window.__LITE&&!pxDS()&&!!cur&&cur.kind!=="LIVE"&&!cur.embed&&isFinite(V.duration)&&V.duration>0;
+function pxThumbSrc(){if(hls&&hls.url)return{t:"hls",u:hls.url};const u=V.currentSrc;if(u&&/^https?:/i.test(u))return{t:"file",u};return null}
+function pxThumbKill(){if(pxTvH){try{pxTvH.destroy()}catch{}pxTvH=null}const v=$("#skv");if(v&&pxTvSrc){try{v.removeAttribute("src");v.load()}catch{}}pxTvSrc=""}
+function pxThumbSetup(){
+  const s=pxThumbSrc();if(!s)return false;if(pxTvSrc===s.u)return true;
+  pxThumbKill();const v=$("#skv");v.muted=true;pxTvSrc=s.u;
+  if(s.t==="hls"){if(!(window.Hls&&Hls.isSupported())){pxTvSrc="";return false}
+    pxTvH=new Hls({startLevel:0,capLevelToPlayerSize:true,maxBufferLength:2,maxMaxBufferLength:4,backBufferLength:0,enableWorker:false});pxTvH.loadSource(s.u);pxTvH.attachMedia(v)}
+  else{v.preload="metadata";v.src=s.u}
+  return true}
+function pxThumbShow(frac,x){
+  const t=$("#skt");if(!pxThumbCan()){pxHide(t);return}
+  const sec=Math.max(0,Math.min(1,frac))*V.duration;t.querySelector("span").textContent=fmt(sec);
+  const c=$("#ctl").getBoundingClientRect(),w=t.offsetWidth||160;t.style.left=Math.max(4,Math.min(c.width-w-4,x-c.left-w/2))+"px";pxShow(t);
+  const ok=pxThumbSetup();t.classList.toggle("vid",ok);
+  if(ok){clearTimeout(pxTvT);pxTvT=setTimeout(()=>{try{$("#skv").currentTime=sec}catch{}},90)}}
+{const sk=$("#sk");
+  sk.addEventListener("mousemove",e=>{if(pxLiveNow())return;const r=sk.getBoundingClientRect();pxThumbShow((e.clientX-r.left)/r.width,e.clientX)});
+  sk.addEventListener("mouseleave",()=>{if(!sk._d)pxHide($("#skt"))});
+  sk.addEventListener("input",()=>{const r=sk.getBoundingClientRect(),f=sk.value/1000;pxThumbShow(f,r.left+f*r.width)});
+  sk.addEventListener("change",()=>pxHide($("#skt")));sk.addEventListener("touchend",()=>setTimeout(()=>pxHide($("#skt")),500))}
+V.addEventListener("loadstart",()=>{pxThumbKill();pxHide($("#skt"))});
+
+/* ====== v32 · repetir los últimos 30 segundos (canales en vivo) ====== */
+const pxLiveEdge=()=>{const s=V.seekable;return s&&s.length?s.end(s.length-1):0};
+function pxReplay(){
+  if(!pxLiveNow())return;const s=V.seekable;
+  if(!s||!s.length||!(pxLiveEdge()-s.start(0)>8)){toast(tx(s&&s.length?"Todavía no hay nada para repetir. Esperá unos segundos.":"Este canal no permite repetir lo último."));return}
+  const lo=s.start(0),was=V.currentTime,t=Math.max(lo+1,was-30);V.currentTime=t;showUI();
+  toast(tx("⏪ Repetición: {s} s atrás",{s:Math.round(was-t)}));pxReplayTick()}
+function pxGoLive(){const e=pxLiveEdge();if(e){V.currentTime=Math.max(0,e-1.5);showUI()}}
+function pxReplayTick(){const b=$("#gol");if(!b)return;const behind=pxLiveNow()&&PL.style.display==="block"?pxLiveEdge()-V.currentTime:0;b.classList.toggle("hide",!(behind>12))}
+$("#rep").onclick=pxReplay;$("#gol").onclick=()=>{pxGoLive();pxHide($("#gol"))};V.addEventListener("timeupdate",pxReplayTick);V.addEventListener("loadstart",()=>pxHide($("#gol")));
+addEventListener("keydown",e=>{if((e.key==="r"||e.key==="R")&&!e.ctrlKey&&!e.metaKey&&PL.style.display==="block"&&pxLiveNow()&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){e.preventDefault();pxReplay()}});
+
+/* ====== v32 · calendario de partidos y eventos (lo carga el admin) ====== */
+let PXCAL=[],pxCalAt=0,pxCalTab="today",pxCalRem=[],pxCalNotified=new Set();
+try{pxCalRem=JSON.parse(LS("pixeltv_calrem")||"[]")}catch{pxCalRem=[]}
+const pxEvEnd=e=>e.start+(e.durationMin>0?e.durationMin:120)*6e4;
+const pxEvLive=e=>Date.now()>=e.start&&Date.now()<pxEvEnd(e);
+async function pxCalLoad(force){
+  if(!force&&Date.now()-pxCalAt<6e5)return;pxCalAt=Date.now();
+  try{PXCAL=(await getDocs(collection(db,"calendar_events"))).docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.start>0&&pxEvEnd(e)>Date.now()-864e5).sort((a,b)=>a.start-b.start)}catch{PXCAL=[]}
+  pxCalBadge()}
+function pxCalBadge(){const n=PXCAL.filter(e=>pxSameDay(e.start,Date.now())&&pxEvEnd(e)>Date.now()).length,b=$("#bcal");if(!b)return;b.classList.toggle("dot",n>0);b.dataset.n=n>0?String(n):"";pxShow(b)}
+function pxCalRender(){
+  const T=$("#calt");T.innerHTML="";
+  [["today","Hoy"],["tomorrow","Mañana"],["week","Próximos 7 días"]].forEach(([k,n])=>{const b=document.createElement("button");b.type="button";b.className="tab fx"+(pxCalTab===k?" on":"");b.textContent=tx(n);b.onclick=()=>{pxCalTab=k;pxCalRender()};T.append(b)});
+  const now=Date.now(),day=864e5,d0=new Date();d0.setHours(0,0,0,0);const s0=d0.getTime();
+  const [from,to]=pxCalTab==="today"?[s0,s0+day]:pxCalTab==="tomorrow"?[s0+day,s0+2*day]:[s0,s0+8*day];
+  const L=PXCAL.filter(e=>e.start<to&&pxEvEnd(e)>Math.max(from,now-36e5)),w=$("#call");w.innerHTML="";
+  if(!L.length){w.innerHTML=`<p class="empty" style="padding:1rem 0">${esc(tx("No hay eventos cargados para este día."))}</p>`;return}
+  let lastDay="";
+  L.forEach(e=>{const dk=new Date(e.start).toDateString();
+    if(dk!==lastDay&&pxCalTab==="week"){lastDay=dk;const h=document.createElement("h3");h.textContent=new Date(e.start).toLocaleDateString(pxLocale(),{weekday:"long",day:"numeric",month:"long"});w.append(h)}
+    const r=document.createElement("div");r.className="cae"+(pxEvLive(e)?" live":"");
+    const rem=pxCalRem.includes(e.id);
+    r.innerHTML=`<div class="cat"><b>${esc(pxHM(e.start))}</b>${pxEvLive(e)?`<i>${esc(tx("EN VIVO"))}</i>`:""}</div><div class="caw"><b>${esc((e.emoji||"⚽")+" "+(e.title||""))}</b><small>${esc([e.league,e.channel?"📺 "+e.channel:""].filter(Boolean).join(" · "))}</small>${e.note?`<small>${esc(e.note)}</small>`:""}</div>`;
+    const a=document.createElement("div");a.className="cab";
+    const wb=document.createElement("button");wb.type="button";wb.className="btn fx";wb.textContent=tx("▶ Ver ahora");wb.onclick=()=>pxCalWatch(e);a.append(wb);
+    if(e.start>now){const rb=document.createElement("button");rb.type="button";rb.className="tab fx"+(rem?" on":"");rb.textContent=rem?tx("🔔 Te aviso"):tx("🔔 Avisame");rb.onclick=()=>pxCalRemind(e,rb);a.append(rb)}
+    r.append(a);w.append(r)})}
+function pxCalOpen(){if(GUEST)return;pxRemember();pxCalTab="today";pxCalRender();pxShow($("#cal"));$("#calt .tab")?.focus({preventScroll:true});pxCalLoad(true).then(()=>{if(pxOn("#cal"))pxCalRender()})}
+function pxCalClose(){pxHide($("#cal"));pxRestore()}
+function pxCalWatch(e){
+  const names=String(e.channel||"").split(/[,;\/|]+/).map(x=>norm(x)).filter(Boolean),seen=new Set(),F=[];
+  for(const n of names){const w=n.split(" ");for(const i of items.live){const nn=i._n||(i._n=norm(i.name));if(w.every(x=>nn.includes(x))&&!seen.has(i.id)){seen.add(i.id);F.push(i)}}}
+  pxCalClose();
+  if(F.length===1){play(F[0]);return}
+  pxGsOpen(String(e.channel||e.title||"").split(/[,;\/|]+/)[0].trim())}
+async function pxCalRemind(e,btn){
+  const k=pxCalRem.indexOf(e.id);if(k>=0)pxCalRem.splice(k,1);else{pxCalRem.push(e.id);try{if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission()}catch{}toast(tx("🔔 Te avisamos 10 minutos antes (con la página abierta)."))}
+  LS("pixeltv_calrem",JSON.stringify(pxCalRem.slice(-40)));pxCalRender()}
+function pxBeep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.15,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.5);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.55);setTimeout(()=>c.close(),900)}catch{}}
+setInterval(()=>{
+  if(!pxCalRem.length||!auth.currentUser)return;const now=Date.now();
+  for(const id of pxCalRem){const e=PXCAL.find(x=>x.id===id);if(!e||pxCalNotified.has(id))continue;
+    if(e.start-now<=10*6e4&&e.start-now>-5*6e4){pxCalNotified.add(id);
+      const m=tx("🔔 {t} empieza a las {h}",{t:e.title||"",h:pxHM(e.start)});gt(m);pxBeep();
+      try{if("Notification" in window&&Notification.permission==="granted")new Notification("Pixel TV",{body:m,icon:"icon.png"})}catch{}}}
+  pxCalRem=pxCalRem.filter(id=>{const e=PXCAL.find(x=>x.id===id);return e?pxEvEnd(e)>now:true});LS("pixeltv_calrem",JSON.stringify(pxCalRem))},30000);
+$("#calx").onclick=pxCalClose;$("#bcal").onclick=pxCalOpen;$("#mcal").onclick=()=>{pxHide($("#menu"));pxCalOpen()};
+
+/* ====== v32 · canales por país o idioma ====== */
+const PXGEO_C=[   // [código, bandera, nombre, idioma]
+ ["ar","🇦🇷","Argentina","es"],["mx","🇲🇽","México","es"],["es","🇪🇸","España","es"],["cl","🇨🇱","Chile","es"],["co","🇨🇴","Colombia","es"],["pe","🇵🇪","Perú","es"],["uy","🇺🇾","Uruguay","es"],["py","🇵🇾","Paraguay","es"],["bo","🇧🇴","Bolivia","es"],["ec","🇪🇨","Ecuador","es"],["ve","🇻🇪","Venezuela","es"],
+ ["lat","🌎","Latino","es"],["us","🇺🇸","USA","en"],["uk","🇬🇧","Reino Unido","en"],["ca","🇨🇦","Canadá","en"],["br","🇧🇷","Brasil","pt"],["pt","🇵🇹","Portugal","pt"],["fr","🇫🇷","Francia","fr"],["it","🇮🇹","Italia","it"],["de","🇩🇪","Alemania","de"],["tr","🇹🇷","Turquía","tr"],["ar_","🇸🇦","Árabe","ar"]];
+const PXGEO_MAP=Object.fromEntries(PXGEO_C.map(c=>[c[0],c]));
+const PXGEO_TAG={ar:"ar",arg:"ar",mx:"mx",mex:"mx",es:"es",esp:"es",cl:"cl",chi:"cl",co:"co",col:"co",pe:"pe",per:"pe",uy:"uy",uru:"uy",py:"py",par:"py",bo:"bo",bol:"bo",ec:"ec",ecu:"ec",ve:"ve",ven:"ve",lat:"lat",latam:"lat",latino:"lat",us:"us",usa:"us",uk:"uk",gb:"uk",ca:"ca",can:"ca",br:"br",bra:"br",pt:"pt",por:"pt",fr:"fr",it:"it",de:"de",ger:"de",tr:"tr",tur:"tr",ara:"ar_",sa:"ar_"};
+const PXGEO_WORD=[[/argentin/,"ar"],[/m[eé]xic|mexic/,"mx"],[/espa[nñ]a|spain|spanish/,"es"],[/chile/,"cl"],[/colombia/,"co"],[/per[uú]\b/,"pe"],[/uruguay/,"uy"],[/paraguay/,"py"],[/bolivia/,"bo"],[/ecuador/,"ec"],[/venezuela/,"ve"],[/latin|latam|hispan/,"lat"],[/\busa\b|united states|\bamerica\b|\bamerican\b/,"us"],[/\buk\b|united kingdom|britan|england/,"uk"],[/canad/,"ca"],[/brasil|brazil/,"br"],[/portug/,"pt"],[/franc/,"fr"],[/ital/,"it"],[/german|aleman|deutsch/,"de"],[/turk|turqu/,"tr"],[/arab|árab/,"ar_"]];
+const PXGEO_CAT=new Map(),PXGEO_ITEM=new WeakMap();
+function pxGeoText(t){
+  t=String(t||"").toLowerCase();if(!t)return null;
+  const m=t.match(/^[\s\[\(|*#★•\-–]*([a-z]{2,5})[\s]*[\]\)|:\-–·\/]/);if(m&&PXGEO_TAG[m[1]])return PXGEO_TAG[m[1]];
+  const m2=t.match(/[\[\(|]\s*([a-z]{2,5})\s*[\]\)|]/);if(m2&&PXGEO_TAG[m2[1]])return PXGEO_TAG[m2[1]];
+  for(const [re,c] of PXGEO_WORD)if(re.test(t))return c;return null}
+function pxGeo(i){
+  let g=PXGEO_ITEM.get(i);if(g!==undefined)return g;
+  const ck=i.cid??i.cat;let cg=PXGEO_CAT.get(ck);if(cg===undefined){cg=pxGeoText(i.cat);PXGEO_CAT.set(ck,cg)}
+  g=cg||pxGeoText(i.name)||"";PXGEO_ITEM.set(i,g);return g}
+let PXGF={c:"",l:""};try{PXGF=JSON.parse(LS("pixeltv_geo")||"{}")||{}}catch{PXGF={}}
+PXGF.c=PXGF.c||"";PXGF.l=PXGF.l||"";
+function pxGeoFilter(L){
+  if(!PXGF.c&&!PXGF.l)return L;
+  return L.filter(i=>{const g=pxGeo(i);if(PXGF.c)return g===PXGF.c;const c=PXGEO_MAP[g];return !!c&&c[3]===PXGF.l})}
+let pxGeoSig="",pxGeoStat=null;
+function pxGeoStats(){
+  const sig=items.live.length+":"+(items.live[0]&&items.live[0].id);if(pxGeoStat&&pxGeoSig===sig)return pxGeoStat;
+  const C={},Lg={};for(const i of items.live){const g=pxGeo(i);if(!g)continue;C[g]=(C[g]||0)+1;const l=PXGEO_MAP[g][3];Lg[l]=(Lg[l]||0)+1}
+  pxGeoSig=sig;pxGeoStat={C,Lg};return pxGeoStat}
+const PXLNAME={es:"Español",en:"English",pt:"Português",fr:"Français",it:"Italiano",de:"Deutsch",tr:"Türkçe",ar:"العربية"};
+function pxGeoBar(){
+  const bar=$("#cfb");if(!bar)return;
+  if(mode!=="live"||$("#q").value.trim()||GUEST){pxHide(bar);return}
+  const {C,Lg}=pxGeoStats(),cs=Object.keys(C).filter(k=>C[k]>=3).sort((a,b)=>C[b]-C[a]);
+  if(cs.length<2){if(PXGF.c||PXGF.l){PXGF={c:"",l:""};LS("pixeltv_geo","{}");}pxHide(bar);return}
+  const sig=cs.join(",")+"|"+PXGF.c+"|"+PXGF.l+"|"+PXLANG;if(bar._sig===sig){pxShow(bar);return}bar._sig=sig;bar.innerHTML="";
+  const add=(label,on,fn,cnt)=>{const b=document.createElement("button");b.type="button";b.className="tab fx"+(on?" on":"");b.innerHTML=`<span>${esc(label)}</span>${cnt?`<small>${cnt}</small>`:""}`;b.onclick=fn;bar.append(b)};
+  const set=(c,l)=>{PXGF={c,l};LS("pixeltv_geo",JSON.stringify(PXGF));sel=null;full=false;bar._sig="";buildSide();render()};
+  add("🌍 "+tx("Todos"),!PXGF.c&&!PXGF.l,()=>set("",""));
+  cs.forEach(k=>{const c=PXGEO_MAP[k];add(c[1]+" "+tx(c[2]),PXGF.c===k,()=>set(k,""),C[k])});
+  const ls=Object.keys(Lg).filter(l=>Lg[l]>=3).sort((a,b)=>Lg[b]-Lg[a]);
+  if(ls.length>1){const sp=document.createElement("i");sp.className="cfs";bar.append(sp);ls.forEach(l=>add("🗣 "+(PXLNAME[l]||l),PXGF.l===l&&!PXGF.c,()=>set("",l),Lg[l]))}
+  pxShow(bar)}
+
+/* ====== v32 · «Porque viste X» y «Parecidas» con géneros, elenco y saga ====== */
+const PXMETA=new Map();let pxMetaDirty=0;
+try{const o=JSON.parse(LS("pixeltv_meta")||"{}");for(const k in o)PXMETA.set(k,o[k])}catch{}
+const pxMK=i=>(i.kind==="SERIES"?"S":"M")+String(i.id);
+const pxSplit=s=>String(s||"").split(/[,\/|;·]+/).map(x=>norm(x)).filter(x=>x.length>2);
+function pxMetaFrom(i,inf){
+  if(!i||!inf)return null;const g=pxSplit(inf.genre||inf.genres).slice(0,5),c=pxSplit(inf.cast||inf.actors).slice(0,6),d=pxSplit(inf.director).slice(0,2),y=parseInt(String(inf.releasedate||inf.releaseDate||inf.release_date||inf.year||"").slice(0,4))||0;
+  if(!g.length&&!c.length&&!d.length)return null;const m={g,c,d,y};PXMETA.set(pxMK(i),m);
+  if(!pxMetaDirty){pxMetaDirty=1;setTimeout(()=>{pxMetaDirty=0;try{LS("pixeltv_meta",JSON.stringify(Object.fromEntries([...PXMETA.entries()].slice(-300))))}catch{}},4000)}
+  return m}
+const pxOv=(a,b)=>{if(!a||!b)return 0;let n=0;for(const x of a)if(b.includes(x))n++;return n};
+const pxStem=n=>norm(n).replace(/\b(\d+|i{1,3}|iv|v|vi{1,3}|ix|x|parte|part|temporada|season|pelicula|serie|hd|latino|castellano|sub|dual|\d{4})\b/g," ").replace(/\s+/g," ").trim();
+const pxFranchise=(a,b)=>{if(a.length<4||b.length<4)return false;if(a===b)return true;if(a.length>=6&&b.indexOf(a)>=0||b.length>=6&&a.indexOf(b)>=0)return true;const x=a.split(" "),y=b.split(" ");return x.length>=2&&y.length>=2&&x[0]===y[0]&&x[1]===y[1]&&x[0].length>2};
+function pxSimScore(base,bm,bst,c){
+  let s=0;if(c.cid===base.cid)s+=2.5;
+  if(pxFranchise(bst,pxStem(c.name)))s+=7;
+  const cm=PXMETA.get(pxMK(c));
+  if(bm&&cm){s+=2*pxOv(bm.g,cm.g)+4*pxOv(bm.c,cm.c)+3*pxOv(bm.d,cm.d);if(bm.y&&cm.y&&Math.abs(bm.y-cm.y)<=6)s+=1}
+  s+=Math.min(1,(c.rt||0)/10);return s}
+function pxSimilar(base,max,opt){
+  const kind=base.kind==="SERIES"?"series":"movies",bm=PXMETA.get(pxMK(base)),bst=pxStem(base.name);
+  const pool=items[kind].filter(x=>x.id!==base.id);
+  let L=pool.map(c=>[pxSimScore(base,bm,bst,c),c]);L.sort((a,b)=>b[0]-a[0]);
+  const top=L.slice(0,max).map(x=>x[1]);
+  // se completa en segundo plano el género y el elenco de los mejores candidatos, para afinar la próxima vez
+  if(!opt||opt.enrich!==false)pxEnrich(L.slice(0,16).map(x=>x[1]).filter(c=>!PXMETA.has(pxMK(c))).slice(0,8));
+  return{list:top,fine:!!bm&&L.slice(0,max).some(x=>PXMETA.has(pxMK(x[1]))),franchise:L.slice(0,max).some(x=>x[0]>=7)}}
+let pxEnQ=[],pxEnRun=0,pxEnCount=0,pxEnWait=null;
+function pxEnrich(L){
+  if(pxDS()||window.__LITE)return;for(const c of L){if(pxEnCount>=60)break;if(c.kind==="SERIES"||!pxEnQ.includes(c)){pxEnQ.push(c);pxEnCount++}}
+  if(!pxEnRun)pxEnPump()}
+async function pxEnPump(){
+  pxEnRun=1;
+  while(pxEnQ.length){const c=pxEnQ.shift();
+    try{if(c.kind!=="SERIES"){const inf=await vinfo(c);pxMetaFrom(c,inf)}}catch{}
+    await new Promise(r=>setTimeout(r,450))}
+  pxEnRun=0;if(pxEnWait)pxEnWait()}
+function pxRelated(m){
+  const w=$("#sdr");if(!items[m.kind==="SERIES"?"series":"movies"])return;
+  const draw=()=>{if(sdCur!==m)return;const r=pxSimilar(m,14,{enrich:false});if(!r.list.length){w.innerHTML="";return}
+    w.innerHTML=`<h3 class="rh">${esc(tx(r.fine||r.franchise?"Parecidas":"Más de {c}",{c:m.cat}))}</h3><div class="rel"></div>`;r.list.forEach((x,n)=>w.querySelector(".rel").append(mkCard(x,n)))};
+  draw();const r0=pxSimilar(m,14);   // lanza el enriquecimiento
+  if(r0.list.length){pxEnWait=()=>{pxEnWait=null;draw()}}}
+function pxBecause(T){
+  const m=T.last;if(!m)return null;const r=pxSimilar(m,24),L=r.list.filter(x=>x.logo&&!T.seen.has(String(x.id)));if(L.length<4)return null;
+  const nm=String(m.name||"");return hmRow("porque",tx("Porque viste ")+(nm.length>34?nm.slice(0,32)+"…":nm),tx(r.franchise?"De la misma saga o parecidas":r.fine?"Mismo género y elenco":"Del mismo estilo"),L.slice(0,16).map(hmCard))}
+
+/* ====== v32 · reseñas y votos de los clientes ====== */
+const pxVKey=i=>((i.kind==="SERIES"?"S":"M")+"_"+String(i.seriesId||i.id)).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,80);
+async function pxVotesShow(m){
+  const box=$("#sdv");box.innerHTML="";const u=auth.currentUser;if(!u||u.isAnonymous||GUEST||!m||m.kind==="LIVE")return;
+  const key=pxVKey(m);box._k=key;let L=[];
+  try{L=(await getDocs(query(collection(db,"content_votes"),where("key","==",key),limit(80)))).docs.map(d=>d.data())}catch{return}
+  if(box._k!==key||sdCur!==m)return;
+  const up=L.filter(x=>x.v>0).length,dn=L.filter(x=>x.v<0).length,tot=up+dn,mine=L.find(x=>x.uid===u.uid);
+  const pct=tot?Math.round(up*100/tot):0,txt=L.filter(x=>x.text&&x.text.trim()).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,6);
+  box.innerHTML=`<div class="rvw"><h3 class="rh">${esc(tx("Opiniones de los clientes"))}</h3>
+   <div class="rvs">${tot?`<b>👍 ${up}</b><b>👎 ${dn}</b><span>${esc(tx("{p}% lo recomienda",{p:pct}))}</span>`:`<span>${esc(tx("Todavía nadie opinó. ¡Sé el primero!"))}</span>`}</div>
+   <div class="rvb"><button type="button" class="tab fx${mine&&mine.v>0?" on":""}" data-v="1">👍 ${esc(tx("Me gustó"))}</button><button type="button" class="tab fx${mine&&mine.v<0?" on":""}" data-v="-1">👎 ${esc(tx("No me gustó"))}</button></div>
+   <div class="rvt${mine?"":" hide"}"><textarea maxlength="280" rows="2" placeholder="${esc(tx("Tu opinión (opcional)"))}"></textarea><button type="button" class="tab fx">${esc(tx("Publicar"))}</button></div>
+   <div class="rvl">${txt.map(x=>`<div class="rvi"><b>${x.v>0?"👍":"👎"} ${esc(x.name||"")}</b><span>${esc(x.text)}</span><small>${esc(new Date(x.at||0).toLocaleDateString(pxLocale()))}</small></div>`).join("")}</div></div>`;
+  const ta=box.querySelector("textarea");if(mine&&mine.text)ta.value=mine.text;
+  const save=async v=>{const id=key+"__"+u.uid;
+    try{if(mine&&mine.v===v&&v!==0&&!ta.dataset.pub){await deleteDoc(doc(db,"content_votes",id))}
+      else await setDoc(doc(db,"content_votes",id),{key,uid:u.uid,name:(PROF&&PROF.name)||pxUserName()||"",v,text:ta.value.trim().slice(0,280),title:String(m.name||"").slice(0,100),kind:m.kind==="SERIES"?"S":"M",at:Date.now()})}
+    catch{toast(tx("No se pudo guardar tu opinión."));return}
+    pxVotesShow(m)};
+  box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>save(+b.dataset.v));
+  box.querySelector(".rvt .tab").onclick=()=>{ta.dataset.pub="1";save(mine?mine.v:1)}}
+
+/* ====== v32 · centro de ayuda ====== */
+const PXFAQ_DEF=[
+["No carga el canal o se ve negro","1) Tocá «↻ Reintentar». 2) Abrí ⚙ en el reproductor y probá otra calidad o audio. 3) Tocá «⚠ Reportar» y nos avisa a nosotros. 4) Si sigue igual, probá abrirlo en VLC."],
+["Se corta o se traba","Casi siempre es la conexión. Probá bajar la calidad en ⚙ o activar «Ahorro de datos» en el menú. Si estás lejos del router, acercate o usá cable."],
+["¿Cómo lo veo en mi tele?","Tenés tres formas: el botón 📺 del reproductor (Chromecast / AirPlay), la app para Android TV desde el botón de descarga de arriba, o abrir esta misma página en el navegador de la tele."],
+["¿Cómo renuevo mi plan?","Menú ⚙ → «Renovar mi plan». Elegís los meses (cuantos más meses, más descuento), cómo pagás y se abre WhatsApp con el mensaje armado. Apenas te acreditamos el pago se reactiva."],
+["Mi cuenta dice vencida","Tu plan llegó a su fecha. Renovalo desde «Renovar mi plan» y se reactiva apenas recibimos el pago."],
+["¿Cómo pido una película o serie que no está?","Menú ⚙ → «Pedir película o serie», o el botón «Pedirlo» cuando el buscador no encuentra nada. Te mostramos el estado en «Mis pedidos»."],
+["¿Cuántos dispositivos puedo usar?","Depende de tu plan. En «Mi perfil» → «Mis dispositivos» ves dónde tenés abierta la sesión y podés cerrarla en los que no uses."],
+["No tengo audio o se escucha en otro idioma","Abrí ⚙ en el reproductor y elegí otra pista de audio. Si no hay opciones, tocá «⚠ Reportar» → «Audio o idioma equivocado»."],
+["¿Cómo creo un perfil para otra persona?","Tocá tu avatar arriba a la derecha → «Administrar perfiles» → «Agregar perfil». Cada perfil tiene sus propios favoritos y su «Seguir viendo»."],
+["¿Cómo la instalo como app?","iPhone: en Safari tocá Compartir → «Agregar a pantalla de inicio». Android: en Chrome, menú ⋮ → «Instalar aplicación»."]];
+let PXFAQ=PXFAQ_DEF.map(x=>({q:x[0],a:x[1]})),pxFaqLoaded=0;
+function pxFaqParse(t){return String(t||"").split(/\n\s*\n/).map(b=>b.trim().split("\n")).filter(a=>a.length>=2&&a[0].trim()).map(a=>({q:a[0].replace(/^(p|q)[:.)\s-]+/i,"").trim(),a:a.slice(1).join("\n").replace(/^(r|a)[:.)\s-]+/i,"").trim()})).filter(x=>x.q&&x.a).slice(0,40)}
+async function pxFaqLoad(){
+  if(pxFaqLoaded)return;pxFaqLoaded=1;
+  try{const c=JSON.parse(LS("pixeltv_faq")||"null");if(c&&c.length)PXFAQ=c}catch{}
+  try{const s=await getDoc(doc(db,"public_links","faq"));if(s.exists()){const L=pxFaqParse(s.data().text);if(L.length){PXFAQ=L;LS("pixeltv_faq",JSON.stringify(L))}else{LS("pixeltv_faq","")}}}catch{}}
+function pxSupportInfo(){
+  const u=auth.currentUser,exp=udoc&&udoc.expirationDate>0?new Date(udoc.expirationDate).toLocaleDateString("es-AR"):"sin vencimiento";
+  return`Usuario: ${pxUserName()||"-"}\nVence: ${exp}\nPerfil: ${(PROF&&PROF.name)||"-"}\nDispositivo: ${pxDevName()}\nVersión: web v32\nIdioma: ${PXLANG}\nAhorro de datos: ${pxDS()?"sí":"no"}`}
+function pxHelpRender(){
+  const q=norm($("#hpq").value),w=$("#hpl");w.innerHTML="";
+  const L=PXFAQ.filter(x=>!q||q.split(" ").every(t=>norm(x.q+" "+x.a).includes(t)));
+  if(!L.length)w.innerHTML=`<p class="empty" style="padding:.8rem 0">${esc(tx("No encontramos eso en las preguntas frecuentes. Escribinos por WhatsApp."))}</p>`;
+  L.forEach(x=>{const d=document.createElement("details");d.className="faq";d.innerHTML=`<summary class="fx" tabindex="0">${esc(x.q)}</summary><p>${esc(x.a).replace(/\n/g,"<br>")}</p>`;if(q&&L.length<=3)d.open=true;w.append(d)})}
+async function pxHelpOpen(){
+  pxRemember();$("#hpq").value="";$("#hpm").textContent="";pxHelpRender();pxShow($("#hp"));$("#hpq").focus({preventScroll:true});
+  await pxFaqLoad();if(pxOn("#hp"))pxHelpRender()}
+function pxHelpClose(){pxHide($("#hp"));pxRestore()}
+$("#hpx").onclick=pxHelpClose;$("#hpq").oninput=pxHelpRender;$("#mhp").onclick=()=>{pxHide($("#menu"));pxHelpOpen()};
+$("#hpw").onclick=()=>window.open(pxWa("Hola! Necesito ayuda con Pixel TV.\n"+pxSupportInfo()+"\nMi problema: "),"_blank","noopener");
+$("#hpc").onclick=async()=>{const ok=await pxCopy(pxSupportInfo());$("#hpm").textContent=ok?tx("✅ Copiado. Pegalo en el chat de soporte."):""};
+$("#hpg").onclick=()=>{pxHelpClose();pxWelcomeOpen(true)};
+
+/* ====== v32 · datos del cliente: WhatsApp (avisos de vencimiento) y fecha de nacimiento (cumpleaños) ====== */
+let pxBdVal=null;
+const pxWaPhone=p=>{let d=String(p||"").replace(/\D/g,"");if(!d)return"";if(d.startsWith("549"))return d;if(d.startsWith("54")&&d.length===12)return"549"+d.slice(2);if(d[0]==="0"){d=d.slice(1);if(d.length===12){for(const a of[2,3,4])if(d.substr(a,2)==="15"){d=d.slice(0,a)+d.slice(a+2);break}}}return d.length===10?"549"+d:d};   // 0 + área + 15 + número → 549 + área + número
+async function pxBdLoad(u){try{const s=await getDoc(doc(db,"contacts",u.uid));pxBdVal=s.exists()?s.data():null}catch{pxBdVal=null}return pxBdVal}
+function pxBdWidget(box,onSaved){
+  const m=pxBdVal||{};box.innerHTML="";
+  const lab=t=>{const l=document.createElement("small");l.className="bdl";l.textContent=tx(t);return l};
+  const ph=document.createElement("input");ph.type="tel";ph.inputMode="tel";ph.maxLength=20;ph.placeholder=tx("WhatsApp (ej: 3865740218)");ph.autocomplete="tel";ph.value=m.phone?String(m.phone).replace(/^549/,""):"";ph.setAttribute("aria-label","WhatsApp");
+  const sd=document.createElement("select"),sm=document.createElement("select"),sy=document.createElement("select");sd.setAttribute("aria-label",tx("Día"));sm.setAttribute("aria-label",tx("Mes"));sy.setAttribute("aria-label",tx("Año (opcional)"));
+  sd.innerHTML='<option value="">'+esc(tx("Día"))+"</option>"+Array.from({length:31},(_,k)=>`<option value="${k+1}"${m.d===k+1?" selected":""}>${k+1}</option>`).join("");
+  const mn=Array.from({length:12},(_,k)=>new Date(2000,k,1).toLocaleDateString(pxLocale(),{month:"long"}));
+  sm.innerHTML='<option value="">'+esc(tx("Mes"))+"</option>"+mn.map((n,k)=>`<option value="${k+1}"${m.m===k+1?" selected":""}>${esc(n)}</option>`).join("");
+  const Y=new Date().getFullYear();sy.innerHTML='<option value="">'+esc(tx("Año (opcional)"))+"</option>"+Array.from({length:Y-1920-5},(_,k)=>Y-6-k).map(y=>`<option value="${y}"${m.y===y?" selected":""}>${y}</option>`).join("");
+  const b=document.createElement("button");b.type="button";b.className="tab fx";b.textContent=tx("Guardar");const msg=document.createElement("small");msg.className="bdm";
+  b.onclick=async()=>{
+    const u=auth.currentUser,d=+sd.value,mm=+sm.value,y=+sy.value,raw=ph.value.trim(),phn=pxWaPhone(raw);
+    if(raw&&!/^\d{10,15}$/.test(phn)){msg.textContent=tx("Revisá el número: poné el código de área sin 0 ni 15. Ej: 3865740218");return}
+    if((d&&!mm)||(!d&&mm)){msg.textContent=tx("Elegí día y mes.");return}
+    if(d&&d>new Date(2000,mm,0).getDate()){msg.textContent=tx("Ese día no existe en ese mes.");return}
+    if(!raw&&!d){msg.textContent=tx("Completá al menos un dato.");return}
+    const o={uid:u.uid,username:pxUserName(),name:(udoc&&udoc.displayName)||pxUserName(),at:Date.now()};
+    if(phn)o.phone=phn;if(d){o.d=d;o.m=mm;if(y)o.y=y}
+    if(pxBdVal&&pxBdVal.noticed)o.noticed=pxBdVal.noticed,o.noticedAt=pxBdVal.noticedAt||0;   // lo que ya marcó el admin se conserva
+    try{await setDoc(doc(db,"contacts",u.uid),o);pxBdVal=o;msg.textContent=tx("✅ Guardado. Te avisamos antes de que venza tu plan y te saludamos en tu cumpleaños.");onSaved&&onSaved()}
+    catch{msg.textContent=tx("No se pudo guardar.")}};
+  box.append(lab("WhatsApp"),ph,lab("Fecha de nacimiento"),sd,sm,sy,b,msg)}
+async function pxBdCheck(u){
+  const v=await pxBdLoad(u);if(!v)return;const t=new Date();if(v.d!==t.getDate()||v.m!==t.getMonth()+1)return;
+  const k="pixeltv_bd_"+u.uid+"_"+t.getFullYear();if(LS(k))return;
+  pxWhenFree(()=>{LS(k,"1");pxBdShow()})}
+function pxBdShow(){
+  const nm=(PROF&&PROF.name&&PROF.id!=="main"?PROF.name:(udoc&&udoc.displayName)||pxUserName()||"").split(" ")[0];
+  const msg=(PLANS.bday||"🎂 ¡Feliz cumpleaños, {nombre}! Gracias por ser parte de Pixel TV. Hoy elegís vos qué ver.").replace(/\{nombre\}/gi,nm);
+  $("#bdm").textContent=msg;$("#bdg").classList.toggle("hide",!PLANS.bgift);$("#bdg").textContent="🎁 "+(PLANS.bgift||"");
+  const c=$("#bdc");c.innerHTML="";const E=["🎉","🎈","🎂","✨","🎊","🍰","🥳"];for(let k=0;k<22;k++){const s=document.createElement("i");s.textContent=E[k%E.length];s.style.left=Math.random()*100+"%";s.style.animationDelay=(Math.random()*3).toFixed(2)+"s";s.style.fontSize=(1+Math.random()*1.4).toFixed(2)+"rem";c.append(s)}
+  pxRemember();pxShow($("#bd"));$("#bdx").focus({preventScroll:true})}
+function pxBdClose(){pxHide($("#bd"));pxRestore()}
+$("#bdx").onclick=pxBdClose;$("#bdg").onclick=()=>{pxBdClose();window.open(pxWa("Hola! Hoy es mi cumpleaños 🎂\nUsuario: "+(pxUserName()||"-")+"\n¿Tengo mi regalo?"),"_blank","noopener")};
+{const b=$("#pfbd");if(b)b.onclick=async()=>{const w=$("#pfbdw");if(!w.classList.contains("hide")){pxHide(w);return}await pxBdLoad(auth.currentUser);pxBdWidget(w);pxShow(w)}}
+
+/* ====== v32 · pantalla de bienvenida ====== */
+const PXWL=[
+ ["👋","¡Bienvenido a Pixel TV!","Mirá canales en vivo, películas y series en un solo lugar. Te mostramos lo básico en un minuto."],
+ ["🔎","Buscá lo que quieras","Tocá la lupa (o la tecla /) y escribí un canal, película, serie o categoría. Si no está, pedila con el botón «Pedirlo»."],
+ ["❤️","Guardá lo que te gusta","Marcá favoritos con el corazón. Y cada persona de la casa puede tener su propio perfil con sus favoritos y su «Seguir viendo»."],
+ ["📺","Miralo en la tele","Con el botón 📺 del reproductor transmitís a tu tele (Chromecast o AirPlay). También hay app para Android TV en el botón de descarga."],
+ ["📇","Tu WhatsApp y tu cumpleaños","Opcional: tu WhatsApp para avisarte antes de que venza tu plan, y tu fecha de nacimiento para saludarte. Si algo no anda, en «Ayuda» del menú tenés las preguntas frecuentes."]];
+let pxWlK=0;
+function pxWelcomeRender(){
+  const [em,ti,tx_]=PXWL[pxWlK];$("#wle").textContent=em;$("#wlt").textContent=tx(ti);$("#wld").textContent=tx(tx_);
+  $("#wlp").innerHTML=PXWL.map((_,k)=>`<i class="${k===pxWlK?"on":""}"></i>`).join("");
+  $("#wlb").classList.toggle("hide",pxWlK!==PXWL.length-1);if(pxWlK===PXWL.length-1&&!$("#wlb").firstChild){pxBdLoad(auth.currentUser).then(()=>pxBdWidget($("#wlb")))}
+  $("#wlk").classList.toggle("hide",pxWlK===0);$("#wln").textContent=tx(pxWlK===PXWL.length-1?"¡Empezar!":"Siguiente");$("#wls").classList.toggle("hide",pxWlK===PXWL.length-1)}
+function pxWelcomeOpen(force){
+  if(!auth.currentUser||GUEST)return;pxWlK=0;$("#wlb").innerHTML="";pxRemember();pxWelcomeRender();pxShow($("#wl"));$("#wln").focus({preventScroll:true})}
+function pxWelcomeClose(){pxHide($("#wl"));if(auth.currentUser)LS("pixeltv_wl_"+auth.currentUser.uid,"1");pxRestore()}
+$("#wln").onclick=()=>{if(pxWlK>=PXWL.length-1){pxWelcomeClose();return}pxWlK++;pxWelcomeRender()};
+$("#wlk").onclick=()=>{if(pxWlK>0){pxWlK--;pxWelcomeRender()}};$("#wls").onclick=pxWelcomeClose;
+function pxWelcomeCheck(u){
+  if(GUEST||isAdm||u.isAnonymous||LS("pixeltv_wl_"+u.uid))return;
+  const fresh=(hist.length===0&&fav.size===0)||(udoc&&udoc.createdAt>0&&Date.now()-udoc.createdAt<14*864e5);
+  if(!fresh){LS("pixeltv_wl_"+u.uid,"1");return}
+  pxWhenFree(()=>pxWelcomeOpen(false),20)}
+
+/* ====== v32 · dispositivos conectados ====== */
+const pxDid=()=>{let d=LS("pixeltv_did");if(!d){d="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);LS("pixeltv_did",d)}return d};
+let pxDevUnsub=null,pxDevBeat=0;
+async function pxDevForceOut(ref){try{await deleteDoc(ref)}catch{}try{if(pxDevUnsub){pxDevUnsub();pxDevUnsub=null}}catch{}clearInterval(pxDevBeat);await signOut(auth);try{$("#err").textContent=tx("Se cerró tu sesión desde otro dispositivo.")}catch{}}
+async function pxDevRegister(u){
+  if(u.isAnonymous||GUEST)return;const id=pxDid(),ref=doc(db,"user_data",u.uid,"devices",id);
+  try{const s=await getDoc(ref);if(s.exists()&&s.data().revoked){await pxDevForceOut(ref);return}
+    const first=s.exists()&&s.data().first||Date.now();await setDoc(ref,{id,name:pxDevName(),ua:navigator.userAgent.slice(0,160),first,last:Date.now(),revoked:false});
+    if(pxDevUnsub){try{pxDevUnsub()}catch{}}
+    pxDevUnsub=onSnapshot(ref,sn=>{const d=sn.exists&&sn.exists()?sn.data():null;if(d&&d.revoked)pxDevForceOut(ref)},()=>{});
+    clearInterval(pxDevBeat);pxDevBeat=setInterval(()=>{if(document.visibilityState==="visible"&&auth.currentUser)updateDoc(ref,{last:Date.now()}).catch(()=>{})},10*60*1000)}
+  catch{}}
+const pxAgo=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<2)return tx("ahora");if(m<60)return tx("hace {n} min",{n:m});const h=Math.round(m/60);if(h<24)return tx("hace {n} h",{n:h});const d=Math.round(h/24);return tx(d===1?"hace {n} día":"hace {n} días",{n:d})};
+async function pxDevOpen(){
+  const u=auth.currentUser;if(!u||u.isAnonymous)return;pxRemember();$("#dvl").innerHTML=`<small style="color:var(--mu)">…</small>`;$("#dvi").textContent="";pxShow($("#dv"));$("#dvx").focus({preventScroll:true});
+  let L=[];try{L=(await getDocs(collection(db,"user_data",u.uid,"devices"))).docs.map(d=>d.data()).filter(d=>d&&d.id).sort((a,b)=>(b.last||0)-(a.last||0))}catch{}
+  const me=pxDid(),max=(udoc&&udoc.maxDevices)||0,act=L.filter(d=>Date.now()-(d.last||0)<30*864e5&&!d.revoked).length;
+  $("#dvi").textContent=max?tx("Sesiones abiertas: {n} · Tu plan permite {m} dispositivo(s) al mismo tiempo.",{n:act,m:max}):tx("Sesiones abiertas: {n}",{n:act});
+  const w=$("#dvl");w.innerHTML="";
+  if(!L.length)w.innerHTML=`<small style="color:var(--mu)">${esc(tx("No hay dispositivos registrados todavía."))}</small>`;
+  L.forEach(d=>{const r=document.createElement("div");r.className="rqi";const cur_=d.id===me;
+    r.innerHTML=`<div><b>${esc(d.name||"?")}${cur_?` <em class="dvme">${esc(tx("Este dispositivo"))}</em>`:""}</b><small>${esc(d.revoked?tx("Cerrando sesión…"):tx("Último uso: {t}",{t:pxAgo(d.last||0)}))}</small></div>`;
+    if(!cur_&&!d.revoked){const b=document.createElement("button");b.type="button";b.className="tab fx";b.textContent=tx("Cerrar sesión ahí");b.onclick=async()=>{b.disabled=true;try{await setDoc(doc(db,"user_data",u.uid,"devices",d.id),{...d,revoked:true})}catch{}pxDevOpen()};r.append(b)}
+    else if(!cur_){const b=document.createElement("button");b.type="button";b.className="tab fx";b.textContent=tx("Quitar");b.onclick=async()=>{try{await deleteDoc(doc(db,"user_data",u.uid,"devices",d.id))}catch{}pxDevOpen()};r.append(b)}
+    w.append(r)})}
+function pxDevClose(){pxHide($("#dv"));pxRestore()}
+$("#dvx").onclick=pxDevClose;{const b=$("#pfdv");if(b)b.onclick=()=>{pxHide($("#pf"));pxDevOpen()}}
+
+/* ====== v32 · teclas «Atrás», arranque y cierre de sesión ====== */
+addEventListener("keydown",e=>{
+  const back=e.key==="Escape"||e.key==="XF86Back"||e.key==="BrowserBack"||e.keyCode===10009||e.keyCode===461||(e.key==="Backspace"&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||""));
+  if(!back)return;
+  for(const [s,f] of [["#bd",pxBdClose],["#wl",pxWelcomeClose],["#dv",pxDevClose],["#hp",pxHelpClose],["#cal",pxCalClose]])if(pxOn(s)){e.preventDefault();e.stopImmediatePropagation();f();return}},true);
+function pxV32Start(u){
+  pxDSApply();pxCalLoad();pxDevRegister(u);pxFaqLoad();
+  if(!u.isAnonymous&&!GUEST){pxBdCheck(u);setTimeout(()=>pxWelcomeCheck(u),5000);pxShow($("#bcal"))}}
+function pxV32Logout(){
+  try{if(pxDevUnsub){pxDevUnsub();pxDevUnsub=null}}catch{}clearInterval(pxDevBeat);PXCAL=[];pxCalAt=0;pxBdVal=null;
+  ["#cal","#hp","#wl","#bd","#dv","#bcal","#cfb"].forEach(s=>pxHide($(s)))}
 
 onAuthStateChanged(auth,u=>{authChange(u);if(u)loadDl()});
 /* si nunca hubo sesión en este dispositivo, mostrar el login al instante (sin esperar a Firebase) */
