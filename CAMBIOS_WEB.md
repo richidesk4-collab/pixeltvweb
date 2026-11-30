@@ -113,3 +113,29 @@ match /public_links/{d} {
 - **A quién no se le pide:** al administrador y a los invitados de «Juntada».
 - **Si no se puede guardar** (sin conexión o sin las reglas de Firestore publicadas) la página no deja a nadie bloqueado: aparece «Seguir sin guardar» y se lo vuelve a pedir en la próxima entrada.
 - La bienvenida ya no pide los datos (su último paso ahora es la ayuda). Editarlos después: «Mi perfil → 📇 Mis datos».
+
+## 24. Versión 33: Revendedores con créditos (nuevo)
+**Archivos:** subí `reseller.html` (nuevo), `index.html`, `admin.html` y `sw.js` (`pixeltv-v33`) juntos, y **publicá `firestore.rules`** (cambia la regla de `users` y hay bloques nuevos: `resellers`, `credit_ledger`; `contacts` ahora deja leer/cargar al revendedor los datos de sus clientes).
+
+**Cómo funciona (1 crédito = 1 mes de 1 cliente, 30 días)**
+1. **Vos creás al revendedor:** Panel admin → **Revendedores** → «Nuevo revendedor» (nombre, usuario, contraseña, WhatsApp, créditos iniciales y cuántos dispositivos puede tener cada cliente suyo). Te muestra el link `reseller.html`, el usuario y la contraseña para pasárselos.
+2. **Le cargás créditos a mano cuando te paga:** botón «➕ Cargar créditos». Te pregunta cuántos y cuánto te pagó (te sugiere el total según tu lista mayorista) y lo registra para tus reportes. «➖ Descontar» corrige errores (con motivo). «⏸ Pausar» le impide crear y renovar sin perder el saldo.
+3. **El revendedor trabaja solo** en `reseller.html`:
+   - **＋ Nuevo cliente:** nombre, usuario (sugerido), contraseña (generada), WhatsApp y 1/2/3/6/12 meses. Crea la cuenta al instante, descuenta los créditos y muestra usuario y contraseña con el botón «💬 Mandar los datos por WhatsApp». La contraseña se ve **una sola vez**.
+   - **Clientes:** lista con estado (activo, vence pronto, vencido, sin WhatsApp), buscador, **Renovar** (1–12 meses; si estaba vencido cuenta desde hoy, si no, desde su vencimiento), 💬 mensajes con plantillas y 📞 para cargar el número.
+   - **Créditos:** saldo, lista de precios mayorista, «Pedir créditos por WhatsApp» (te llega armado con el usuario, la cantidad y el total) y el historial de movimientos.
+   - **Avisos:** cola «Avisar a todos» (vencen en 3 días o vencieron hace menos de 3), un toque por cliente, queda ✓ avisado.
+4. **Precios para revendedores:** Admin → **Precios** → «Precio mayorista por crédito» y «Descuentos por cantidad de créditos» (ej. `10:5, 25:10, 50:15`). Es lo que ve el revendedor en su panel y lo que te sugiere el panel al cargar.
+5. **Lo ves todo en tu panel:** resumen del mes (revendedores activos, clientes de revendedores, créditos usados, cobrado), por revendedor: saldo, clientes, vencimientos, movimientos; en **Usuarios** cada cliente muestra «🏪 de qué revendedor es». Alerta 🏪 cuando a un revendedor le quedan 2 créditos o menos. Los clientes de revendedores **no** aparecen en tus alertas de vencimiento (los avisa el revendedor).
+6. **El revendedor puede usar la página como cliente** (en el menú aparece «🏪 Panel de revendedor») y no se le piden WhatsApp ni nacimiento.
+
+**Seguridad (reglas de Firestore) — importante**
+Todo se hace desde el navegador, sin servidor, así que el control de créditos está en `firestore.rules`. Cada alta o renovación solo se permite si **en la misma operación atómica** el revendedor descuenta exactamente los créditos de ESE cliente: se bloquea crear cuentas sin descontar, crear varias con un solo descuento, vencimientos mayores a «créditos × 30 días», sumarse créditos, crear admins, tocar clientes de otro revendedor o cualquier otro campo, e inventar cargas en el historial. Los revendedores pausados no pueden descontar.
+- **No pude probar las reglas con el emulador de Firebase** (no está disponible en mi entorno). Sí probé la página y las operaciones contra una réplica de esas reglas, con 20 intentos de trampa. Antes de dárselo a un revendedor real, hacé esta prueba de 3 minutos con un revendedor de prueba con 2 créditos: (1) crear un cliente de 1 mes → el saldo baja a 1; (2) renovarlo → baja a 0; (3) intentar crear otro → tiene que decir que no hay créditos. Si algo falla con «el sistema no autorizó la operación», avisame.
+- **Cambio en `index.html`:** una cuenta de acceso **sin ficha en «users»** ya no entra a la página. Antes, cualquiera que se registrara por la API pública de Firebase (que tiene que estar habilitada para que crees usuarios desde el panel) entraba sin plan. Esto evita que se salten a los revendedores y a vos. Si tenés alguna cuenta vieja sin ficha, vas a ver que no entra: creale la ficha desde Usuarios.
+- Recomendación a futuro: el catálogo se sigue pudiendo leer con cualquier cuenta registrada. Para cerrarlo del todo hay que mover la creación de cuentas a un servidor (tu `worker.js`) y desactivar el registro público.
+
+**Límites que conviene saber**
+- El revendedor **no puede cambiar la contraseña** de un cliente (hace falta un servidor); si se la olvida, se le crea un usuario nuevo o lo hacés vos desde la consola de Firebase.
+- Los créditos de un cliente que ya existe en tu lista (no creado por un revendedor) no se transfieren solos: sus renovaciones las seguís haciendo vos.
+- Si falla el guardado justo después de crear la cuenta de acceso, el panel recuerda esa cuenta y deja reintentar con el mismo usuario y contraseña sin gastar créditos dos veces.

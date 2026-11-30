@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel TV · Revendedores</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#070B18;--card:#111829;--card2:#0d1426;--line:#1f2a44;--ac:#7624F5;--ac2:#A020FF;--mu:#9aa6c4;--tx:#f4f0ff;--ok:#5be38f;--bad:#ff7b9c;--warn:#ffc857}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#7624f533,transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:11px 13px;margin:5px 0 12px;border-radius:11px;border:1px solid var(--line);background:var(--card2);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px #7624f533}
+label{font-size:.8rem;font-weight:600;color:var(--mu);display:block}
+h2,h3{margin:0 0 12px}h3{font-size:1.02rem}
+.btn{padding:10px 18px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--ac),var(--ac2));font-weight:700;cursor:pointer;box-shadow:0 6px 18px #7624f540}
+.btn:disabled{opacity:.5;cursor:default}.btn:hover:not(:disabled){filter:brightness(1.1)}
+.btn.s{background:#232e4a;box-shadow:none}.btn.wa{background:#128C4A;box-shadow:none}.btn.sm{padding:7px 13px;font-size:.84rem;border-radius:9px;box-shadow:none}
+.hide{display:none!important}small{color:var(--mu)}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lc{width:100%;max-width:380px;background:linear-gradient(180deg,var(--card),#0e1525);border:1px solid var(--line);border-radius:22px;padding:30px 26px;box-shadow:0 24px 60px #000a;text-align:center}
+.lc img{width:84px;margin-bottom:6px}.lc .sub{color:var(--mu);margin:0 0 18px;font-size:.9rem}.lc input{text-align:left}.lc .btn{width:100%;padding:12px}
+#err{color:var(--bad);min-height:1.3em;margin-top:10px;font-size:.9rem}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:#0a0f1fd9;position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+header img{width:36px;height:36px;border-radius:9px}.hn{flex:1;min-width:8rem}.hn b{display:block}.hn small{display:block}
+.bal{background:linear-gradient(135deg,#1c2a52,#2a1a5e);border:1px solid #3d4f8a;border-radius:14px;padding:8px 16px;text-align:center}.bal b{font-size:1.5rem;display:block;line-height:1.1}.bal small{font-size:.72rem}
+.bal.low{border-color:var(--warn)}.bal.zero{border-color:var(--bad)}
+nav{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;scrollbar-width:none;position:sticky;top:67px;z-index:19;background:#070B18ee}
+nav button{flex:none;padding:9px 15px;border-radius:11px;border:0;background:transparent;color:var(--mu);font-weight:600;cursor:pointer}
+nav button.on{background:linear-gradient(135deg,#7624f5,#8f2bf0);color:#fff}
+main{max-width:900px;margin:auto;padding:10px 16px 70px}
+.box{background:linear-gradient(180deg,var(--card),#0f1626);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.st button{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;cursor:pointer}.st button.on{border-color:var(--ac);background:#1a1440}
+.st b{display:block;font-size:1.6rem;line-height:1.1}.st small{font-weight:600}
+.cu{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 4px;border-bottom:1px solid #18223a}.cu:last-child{border:0}
+.cu .nm{flex:1;min-width:10rem}.cu .nm b{display:block}.cu .ac{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;background:#232e4a;color:var(--mu)}.pill.g{background:#12351f;color:var(--ok)}.pill.y{background:#3a2a05;color:var(--warn)}.pill.r{background:#3a1220;color:var(--bad)}
+.mo{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:8px;margin:6px 0 12px}
+.mo button{padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card2);cursor:pointer;text-align:center}.mo button.on{border-color:#a98bff;background:#2a1a5e}.mo b{display:block;font-size:1.1rem}.mo small{font-size:.72rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}
+.empty{color:var(--mu);text-align:center;padding:26px 10px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #18223a;text-align:left;font-size:.9rem}th{color:var(--mu);font-weight:600}
+.led{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid #18223a;font-size:.9rem}.led:last-child{border:0}.led .d{flex:1;min-width:0}.led .d small{display:block}.led b.p{color:var(--ok)}.led b.n{color:var(--bad)}
+#dlg{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:center;justify-content:center;padding:14px}
+.dc{width:min(100%,520px);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.cred{background:#0b1020;border:1px dashed #4a3a9a;border-radius:14px;padding:14px;margin:10px 0;font-family:ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;line-height:1.7}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1b2540;border:1px solid #2e3b61;border-left:4px solid var(--ok);padding:13px 20px;border-radius:12px;display:none;z-index:90;max-width:92vw}
+</style></head><body>
+<div id="login" class="hide"><div class="lc"><img src="logo.png" alt="Pixel TV"><h2>Panel de revendedores</h2><p class="sub">Ingresá con tu usuario de revendedor</p>
+ <input id="lu" placeholder="Usuario" autocomplete="username" autocapitalize="none"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password">
+ <button class="btn" id="lg">Entrar</button><div id="err"></div></div></div>
+<div id="app" class="hide">
+ <header><img src="icon.png" alt=""><div class="hn"><b id="hnm">Revendedor</b><small id="hsub">Pixel TV</small></div><div class="bal" id="bal"><b id="bcr">0</b><small>créditos</small></div><button class="btn s sm" id="out">Salir</button></header>
+ <nav id="nav"><button data-t="cl" class="on">Clientes</button><button data-t="nw">＋ Nuevo cliente</button><button data-t="cr">Créditos</button><button data-t="av">Avisos</button></nav>
+ <main id="main"></main>
+</div>
+<div id="dlg" class="hide"><div class="dc" id="dcb"></div></div><div id="toast"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,collection,getDocs,query,where,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const CFG={apiKey:"AIzaSyAq50h-7lIy62xU2Aqc07JpFMLe9ni7Id4",authDomain:"pixel-tv-9ee76.firebaseapp.com",projectId:"pixel-tv-9ee76",storageBucket:"pixel-tv-9ee76.firebasestorage.app",messagingSenderId:"432441754632",appId:"1:432441754632:android:da4ba07a66452932a57dbd"};
+const app=initializeApp(CFG),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAY=864e5,toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(()=>e.style.display="none",3200)};
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+const waPhone=p=>{let d=String(p||"").replace(/\D/g,"");if(!d)return"";if(d.startsWith("549"))return d;if(d.startsWith("54")&&d.length===12)return"549"+d.slice(2);if(d[0]==="0"){d=d.slice(1);if(d.length===12){for(const a of[2,3,4])if(d.substr(a,2)==="15"){d=d.slice(0,a)+d.slice(a+2);break}}}return d.length===10?"549"+d:d};
+const waLink=(ph,t)=>(ph?"https://wa.me/"+ph:"https://api.whatsapp.com/send")+"?text="+encodeURIComponent(t);
+const fmtD=ms=>ms>0?new Date(ms).toLocaleDateString("es-AR"):"sin vencimiento";
+const dleft=ms=>{const a=new Date(ms),b=new Date();return Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/DAY)};
+const money=(n,c)=>(c||"$")+" "+Math.round(n).toLocaleString("es-AR");
+
+let me=null,RS=null,CU=[],LED=[],PLANS={},tab="cl",flt="all",qtxt="",PEND={};
+const MONTHS=[1,2,3,6,12];
+
+/* ---------- ingreso ---------- */
+$("#lg").onclick=async()=>{
+  const un=$("#lu").value.trim().toLowerCase(),pw=$("#lp").value;$("#err").textContent="";if(!un||!pw){$("#err").textContent="Poné usuario y contraseña.";return}
+  $("#lg").disabled=true;
+  try{await signInWithEmailAndPassword(auth,un.includes("@")?un:un+"@pixeltv.app",pw)}
+  catch(e){$("#err").textContent=/network/.test(e.code||"")?"Sin conexión.":"Usuario o contraseña incorrectos."}
+  $("#lg").disabled=false};
+$("#lp").onkeydown=e=>{if(e.key==="Enter")$("#lg").click()};
+$("#out").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+  me=u;
+  if(!u){$("#app").classList.add("hide");$("#login").classList.remove("hide");return}
+  $("#login").classList.add("hide");
+  try{
+    const us=await getDoc(doc(db,"users",u.uid));
+    if(!us.exists()||String(us.data().role||"").toLowerCase()!=="reseller"){await signOut(auth);$("#err").textContent="Esta cuenta no es de revendedor.";return}
+    await loadAll();
+    $("#app").classList.remove("hide");render()}
+  catch(e){await signOut(auth);$("#err").textContent="No se pudo cargar tu panel ("+(e.code||e.message)+")."}});
+
+/* ---------- datos ---------- */
+async function loadAll(){
+  const rs=await getDoc(doc(db,"resellers",me.uid));
+  if(!rs.exists())throw new Error("sin ficha de revendedor");RS=rs.data();
+  const rd=async(c,f)=>{try{return(await getDocs(query(collection(db,c),where(f,"==",me.uid)))).docs.map(d=>({id:d.id,...d.data()}))}catch{return[]}};
+  const [us,ct,le]=await Promise.all([rd("users","resellerId"),rd("contacts","resellerId"),rd("credit_ledger","resellerUid")]);
+  const CT={};ct.forEach(c=>CT[c.id]=c);
+  CU=us.map(u=>{const c=CT[u.id]||{};return{...u,uid:u.uid||u.id,phone:c.phone||"",bd:c.d&&c.m?c:null,noticed:c.noticed||0,_c:c}}).sort((a,b)=>(a.expirationDate||0)-(b.expirationDate||0));
+  LED=le.sort((a,b)=>(b.at||0)-(a.at||0));
+  try{const p=await getDoc(doc(db,"public_links","plans"));PLANS=p.exists()?p.data():{}}catch{PLANS={}}
+  paintHead()}
+function paintHead(){
+  $("#hnm").textContent=RS.name||RS.username||"Revendedor";$("#hsub").textContent=RS.active===false?"⚠ Cuenta pausada":"Pixel TV · revendedor";
+  $("#bcr").textContent=RS.credits||0;const b=$("#bal");b.classList.toggle("zero",(RS.credits||0)<=0);b.classList.toggle("low",(RS.credits||0)>0&&(RS.credits||0)<=3)}
+async function refresh(){try{await loadAll();render()}catch(e){toast("No se pudo actualizar: "+(e.code||e.message))}}
+
+/* ---------- plantillas de mensajes ---------- */
+const myPrice=()=>+LS("rs_price")||0;
+const baseUrl=()=>new URL("./",location.href).href;
+const TPL=[
+ {id:"acceso",name:"Datos de acceso",needs:"clave",text:"¡Hola {nombre}! 👋 Ya tenés tu cuenta de Pixel TV.\nIngresá en: {link}\nUsuario: {usuario}\nContraseña: {clave}\nVence el {vence}.\nCualquier duda escribime por acá. ¡Que lo disfrutes!"},
+ {id:"vence",name:"Aviso de vencimiento",text:"Hola {nombre}! Te aviso que tu plan de Pixel TV vence {cuando} ({vence}).{precio} Si querés renovar avisame por acá 🙌"},
+ {id:"vencido",name:"Cuenta vencida",text:"Hola {nombre}! Tu plan de Pixel TV venció el {vence}.{precio} Si renovás hoy te lo reactivo al instante."},
+ {id:"renovado",name:"Renovación confirmada",text:"¡Listo {nombre}! Renové tu plan de Pixel TV, ahora vence el {vence}. ¡Gracias! 🙌"},
+ {id:"libre",name:"Mensaje libre",text:"Hola {nombre}! "}];
+function fill(t,u,extra){
+  const e=u.expirationDate||0,d=e?dleft(e):null,cuando=d===null?"pronto":d<0?"hace "+(-d)+(d===-1?" día":" días"):d===0?"hoy":d===1?"mañana":"en "+d+" días";
+  const nm=String(u.displayName||u.username||"").trim().split(/\s+/)[0];
+  return String(t).replace(/\{nombre\}/g,nm).replace(/\{usuario\}/g,u.username||"").replace(/\{clave\}/g,(extra&&extra.clave)||"").replace(/\{link\}/g,baseUrl())
+   .replace(/\{vence\}/g,fmtD(e)).replace(/\{cuando\}/g,cuando).replace(/\{precio\}/g,myPrice()?` Renovar cuesta ${money(myPrice(),PLANS.cur)} por mes.`:"")}
+
+/* ---------- pantallas ---------- */
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;render()};
+function render(){
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  ({cl:viewClients,nw:viewNew,cr:viewCredits,av:viewNotices})[tab]();scrollTo(0,0)}
+function status(u){
+  if(u.active===false||(u.status&&String(u.status).toLowerCase()!=="active"))return{k:"b",t:"Bloqueado",c:"r"};
+  const d=dleft(u.expirationDate||0);
+  if(!(u.expirationDate>0))return{k:"a",t:"Sin vencimiento",c:"g"};
+  if(u.expirationDate<Date.now())return{k:"e",t:"Vencido hace "+Math.max(1,-d)+(d<=-2?" días":" día"),c:"r"};
+  if(d<=3)return{k:"s",t:d<=0?"Vence hoy":d===1?"Vence mañana":"Vence en "+d+" días",c:"y"};
+  return{k:"a",t:"Activo · "+d+" días",c:"g"}}
+function viewClients(){
+  const S={all:CU.length,soon:CU.filter(u=>status(u).k==="s").length,exp:CU.filter(u=>status(u).k==="e").length,nop:CU.filter(u=>!u.phone).length};
+  const q=qtxt.trim().toLowerCase();
+  let L=CU.filter(u=>flt==="all"||(flt==="soon"&&status(u).k==="s")||(flt==="exp"&&status(u).k==="e")||(flt==="nop"&&!u.phone));
+  if(q)L=L.filter(u=>(u.displayName||"").toLowerCase().includes(q)||(u.username||"").toLowerCase().includes(q)||(u.phone||"").includes(q));
+  $("#main").innerHTML=`<div class="st">${[["all","Mis clientes"],["soon","Vencen pronto"],["exp","Vencidos"],["nop","Sin WhatsApp"]].map(([k,n])=>`<button data-f="${k}" class="${flt===k?"on":""}"><b>${S[k]}</b><small>${n}</small></button>`).join("")}</div>
+  <input id="sq" placeholder="Buscar por nombre, usuario o teléfono…" value="${esc(qtxt)}">
+  <div class="box">${L.length?L.map(u=>{const s=status(u);return`<div class="cu"><div class="nm"><b>${esc(u.displayName||u.username)}</b><small>${esc(u.username)} · vence ${fmtD(u.expirationDate)}${u.phone?` · 📞 +${esc(u.phone)}`:` · <span class="bad">sin WhatsApp</span>`}${u.bd?` · 🎂 ${String(u.bd.d).padStart(2,"0")}/${String(u.bd.m).padStart(2,"0")}`:""}</small></div><span class="pill ${s.c}">${s.t}</span><div class="ac"><button class="btn sm wa" data-w="${esc(u.uid)}">💬</button><button class="btn sm" data-r="${esc(u.uid)}"${s.k==="b"?" disabled":""}>Renovar</button><button class="btn sm s" data-p="${esc(u.uid)}" title="Cargar o cambiar el WhatsApp">📞</button></div></div>`}).join(""):`<div class="empty">${CU.length?"No hay clientes con ese filtro.":"Todavía no tenés clientes. Creá el primero en «＋ Nuevo cliente»."}</div>`}</div>`;
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{flt=b.dataset.f;viewClients()});
+  $("#sq").oninput=e=>{qtxt=e.target.value;const p=e.target.selectionStart;viewClients();const i=$("#sq");i.focus();i.setSelectionRange(p,p)};
+  const by=id=>CU.find(u=>u.uid===id);
+  document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>waDialog(by(b.dataset.w)));
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>renewDialog(by(b.dataset.r)));
+  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>phoneDialog(by(b.dataset.p)))}
+
+/* ---- nuevo cliente ---- */
+let nwM=1;
+const pwGen=()=>{const a="abcdefghjkmnpqrstuvwxyz23456789";let s="";const r=crypto.getRandomValues(new Uint32Array(8));for(const x of r)s+=a[x%a.length];return s};
+const unGen=n=>{const b=String(n||"cliente").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g,"").trim().split(/\s+/)[0]||"cliente";return b.slice(0,12)+Math.floor(100+Math.random()*900)};
+function viewNew(){
+  const cr=RS.credits||0;
+  $("#main").innerHTML=`<div class="box"><h3>＋ Nuevo cliente</h3>${RS.active===false?'<p class="bad">Tu cuenta está pausada: pedile al administrador que la reactive.</p>':""}
+  <label>Nombre y apellido</label><input id="nn" maxlength="60" placeholder="Ana Pérez" autocomplete="off">
+  <div class="row"><div><label>Usuario (con el que va a entrar)</label><input id="nu" maxlength="30" autocapitalize="none" autocomplete="off"></div><div><label>Contraseña</label><div style="display:flex;gap:6px"><input id="np" maxlength="30" autocomplete="off"><button class="btn s sm" id="ng" type="button" title="Generar otra" style="margin:5px 0 12px">🎲</button></div></div></div>
+  <div class="row"><div><label>WhatsApp del cliente</label><input id="nph" type="tel" inputmode="tel" placeholder="3865740218" autocomplete="off"></div><div><label>Fecha de nacimiento (opcional)</label><input id="nbd" type="date"></div></div>
+  <label>¿Cuántos meses?</label><div class="mo">${MONTHS.map(m=>`<button type="button" data-m="${m}" class="${m===nwM?"on":""}"><b>${m}</b><small>${m===1?"mes":"meses"} · ${m} crédito${m>1?"s":""}</small></button>`).join("")}</div>
+  <p id="ncost" style="margin:0 0 12px"></p><button class="btn" id="nk" ${RS.active===false||cr<1?"disabled":""}>Crear cuenta</button><p id="nmsg" class="warn" style="min-height:1.3em"></p></div><div id="nres"></div>`;
+  $("#np").value=pwGen();
+  const cost=()=>{const c=RS.credits||0;$("#ncost").innerHTML=c<nwM?`<span class="bad">Necesitás ${nwM} crédito${nwM>1?"s":""} y tenés ${c}. Pedí más en «Créditos».</span>`:`Cuesta <b>${nwM} crédito${nwM>1?"s":""}</b> · te quedan <b>${c-nwM}</b>.`;$("#nk").disabled=RS.active===false||c<nwM};cost();
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{nwM=+b.dataset.m;document.querySelectorAll("[data-m]").forEach(x=>x.classList.toggle("on",x===b));cost()});
+  $("#ng").onclick=()=>$("#np").value=pwGen();
+  $("#nn").oninput=()=>{if(!$("#nu").dataset.t)$("#nu").value=unGen($("#nn").value)};$("#nu").oninput=()=>{$("#nu").dataset.t="1"};
+  $("#nk").onclick=createClick}
+async function createClick(){
+  const msg=$("#nmsg");msg.className="warn";msg.textContent="";
+  const name=$("#nn").value.trim(),un=$("#nu").value.trim().toLowerCase().replace(/\s+/g,""),pw=$("#np").value,ph=waPhone($("#nph").value),bd=$("#nbd").value;
+  if(name.length<3){msg.textContent="Poné el nombre y apellido del cliente.";return}
+  if(!/^[a-z0-9._-]{3,30}$/.test(un)){msg.textContent="El usuario: 3 a 30 letras o números, sin espacios ni @.";return}
+  if(pw.length<6){msg.textContent="La contraseña tiene que tener 6 o más caracteres.";return}
+  if(!/^\d{10,15}$/.test(ph)){msg.textContent="Revisá el WhatsApp: con código de área, sin 0 ni 15. Ej: 3865740218";return}
+  $("#nk").disabled=true;msg.className="";msg.textContent="Creando la cuenta…";
+  try{
+    const r=await createCustomer({name,un,pw,phone:ph,bd,months:nwM});
+    await loadAll();
+    $("#nres").innerHTML=`<div class="box"><h3 class="ok">✅ Cuenta creada</h3><div class="cred" id="ncr">Usuario: ${esc(un)}\nContraseña: ${esc(pw)}\nVence: ${fmtD(r.exp)}</div>
+     <p><small>Guardá la contraseña ahora: después no se puede volver a ver.</small></p><div class="acts" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn wa" id="nwa">💬 Mandar los datos por WhatsApp</button><button class="btn s" id="ncp">📋 Copiar</button></div></div>`;
+    const u=CU.find(x=>x.uid===r.uid)||{displayName:name,username:un,expirationDate:r.exp};
+    $("#nwa").onclick=()=>window.open(waLink(ph,fill(TPL[0].text,u,{clave:pw})),"_blank","noopener");
+    $("#ncp").onclick=async()=>{try{await navigator.clipboard.writeText(`Usuario: ${un}\nContraseña: ${pw}\n${baseUrl()}`);toast("Copiado")}catch{toast("No se pudo copiar")}};
+    ["nn","nu","nph","nbd"].forEach(i=>{$("#"+i).value="";});$("#nu").dataset.t="";$("#np").value=pwGen();msg.textContent="";paintHead();
+    const c=RS.credits||0;$("#ncost").innerHTML=c<nwM?`<span class="bad">Necesitás ${nwM} y tenés ${c}.</span>`:`Cuesta <b>${nwM}</b> · te quedan <b>${c-nwM}</b>.`;$("#nk").disabled=c<nwM;
+    $("#nres").scrollIntoView({behavior:"smooth"})}
+  catch(e){
+    $("#nk").disabled=false;msg.className="bad";
+    const c=e.code||e.message||"";
+    msg.textContent=/email-already/.test(c)?"Ese usuario ya existe. Probá con otro.":/credits/.test(c)?"No te alcanzan los créditos.":/inactive/.test(c)?"Tu cuenta está pausada.":/permission/.test(c)?"El sistema no autorizó la operación. Avisale al administrador (puede faltar publicar las reglas de seguridad).":"No se pudo crear: "+c}}
+async function createCustomer(f){
+  const email=f.un+"@pixeltv.app",pend=PEND[email];let uid;
+  if(pend&&pend.pw===f.pw)uid=pend.uid;   // reintento: la cuenta ya se había creado pero faltó guardar la ficha
+  else{const sec=initializeApp(CFG,"sec"+Date.now()),sa=getAuth(sec);const c=await createUserWithEmailAndPassword(sa,email,f.pw);await signOut(sa);uid=c.user.uid;PEND[email]={uid,pw:f.pw}}
+  const rRef=doc(db,"resellers",me.uid);let exp=0;
+  await runTransaction(db,async tx=>{
+    const s=await tx.get(rRef);if(!s.exists())throw new Error("sin ficha");const R=s.data();
+    if(R.active!==true)throw new Error("inactive");if((R.credits||0)<f.months)throw new Error("credits");
+    const now=Date.now(),ops=(R.ops||0)+1;exp=now+f.months*30*DAY;
+    tx.update(rRef,{credits:R.credits-f.months,ops,lastUserId:uid,lastCost:f.months,updatedAt:now});
+    tx.set(doc(db,"users",uid),{uid,email,username:f.un,displayName:f.name,role:"user",status:"active",active:true,expirationDate:exp,plan:"VIP",maxDevices:R.maxDevices||1,createdAt:now,updatedAt:now,resellerId:me.uid,lastOp:ops});
+    const ct={uid,username:f.un,name:f.name,phone:f.phone,resellerId:me.uid,at:now};
+    if(f.bd){const x=f.bd.split("-").map(Number);if(x[0]>1900&&x[1]&&x[2]){ct.y=x[0];ct.m=x[1];ct.d=x[2]}}
+    tx.set(doc(db,"contacts",uid),ct);
+    tx.set(doc(collection(db,"credit_ledger")),{resellerUid:me.uid,resellerName:R.name||R.username||"",type:"create",delta:-f.months,balanceAfter:R.credits-f.months,userId:uid,username:f.un,customerName:f.name,months:f.months,at:now,ops})});
+  delete PEND[email];return{uid,exp}}
+
+/* ---- renovar ---- */
+let rnM=1;
+function renewDialog(u){
+  rnM=1;const draw=()=>{const c=RS.credits||0,base=Math.max(u.expirationDate||0,Date.now()),ne=base+rnM*30*DAY;
+    $("#dcb").innerHTML=`<h3>🔄 Renovar a ${esc(u.displayName||u.username)}</h3><p style="margin:0 0 8px"><small>Vence el ${fmtD(u.expirationDate)}</small></p>
+    <div class="mo">${MONTHS.map(m=>`<button type="button" data-m="${m}" class="${m===rnM?"on":""}"><b>${m}</b><small>${m===1?"mes":"meses"}</small></button>`).join("")}</div>
+    <p>Pasa a vencer el <b>${fmtD(ne)}</b>. Cuesta <b>${rnM} crédito${rnM>1?"s":""}</b>${c<rnM?` · <span class="bad">tenés ${c}</span>`:` · te quedan <b>${c-rnM}</b>`}.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rk" ${c<rnM||RS.active===false?"disabled":""}>Renovar</button><button class="btn s" id="rx">Cancelar</button></div><p id="rm" class="warn"></p>`;
+    document.querySelectorAll("#dcb [data-m]").forEach(b=>b.onclick=()=>{rnM=+b.dataset.m;draw()});$("#rx").onclick=closeDlg;
+    $("#rk").onclick=async()=>{$("#rk").disabled=true;$("#rm").textContent="Renovando…";
+      try{const ne2=await renewCustomer(u,rnM);await loadAll();closeDlg();toast("Renovado hasta el "+fmtD(ne2));render();
+        const nu=CU.find(x=>x.uid===u.uid);if(nu&&nu.phone&&confirm("¿Le mandás el aviso de renovación por WhatsApp?"))window.open(waLink(nu.phone,fill(TPL[3].text,nu)),"_blank","noopener")}
+      catch(e){const c=e.code||e.message||"";$("#rk").disabled=false;$("#rm").textContent=/credits/.test(c)?"No te alcanzan los créditos.":/permission/.test(c)?"El sistema no autorizó la operación. Avisale al administrador.":"No se pudo renovar: "+c}}};
+  draw();openDlg()}
+async function renewCustomer(u,months){
+  const rRef=doc(db,"resellers",me.uid),uRef=doc(db,"users",u.uid);let ne=0;
+  await runTransaction(db,async tx=>{
+    const [s,us]=await Promise.all([tx.get(rRef),tx.get(uRef)]);if(!s.exists()||!us.exists())throw new Error("sin ficha");const R=s.data(),U=us.data();
+    if(R.active!==true)throw new Error("inactive");if((R.credits||0)<months)throw new Error("credits");if(!(U.expirationDate>0))throw new Error("cliente sin vencimiento");
+    const now=Date.now(),ops=(R.ops||0)+1;ne=Math.max(U.expirationDate,now)+months*30*DAY;
+    tx.update(rRef,{credits:R.credits-months,ops,lastUserId:u.uid,lastCost:months,updatedAt:now});
+    tx.update(uRef,{expirationDate:ne,updatedAt:now,lastOp:ops});
+    tx.set(doc(collection(db,"credit_ledger")),{resellerUid:me.uid,resellerName:R.name||R.username||"",type:"renew",delta:-months,balanceAfter:R.credits-months,userId:u.uid,username:U.username||"",customerName:U.displayName||"",months,at:now,ops})});
+  return ne}
+
+/* ---- WhatsApp / teléfono ---- */
+function waDialog(u,tplId){
+  const L=TPL.filter(t=>!t.needs),st=status(u).k,def=tplId||(st==="e"?"vencido":st==="s"?"vence":"libre");
+  $("#dcb").innerHTML=`<h3>💬 ${esc(u.displayName||u.username)}</h3><label>Plantilla</label><select id="ws">${L.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select><label>Mensaje (podés editarlo)</label><textarea id="wt" rows="6"></textarea>
+   <small id="wn"></small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn wa" id="wo">Abrir WhatsApp</button><button class="btn s" id="wx">Cerrar</button></div>`;
+  $("#ws").value=L.some(t=>t.id===def)?def:"libre";const f=()=>{$("#wt").value=fill(TPL.find(t=>t.id===$("#ws").value).text,u)};f();$("#ws").onchange=f;
+  $("#wn").textContent=u.phone?"Se manda a +"+u.phone:"Este cliente no tiene WhatsApp cargado: se abre WhatsApp para elegir el contacto (cargalo con 📞).";
+  $("#wo").onclick=()=>window.open(waLink(u.phone,$("#wt").value),"_blank","noopener");$("#wx").onclick=closeDlg;openDlg()}
+function phoneDialog(u){
+  $("#dcb").innerHTML=`<h3>📞 WhatsApp de ${esc(u.displayName||u.username)}</h3><label>Número (con código de área, sin 0 ni 15)</label><input id="pn" type="tel" inputmode="tel" value="${esc(String(u.phone||"").replace(/^549/,""))}" placeholder="3865740218">
+   <div style="display:flex;gap:8px"><button class="btn" id="pk">Guardar</button><button class="btn s" id="px">Cancelar</button></div><p id="pm" class="warn"></p>`;
+  $("#px").onclick=closeDlg;$("#pk").onclick=async()=>{const ph=waPhone($("#pn").value);if(!/^\d{10,15}$/.test(ph)){$("#pm").textContent="Revisá el número. Ej: 3865740218";return}
+    try{await setDoc(doc(db,"contacts",u.uid),{uid:u.uid,username:u.username||"",name:u.displayName||u.username||"",phone:ph,resellerId:me.uid,at:Date.now()},{merge:true});await loadAll();closeDlg();toast("Guardado");render()}
+    catch(e){$("#pm").textContent="No se pudo guardar ("+(e.code||e.message)+")."}};openDlg()}
+const openDlg=()=>$("#dlg").classList.remove("hide"),closeDlg=()=>$("#dlg").classList.add("hide");
+$("#dlg").onclick=e=>{if(e.target.id==="dlg")closeDlg()};addEventListener("keydown",e=>{if(e.key==="Escape")closeDlg()});
+
+/* ---- créditos ---- */
+const RPACKS=[5,10,25,50,100];
+function rTiers(){return String(PLANS.rtiers||"").split(/[,;\n]+/).map(x=>x.split(":").map(n=>parseFloat(String(n).replace(",",".")))).filter(a=>a.length===2&&a[0]>=2&&a[1]>=0&&a[1]<=90).sort((a,b)=>a[0]-b[0])}
+function rQuote(n){const p=+PLANS.rprice||0;if(!(p>0))return null;let off=0;for(const [m,o] of rTiers())if(n>=m)off=o;const tot=Math.round(p*n*(1-off/100)/10)*10;return{n,off,tot,per:tot/n,save:p*n-tot}}
+function viewCredits(){
+  const hasP=+PLANS.rprice>0,wa=String(PLANS.wa||"5493865740218").replace(/\D/g,"");
+  $("#main").innerHTML=`<div class="box"><h3>Tus créditos: <span class="ok">${RS.credits||0}</span></h3><p style="margin:0"><small>1 crédito = 1 mes de un cliente (alta o renovación). Cuando se te acaban, pedí más y el administrador te los carga.</small></p></div>
+  <div class="box"><h3>Comprar créditos</h3>${hasP?`<table><tr><th>Créditos</th><th>Total</th><th>Cada uno</th></tr>${RPACKS.map(n=>{const q=rQuote(n);return`<tr><td><b>${n}</b></td><td>${money(q.tot,PLANS.cur)}${q.off?` <small class="ok">(−${q.off}%)</small>`:""}</td><td><small>${money(q.per,PLANS.cur)}</small></td></tr>`}).join("")}</table>`:'<p><small>Consultá el precio de los créditos con el administrador.</small></p>'}
+   <label style="margin-top:12px">¿Cuántos créditos querés?</label><input id="cn" type="number" min="1" value="10" inputmode="numeric"><p id="cq" style="margin:0 0 10px"></p><button class="btn wa" id="cw">💬 Pedir créditos por WhatsApp</button>
+   <p><small>El pago lo coordinás con el administrador por WhatsApp y él te carga los créditos.</small></p></div>
+  <div class="box"><h3>Mis mensajes</h3><label>Precio que le cobrás a tus clientes por mes (solo se usa en tus mensajes de aviso)</label><input id="mp" type="number" min="0" inputmode="numeric" value="${myPrice()||""}" placeholder="Ej: 7000"></div>
+  <div class="box"><h3>Movimientos</h3>${LED.length?LED.slice(0,60).map(l=>{const ic=l.type==="load"?"➕":l.type==="create"?"🆕":l.type==="renew"?"🔄":"✏️";
+   return`<div class="led"><span>${ic}</span><div class="d"><b>${l.type==="load"?"Carga de créditos":l.type==="create"?"Cliente nuevo":l.type==="renew"?"Renovación":"Ajuste"}</b><small>${esc(l.customerName||l.note||"")}${l.username?" ("+esc(l.username)+")":""} · ${new Date(l.at||0).toLocaleDateString("es-AR")}</small></div><b class="${l.delta>0?"p":"n"}">${l.delta>0?"+":""}${l.delta}</b><small>${l.balanceAfter??""}</small></div>`}).join(""):'<div class="empty">Todavía no hay movimientos.</div>'}</div>`;
+  const q=()=>{const n=Math.max(1,Math.floor(+$("#cn").value||0)),x=rQuote(n);$("#cq").innerHTML=x?`Total: <b>${money(x.tot,PLANS.cur)}</b>${x.off?` <small class="ok">(descuento ${x.off}%, ahorrás ${money(x.save,PLANS.cur)})</small>`:""}`:""};q();$("#cn").oninput=q;
+  $("#mp").onchange=()=>{LS("rs_price",String(Math.max(0,Math.round(+$("#mp").value||0))));toast("Guardado")};
+  $("#cw").onclick=()=>{const n=Math.max(1,Math.floor(+$("#cn").value||0)),x=rQuote(n);window.open(waLink(wa,`Hola! Soy ${RS.name||RS.username} (revendedor).\nUsuario: ${RS.username||""}\nQuiero cargar ${n} crédito${n>1?"s":""}${x?` — total ${money(x.tot,PLANS.cur)}`:""}.\nMi saldo actual: ${RS.credits||0}.`),"_blank","noopener")}}
+
+/* ---- avisos de vencimiento ---- */
+function noticeList(){const now=Date.now();return CU.filter(u=>u.phone&&u.noticed!==u.expirationDate&&u.active!==false&&((u.expirationDate>now&&dleft(u.expirationDate)<=3)||(u.expirationDate<=now&&u.expirationDate>now-3*DAY)))}
+function viewNotices(){
+  const L=noticeList(),NP=CU.filter(u=>!u.phone&&(status(u).k==="s"||status(u).k==="e"));
+  $("#main").innerHTML=`<div class="box"><h3>📨 Avisos de vencimiento</h3><p style="margin:0 0 12px"><small>Clientes que vencen en los próximos 3 días o vencieron hace menos de 3. WhatsApp no deja mandar mensajes solos: tocás uno por uno y el mensaje sale armado.</small></p>
+   ${L.length?`<button class="btn wa" id="aq">📨 Avisar a todos (${L.length})</button>`:'<div class="empty">No hay avisos pendientes. 🎉</div>'}</div>
+   ${NP.length?`<div class="box"><h3 class="warn">Sin WhatsApp cargado</h3>${NP.map(u=>`<div class="cu"><div class="nm"><b>${esc(u.displayName||u.username)}</b><small>${status(u).t}</small></div><button class="btn sm s" data-p="${esc(u.uid)}">📞 Cargar</button></div>`).join("")}</div>`:""}`;
+  $("#aq")&&($("#aq").onclick=()=>queue(L));document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>phoneDialog(CU.find(u=>u.uid===b.dataset.p)))}
+function queue(Q){
+  let k=0;const draw=()=>{
+    if(k>=Q.length){$("#dcb").innerHTML=`<h3>📨 Listo</h3><p>Avisaste a ${Q.length} cliente${Q.length>1?"s":""}. Quedaron marcados para no repetirles.</p><button class="btn s" id="qx">Cerrar</button>`;$("#qx").onclick=async()=>{closeDlg();await loadAll();render()};return}
+    const u=Q[k],ex=u.expirationDate<Date.now(),msg=fill(TPL.find(t=>t.id===(ex?"vencido":"vence")).text,u);
+    $("#dcb").innerHTML=`<h3>📨 Aviso ${k+1} de ${Q.length}</h3><p><b>${esc(u.displayName||u.username)}</b> · ${ex?"venció":"vence"} el ${fmtD(u.expirationDate)}<br><small>📞 +${esc(u.phone)}</small></p><label>Mensaje (podés editarlo)</label><textarea id="qt" rows="5">${esc(msg)}</textarea>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn wa" id="qo">Abrir WhatsApp y pasar al siguiente</button><button class="btn s" id="qs">Saltear</button><button class="btn s" id="qc">Cerrar</button></div>`;
+    $("#qo").onclick=async()=>{window.open(waLink(u.phone,$("#qt").value),"_blank","noopener");
+      try{await setDoc(doc(db,"contacts",u.uid),{uid:u.uid,username:u.username||"",name:u.displayName||u.username||"",phone:u.phone,resellerId:me.uid,noticed:u.expirationDate,noticedAt:Date.now()},{merge:true});u.noticed=u.expirationDate}catch{}
+      k++;draw()};$("#qs").onclick=()=>{k++;draw()};$("#qc").onclick=async()=>{closeDlg();await loadAll();render()}};
+  draw();openDlg()}
+</script></body></html>

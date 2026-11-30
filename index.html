@@ -797,7 +797,7 @@ var api=window.PXINTRO={scrolled:false,left:function(){return(ended||skipped)?0:
   <div id="top"><input id="q" class="hide" placeholder="Buscar canales, películas, series…">
    <button class="ib fx hide" id="bcal" type="button" title="Calendario de partidos y eventos">📅</button><button class="tab fx hide" id="bexp" type="button"></button><button class="dlb fx" id="bdl" title="Descargar la app"></button><button class="ib fx" id="bs" title="Buscar"></button><button class="ib fx" id="beg" title="Guía de programación"></button><i class="vl"></i><button class="ib fx hide" id="bprof" type="button" title="Perfiles"></button>
    <div class="gw"><button class="ib fx" id="bgear" title="Ajustes"></button>
-    <div id="menu" class="hide"><button class="fx" id="mpf">Mi perfil</button><button class="fx" id="mam">Modo ambiente</button><a id="adm" class="fx hide" href="admin.html">Panel de administración</a><button class="fx hide" id="mlk">➕ Agregar por link</button><button class="fx" id="mfy">🎉 Juntada</button><button class="fx" id="mpr">👤 Cambiar de perfil</button><button class="fx" id="mrq">🎬 Pedir película o serie</button><button class="fx" id="mrn">💳 Renovar mi plan</button><button class="fx" id="mcal">📅 Calendario de partidos</button><button class="fx" id="mhp">❓ Ayuda</button><button class="fx" id="mds">📶 Ahorro de datos: Automático</button><button class="fx" id="mlg">🌐 Idioma: Español</button><button class="fx" id="out">Cerrar sesión</button></div></div>
+    <div id="menu" class="hide"><button class="fx" id="mpf">Mi perfil</button><button class="fx" id="mam">Modo ambiente</button><a id="adm" class="fx hide" href="admin.html">Panel de administración</a><button class="fx hide" id="mlk">➕ Agregar por link</button><button class="fx" id="mfy">🎉 Juntada</button><button class="fx" id="mpr">👤 Cambiar de perfil</button><button class="fx" id="mrq">🎬 Pedir película o serie</button><button class="fx" id="mrn">💳 Renovar mi plan</button><button class="fx hide" id="mrs">🏪 Panel de revendedor</button><button class="fx" id="mcal">📅 Calendario de partidos</button><button class="fx" id="mhp">❓ Ayuda</button><button class="fx" id="mds">📶 Ahorro de datos: Automático</button><button class="fx" id="mlg">🌐 Idioma: Español</button><button class="fx" id="out">Cerrar sesión</button></div></div>
    <span id="clk"></span></div>
   <div id="cfb" class="hide"></div><div id="main"></div>
   <div id="mbar"><button type="button" class="sdn fx" data-t="main" data-d="-1" aria-label="Subir">▲</button><button type="button" class="sdn fx" data-t="main" data-d="1" aria-label="Bajar">▼</button></div>
@@ -1055,6 +1055,7 @@ async function userOk(uid){
   const s=await getDoc(doc(db,"users",uid)),d=s.exists()?s.data():{};
   udoc=d;isAdm=String(d.role||"").toLowerCase()==="admin"||auth.currentUser?.email==="admin@pixeltv.app";
   if(isAdm)return true;
+  if(!s.exists())return false;   // sin ficha en «users» no hay plan: no se entra
   if(d.active===false)return false;
   if(d.status&&String(d.status).toLowerCase()!=="active")return false;
   if(d.expirationDate>0&&Date.now()>d.expirationDate)return false;
@@ -2514,7 +2515,7 @@ async function startApp(u){
   if(ok instanceof Error){if(!cached)throw ok}          // sin conexión: si hay copia, entra igual
   else if(!ok){if(JC)return guestStart(u);await signOut(auth);$("#err").textContent=tx("Tu cuenta está vencida o desactivada.");pxExpiredUI();return}
   await pxProfGate(u).catch(()=>{});   // «¿Quién está viendo?» si la cuenta tiene más de un perfil
-  $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#adm").classList.toggle("hide",!isAdm);$("#mlk").classList.toggle("hide",!isAdm);hideBoot();pxProfChip();pxExpiryInit(u);pxLoadPlans();pxV32Start(u);
+  $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#adm").classList.toggle("hide",!isAdm);$("#mrs").classList.toggle("hide",!pxIsReseller());$("#mlk").classList.toggle("hide",!isAdm);hideBoot();pxProfChip();pxExpiryInit(u);pxLoadPlans();pxV32Start(u);
   try{localStorage.setItem("pixeltv_in","1")}catch{}
   if(cached){                                           // entra al instante con lo guardado y actualiza por detrás
     items=cached.items;cfg=cached.cfg;CIMG=cached.CIMG||{};LISTS=cached.LISTS||{"":cfg};await loadUserData();
@@ -3031,7 +3032,7 @@ pxLangLabel();pxLoadPlans();
 /* ============================ v32 ============================ */
 /* ====== v32 · textos nuevos para el cambio de idioma [español, inglés, portugués] ====== */
 [
-["Calendario de partidos y eventos","Matches and events calendar","Calendário de jogos e eventos"],["📅 Calendario de partidos y eventos","📅 Matches and events calendar","📅 Calendário de jogos e eventos"],["📅 Calendario de partidos","📅 Matches calendar","📅 Calendário de jogos"],
+["Calendario de partidos y eventos","Matches and events calendar","Calendário de jogos e eventos"],["📅 Calendario de partidos y eventos","📅 Matches and events calendar","📅 Calendário de jogos e eventos"],["📅 Calendario de partidos","📅 Matches calendar","📅 Calendário de jogos"],["🏪 Panel de revendedor","🏪 Reseller panel","🏪 Painel de revendedor"],
 ["❓ Centro de ayuda","❓ Help center","❓ Central de ajuda"],["❓ Ayuda","❓ Help","❓ Ajuda"],["Buscar en las preguntas frecuentes…","Search the FAQ…","Buscar nas perguntas frequentes…"],["💬 Hablar por WhatsApp","💬 Chat on WhatsApp","💬 Falar pelo WhatsApp"],
 ["📋 Copiar datos para soporte","📋 Copy support info","📋 Copiar dados para suporte"],["🎓 Ver la guía de bienvenida","🎓 See the welcome guide","🎓 Ver o guia de boas-vindas"],["No encontramos eso en las preguntas frecuentes. Escribinos por WhatsApp.","Not in the FAQ. Message us on WhatsApp.","Não está nas perguntas frequentes. Fale conosco pelo WhatsApp."],
 ["✅ Copiado. Pegalo en el chat de soporte.","✅ Copied. Paste it in the support chat.","✅ Copiado. Cole no chat do suporte."],["Atrás","Back","Voltar"],["Siguiente","Next","Próximo"],["Saltar","Skip","Pular"],["¡Gracias!","Thanks!","Obrigado!"],["¡Empezar!","Let's go!","Começar!"],
@@ -3174,7 +3175,7 @@ setInterval(()=>{
       const m=tx("🔔 {t} empieza a las {h}",{t:e.title||"",h:pxHM(e.start)});gt(m);pxBeep();
       try{if("Notification" in window&&Notification.permission==="granted")new Notification("Pixel TV",{body:m,icon:"icon.png"})}catch{}}}
   pxCalRem=pxCalRem.filter(id=>{const e=PXCAL.find(x=>x.id===id);return e?pxEvEnd(e)>now:true});LS("pixeltv_calrem",JSON.stringify(pxCalRem))},30000);
-$("#calx").onclick=pxCalClose;$("#bcal").onclick=pxCalOpen;$("#mcal").onclick=()=>{pxHide($("#menu"));pxCalOpen()};
+$("#calx").onclick=pxCalClose;$("#mrs").onclick=()=>{location.href="reseller.html"};$("#bcal").onclick=pxCalOpen;$("#mcal").onclick=()=>{pxHide($("#menu"));pxCalOpen()};
 
 /* ====== v32 · canales por país o idioma ====== */
 const PXGEO_C=[   // [código, bandera, nombre, idioma]
@@ -3348,13 +3349,15 @@ function pxBdWidget(box,onSaved,opt){
     if(!raw&&!d){msg.textContent=tx("Completá al menos un dato.");return}
     const o={uid:u.uid,username:pxUserName(),name:(udoc&&udoc.displayName)||pxUserName(),at:Date.now()};
     if(phn)o.phone=phn;if(d){o.d=d;o.m=mm;if(y)o.y=y}
-    if(pxBdVal&&pxBdVal.noticed)o.noticed=pxBdVal.noticed,o.noticedAt=pxBdVal.noticedAt||0;   // lo que ya marcó el admin se conserva
+    if(pxBdVal&&pxBdVal.noticed)o.noticed=pxBdVal.noticed,o.noticedAt=pxBdVal.noticedAt||0;
+    if(pxBdVal&&pxBdVal.resellerId)o.resellerId=pxBdVal.resellerId;   // lo que ya marcó el admin se conserva
     try{await setDoc(doc(db,"contacts",u.uid),o);pxBdVal=o;msg.textContent=tx("✅ Guardado. Te avisamos antes de que venza tu plan y te saludamos en tu cumpleaños.");onSaved&&onSaved()}
     catch{msg.textContent=tx("No se pudo guardar.");if(opt&&opt.onFail)opt.onFail(msg)}};
   box.append(lab("WhatsApp"),ph,lab("Fecha de nacimiento"),sd,sm,sy,b,msg)}
 /* ---- pantalla obligatoria: al entrar se piden WhatsApp y fecha de nacimiento (una sola vez; se guardan solos) ---- */
+const pxIsReseller=()=>String((udoc&&udoc.role)||"").toLowerCase()==="reseller";
 async function pxContactGate(u){
-  if(GUEST||isAdm||u.isAnonymous||LS("pixeltv_ct_"+u.uid)==="1")return;
+  if(GUEST||isAdm||pxIsReseller()||u.isAnonymous||LS("pixeltv_ct_"+u.uid)==="1")return;
   let c;try{const s=await getDoc(doc(db,"contacts",u.uid));c=s.exists()?s.data():{}}catch{return}   // sin conexión o sin reglas: no se bloquea a nadie
   if(c.phone&&c.d&&c.m&&c.y){LS("pixeltv_ct_"+u.uid,"1");return}
   pxBdVal=Object.keys(c).length?c:null;
@@ -3396,7 +3399,7 @@ function pxWelcomeClose(){pxHide($("#wl"));if(auth.currentUser)LS("pixeltv_wl_"+
 $("#wln").onclick=()=>{if(pxWlK>=PXWL.length-1){pxWelcomeClose();return}pxWlK++;pxWelcomeRender()};
 $("#wlk").onclick=()=>{if(pxWlK>0){pxWlK--;pxWelcomeRender()}};$("#wls").onclick=pxWelcomeClose;
 function pxWelcomeCheck(u){
-  if(GUEST||isAdm||u.isAnonymous||LS("pixeltv_wl_"+u.uid))return;
+  if(GUEST||isAdm||pxIsReseller()||u.isAnonymous||LS("pixeltv_wl_"+u.uid))return;
   const fresh=(hist.length===0&&fav.size===0)||(udoc&&udoc.createdAt>0&&Date.now()-udoc.createdAt<14*864e5);
   if(!fresh){LS("pixeltv_wl_"+u.uid,"1");return}
   pxWhenFree(()=>pxWelcomeOpen(false),20)}

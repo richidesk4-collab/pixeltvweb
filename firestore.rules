@@ -30,6 +30,50 @@ service cloud.firestore {
       return d.get(k, '') is string && d.get(k, '').size() <= max;
     }
 
+    // ---------------------------------------------------------------------------------------------
+    // REVENDEDORES CON CRÉDITOS (1 crédito = 1 mes de 1 cliente)
+    // El revendedor crea / renueva clientes SIN pasar por el admin, pero cada alta o renovación tiene que
+    // venir acompañada, en la MISMA operación atómica (batch o transacción), de un descuento de créditos
+    // en su documento resellers/{su uid}. Las reglas comprueban eso con getAfter():
+    //   - resellers/{uid}.ops sube exactamente 1 (hay un descuento nuevo en esta operación),
+    //   - resellers/{uid}.lastUserId es el cliente que se está creando o renovando (solo UNO por descuento),
+    //   - resellers/{uid}.lastCost es la cantidad de meses; la fecha de vencimiento no puede pasar de
+    //     «hoy (o el vencimiento actual) + lastCost × 30 días» (más 2 días de margen por relojes).
+    // ---------------------------------------------------------------------------------------------
+    function rDoc() {
+      return /databases/$(database)/documents/resellers/$(request.auth.uid);
+    }
+
+    function resellerFresh(userId) {
+      return isAuthenticated() && exists(rDoc()) && get(rDoc()).data.active == true &&
+        getAfter(rDoc()).data.ops == get(rDoc()).data.ops + 1 &&
+        getAfter(rDoc()).data.lastUserId == userId;
+    }
+
+    function resellerCreatesUser(userId) {
+      let d = request.resource.data;
+      let now = request.time.toMillis();
+      return resellerFresh(userId) &&
+        d.keys().hasOnly(['uid', 'email', 'username', 'displayName', 'role', 'status', 'active', 'expirationDate', 'plan', 'maxDevices', 'createdAt', 'updatedAt', 'resellerId', 'lastOp']) &&
+        d.uid == userId && d.resellerId == request.auth.uid &&
+        d.role == 'user' && d.active == true && d.status == 'active' && d.plan == 'VIP' &&
+        d.maxDevices == get(rDoc()).data.maxDevices &&
+        d.expirationDate > now &&
+        d.expirationDate <= now + getAfter(rDoc()).data.lastCost * 2592000000 + 172800000;
+    }
+
+    function resellerRenewsUser(userId) {
+      let d = request.resource.data;
+      let o = resource.data;
+      let now = request.time.toMillis();
+      let cost = getAfter(rDoc()).data.lastCost;
+      return resellerFresh(userId) && o.resellerId == request.auth.uid &&
+        d.diff(o).affectedKeys().hasOnly(['expirationDate', 'updatedAt', 'lastOp']) &&
+        d.expirationDate > o.expirationDate &&
+        ((o.expirationDate >= now && d.expirationDate <= o.expirationDate + cost * 2592000000 + 172800000) ||
+         (o.expirationDate < now && d.expirationDate <= now + cost * 2592000000 + 172800000));
+    }
+
     // Watch Party rooms (synced VOD watch sessions + chat, see WatchPartyRepository).
     // The 6-char room code is the capability: signed-in users share it with each other.
     // Only an authenticated user can create a room, and only as themselves (hostUid must
@@ -114,8 +158,13 @@ service cloud.firestore {
         (!('d' in request.resource.data) || (request.resource.data.d is int && request.resource.data.d >= 1 && request.resource.data.d <= 31)) &&
         (!('m' in request.resource.data) || (request.resource.data.m is int && request.resource.data.m >= 1 && request.resource.data.m <= 12)) &&
         (!('y' in request.resource.data) || (request.resource.data.y is int && request.resource.data.y >= 1900 && request.resource.data.y <= 2100));
+      // El revendedor carga / actualiza los datos de SUS clientes (el contacto lleva resellerId == su uid).
+      allow create, update: if isAuthenticated() && request.resource.data.uid == uid &&
+        request.resource.data.resellerId == request.auth.uid &&
+        getAfter(/databases/$(database)/documents/users/$(uid)).data.resellerId == request.auth.uid &&
+        strMax(request.resource.data, 'phone', 16) && strMax(request.resource.data, 'username', 60) && strMax(request.resource.data, 'name', 80);
       allow create, update, delete: if isAdmin();
-      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == uid);
+      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == uid) || (isAuthenticated() && resource.data.resellerId == request.auth.uid);
       allow delete: if isAuthenticated() && request.auth.uid == uid;
     }
 
@@ -127,9 +176,39 @@ service cloud.firestore {
     // Users collection:
     // - Authenticated users can read their own profile.
     // - Admins can read, create, update, delete all users.
+    // - Un revendedor lee a SUS clientes (resellerId == su uid) y los crea / renueva con créditos (ver arriba).
     match /users/{userId} {
-      allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
-      allow create, update, delete: if isAdmin();
+      allow read: if isAuthenticated() && (isOwner(userId) || isAdmin() || resource.data.resellerId == request.auth.uid);
+      allow create: if isAdmin() || resellerCreatesUser(userId);
+      allow update: if isAdmin() || resellerRenewsUser(userId);
+      allow delete: if isAdmin();
+    }
+
+    // Revendedores: el admin los crea y les carga créditos (Panel admin → Revendedores). Cada revendedor ve el suyo
+    // y solo puede DESCONTAR créditos de a una operación (ops + 1), nunca sumar.
+    match /resellers/{rid} {
+      allow read: if isAdmin() || isOwner(rid);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isOwner(rid) && resource.data.active == true &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['credits', 'ops', 'lastUserId', 'lastCost', 'updatedAt']) &&
+        request.resource.data.ops == resource.data.ops + 1 &&
+        request.resource.data.lastCost is int && request.resource.data.lastCost >= 1 && request.resource.data.lastCost <= 12 &&
+        request.resource.data.credits == resource.data.credits - request.resource.data.lastCost &&
+        request.resource.data.credits >= 0 &&
+        request.resource.data.lastUserId is string && request.resource.data.lastUserId.size() > 0);
+    }
+
+    // Movimientos de créditos (cargas del admin, altas y renovaciones del revendedor). No se editan.
+    match /credit_ledger/{entryId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.resellerUid == request.auth.uid);
+      allow create: if isAdmin() || (isAuthenticated() && exists(rDoc()) &&
+        request.resource.data.resellerUid == request.auth.uid &&
+        request.resource.data.type in ['create', 'renew'] &&
+        request.resource.data.userId is string &&
+        getAfter(rDoc()).data.ops == get(rDoc()).data.ops + 1 &&
+        getAfter(rDoc()).data.lastUserId == request.resource.data.userId &&
+        request.resource.data.delta == -getAfter(rDoc()).data.lastCost);
+      allow update, delete: if isAdmin();
     }
 
     // Settings collection:

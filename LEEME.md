@@ -212,3 +212,7 @@ Mirá `CAMBIOS_WEB.md`, sección 22. Resumen: calidad y audio, idioma, pedidos, 
 
 ## 23. Versión 32
 Mirá `CAMBIOS_WEB.md`, sección 23: miniatura en la barra de tiempo, repetir 30 s, calendario, recomendaciones finas, reseñas, canales por país, cumpleaños, ayuda, dispositivos, ahorro de datos, bienvenida y, en el admin, plantillas de WhatsApp y alertas. Subí `index.html`, `admin.html` y `sw.js` juntos y publicá `firestore.rules`.
+
+
+## 24. Versión 33
+Revendedores con créditos: mirá `CAMBIOS_WEB.md`, sección 24. Archivos: `reseller.html` (nuevo), `index.html`, `admin.html`, `sw.js` y `firestore.rules` (publicarlas ANTES de dárselo a un revendedor).
