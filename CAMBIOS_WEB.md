@@ -104,3 +104,12 @@ match /public_links/{d} {
 - **Importante:** WhatsApp no permite mandar mensajes solos desde una página (eso requiere la API de pago de WhatsApp Business). Por eso es **un toque por cliente**: el mensaje sale ya escrito y con su número.
 - **Cumpleaños:** la alerta «🎂 Hoy cumple Ana (35 años)» muestra la edad si cargó el año, y el botón «💬 Mensaje» usa la plantilla «Cumpleaños».
 - Si ya habías publicado las reglas de la v32, la colección `birthdays` quedó sin uso: ahora todo va en `contacts`. Publicá `firestore.rules` de nuevo.
+
+### Ajuste de la v32: los datos son obligatorios al volver a entrar
+- **Pantalla «Completá tus datos»:** apenas un cliente entra (nuevo o que ya tenía cuenta), si le falta el **WhatsApp** o la **fecha de nacimiento (día, mes y año)**, ve una pantalla que **no se puede cerrar** (ni con Esc ni con «Atrás») hasta completarlos. No hay botón para saltearla.
+- **Se guarda solo:** al tocar «Guardar» los datos van directo a la base (`contacts`) y vos los ves en **Usuarios** (📞 y 🎂) sin hacer nada. El teléfono se normaliza (`3865740218` o `0 3865 15 740218` → `5493865740218`).
+- **Una sola vez:** después de guardar, la página lo recuerda y no se lo vuelve a pedir. En otro dispositivo consulta la base y, si ya están, tampoco lo pide. Si falta solo uno de los datos, pide solo ese y deja puesto lo que ya cargó.
+- **Orden:** primero esta pantalla; después aparecen la bienvenida, el aviso de vencimiento y el saludo de cumpleaños.
+- **A quién no se le pide:** al administrador y a los invitados de «Juntada».
+- **Si no se puede guardar** (sin conexión o sin las reglas de Firestore publicadas) la página no deja a nadie bloqueado: aparece «Seguir sin guardar» y se lo vuelve a pedir en la próxima entrada.
+- La bienvenida ya no pide los datos (su último paso ahora es la ayuda). Editarlos después: «Mi perfil → 📇 Mis datos».

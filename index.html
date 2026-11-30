@@ -500,9 +500,9 @@ html.lite .hmtl,html.lite .hmcat,html.lite .hmcw{transition:none}
 @media(prefers-reduced-motion:reduce){.hmbg,.hms.on,.hmlb i{animation:none!important}}
 </style><style id="px32">
 /* ====== v32: miniaturas · repetición · calendario · país · reseñas · ayuda · bienvenida · cumpleaños · dispositivos ====== */
-#cal,#hp,#wl,#bd,#dv{position:fixed;inset:0;z-index:64;display:flex;padding:1rem;overflow:auto;background:radial-gradient(circle at 50% 30%,#2a1478f2,#050310f7 75%)}
+#cal,#hp,#wl,#bd,#dv,#ct{position:fixed;inset:0;z-index:64;display:flex;padding:1rem;overflow:auto;background:radial-gradient(circle at 50% 30%,#2a1478f2,#050310f7 75%)}
 #bd{z-index:65}#wl{z-index:65}
-#cal.hide,#hp.hide,#wl.hide,#bd.hide,#dv.hide{display:none}
+#cal.hide,#hp.hide,#wl.hide,#bd.hide,#dv.hide,#ct.hide{display:none}#ct{z-index:70}
 #cal .mdw,#hp .mdw,#dv .mdw{max-height:100%;overflow:auto;scrollbar-width:thin}
 .calw,.hpw{width:min(100%,44rem)}
 
@@ -569,6 +569,13 @@ html.lite .hmtl,html.lite .hmcat,html.lite .hmcw{transition:none}
 
 @media(prefers-reduced-motion:reduce){#bdc i{animation:none}}
 .lite #bdc{display:none}
+
+.ctb{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;align-items:center}
+.ctb input{flex:1 1 100%;min-width:0;padding:.6rem .8rem;border-radius:.8rem;border:1px solid #4a3a9a;background:#0b1020;color:#fff;font-size:1.05rem}
+.ctb select{padding:.55rem .6rem;border-radius:.7rem;border:1px solid #4a3a9a;background:#0b1020;color:#fff}
+.ctb .tab{margin-top:.6rem}.ctb .tab:first-of-type{}
+.ctb .bdl{flex-basis:100%;text-align:left;color:var(--mu);margin-top:.3rem}
+.ctb .bdm{flex-basis:100%;color:#FFC857;text-align:center;margin-top:.3rem}
 </style><style id="px31">
 /* ====== v31: perfiles · buscador · pedidos · calidad · intro · transmitir · vencimiento · cuenta ====== */
 #pg,#pd,#ac,#rq,#ex,#gs{position:fixed;inset:0;z-index:62;display:flex;padding:1rem;overflow:auto;background:radial-gradient(circle at 50% 30%,#2a1478f2,#050310f7 75%)}
@@ -928,6 +935,10 @@ var api=window.PXINTRO={scrolled:false,left:function(){return(ended||skipped)?0:
 <div id="dv" class="hide" role="dialog" aria-modal="true" aria-label="Mis dispositivos"><div class="mdw">
  <div class="mdh"><h2>📱 Mis dispositivos</h2><button class="kc fx" id="dvx" title="Cerrar">✕</button></div>
  <p id="dvi"></p><div id="dvl"></div>
+</div></div>
+<div id="ct" class="hide" role="dialog" aria-modal="true" aria-label="Completá tus datos"><div class="wlw">
+ <div style="font-size:3.4rem;line-height:1.1">📇</div><h2 style="margin:.5rem 0 .3rem">Completá tus datos</h2><p id="ctd" style="color:#d7dcf0;line-height:1.5;margin:0 0 1rem"></p>
+ <div id="ctb" class="ctb"></div>
 </div></div>
 
 <style id="px7">
@@ -3043,17 +3054,18 @@ pxLangLabel();pxLoadPlans();
 ["Tu WhatsApp y tu cumpleaños","Your WhatsApp and birthday","Seu WhatsApp e seu aniversário"],["Opcional: tu WhatsApp para avisarte antes de que venza tu plan, y tu fecha de nacimiento para saludarte. Si algo no anda, en «Ayuda» del menú tenés las preguntas frecuentes.","Optional: your WhatsApp so we can warn you before your plan expires, and your birth date so we can greet you. If something's wrong, “Help” in the menu has the FAQ.","Opcional: seu WhatsApp para avisar antes de o plano vencer e sua data de nascimento para cumprimentar. Se algo não funcionar, em “Ajuda” no menu há as perguntas frequentes."],["WhatsApp (ej: 3865740218)","WhatsApp (e.g. 3865740218)","WhatsApp (ex.: 3865740218)"],["WhatsApp","WhatsApp","WhatsApp"],["Fecha de nacimiento","Date of birth","Data de nascimento"],["Año (opcional)","Year (optional)","Ano (opcional)"],["Completá al menos un dato.","Fill in at least one field.","Preencha pelo menos um dado."],["Revisá el número: poné el código de área sin 0 ni 15. Ej: 3865740218","Check the number: area code without 0 or 15. E.g. 3865740218","Confira o número: código de área sem 0 nem 15. Ex.: 3865740218"],
 ["Se cerró tu sesión desde otro dispositivo.","You were signed out from another device.","Sua sessão foi encerrada em outro dispositivo."],["ahora","now","agora"],["hace {n} min","{n} min ago","há {n} min"],["hace {n} h","{n} h ago","há {n} h"],["hace {n} día","{n} day ago","há {n} dia"],["hace {n} días","{n} days ago","há {n} dias"],
 ["Sesiones abiertas: {n} · Tu plan permite {m} dispositivo(s) al mismo tiempo.","Open sessions: {n} · Your plan allows {m} device(s) at the same time.","Sessões abertas: {n} · Seu plano permite {m} dispositivo(s) ao mesmo tempo."],["Sesiones abiertas: {n}","Open sessions: {n}","Sessões abertas: {n}"],["No hay dispositivos registrados todavía.","No devices registered yet.","Nenhum dispositivo registrado ainda."],
-["Este dispositivo","This device","Este dispositivo"],["Repetir los últimos 30 segundos","Replay the last 30 seconds","Repetir os últimos 30 segundos"],["⏩ Al vivo","⏩ Go live","⏩ Ao vivo"],["Cerrando sesión…","Signing out…","Encerrando sessão…"],["Último uso: {t}","Last used: {t}","Último uso: {t}"],["Cerrar sesión ahí","Sign out there","Sair de lá"]
+["Este dispositivo","This device","Este dispositivo"],["Repetir los últimos 30 segundos","Replay the last 30 seconds","Repetir os últimos 30 segundos"],["⏩ Al vivo","⏩ Go live","⏩ Ao vivo"],["Cerrando sesión…","Signing out…","Encerrando sessão…"],["Último uso: {t}","Last used: {t}","Último uso: {t}"],["Cerrar sesión ahí","Sign out there","Sair de lá"],
+["Completá tus datos","Complete your details","Complete seus dados"],["Para avisarte antes de que venza tu plan y saludarte en tu cumpleaños, necesitamos tu WhatsApp y tu fecha de nacimiento. Es un solo paso.","To warn you before your plan expires and greet you on your birthday, we need your WhatsApp and date of birth. It's a single step.","Para avisar antes de o plano vencer e te cumprimentar no aniversário, precisamos do seu WhatsApp e data de nascimento. É um passo só."],["Nos falta un dato para completar tu perfil.","We're missing one detail to complete your profile.","Falta um dado para completar seu perfil."],["Poné tu WhatsApp para continuar.","Enter your WhatsApp to continue.","Digite seu WhatsApp para continuar."],["Elegí día, mes y año de nacimiento.","Pick day, month and year of birth.","Escolha dia, mês e ano de nascimento."],["Seguir sin guardar","Continue without saving","Continuar sem salvar"],["❓","❓","❓"],["¿Necesitás ayuda?","Need help?","Precisa de ajuda?"],["En «Ayuda» del menú tenés las preguntas frecuentes y el WhatsApp para escribirnos. ¡Que lo disfrutes!","“Help” in the menu has the FAQ and WhatsApp to message us. Enjoy!","Em “Ajuda” no menu há as perguntas frequentes e o WhatsApp para falar conosco. Aproveite!"]
 ].forEach(r=>{PXM.en.set(r[0],r[1]);PXM.pt.set(r[0],r[2])});
 
 /* ====== v32 · utilidades ====== */
-OVS.push("#cal","#hp","#wl","#bd","#dv");
+OVS.unshift("#ct");OVS.push("#cal","#hp","#wl","#bd","#dv");
 ["#hp"].forEach(s=>modalKeys($(s)));
 const pxLiveNow=()=>PL.classList.contains("live");
 const pxLocale=()=>PXLANG==="en"?"en-US":PXLANG==="pt"?"pt-BR":"es-AR";
 const pxSameDay=(a,b)=>{const x=new Date(a),y=new Date(b);return x.getFullYear()===y.getFullYear()&&x.getMonth()===y.getMonth()&&x.getDate()===y.getDate()};
 const pxHM=t=>new Date(t).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false});
-function pxAnyOverlay(){return PL.style.display==="block"||["#ex","#wl","#bd","#pg","#pd","#gs","#ac","#rq","#cal","#hp","#dv"].some(pxOn)}
+function pxAnyOverlay(){return PL.style.display==="block"||["#ct","#ex","#wl","#bd","#pg","#pd","#gs","#ac","#rq","#cal","#hp","#dv"].some(pxOn)}
 function pxWhenFree(fn,tries){   // muestra un cartel solo cuando no hay otro abierto ni se está mirando algo
   let n=tries??30;const t=()=>{if(!auth.currentUser)return;if(pxAnyOverlay()){if(n-->0)setTimeout(t,3500);return}fn()};setTimeout(t,2500)}
 const pxCopy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch{try{const a=document.createElement("textarea");a.value=s;a.style.position="fixed";a.style.opacity="0";document.body.append(a);a.select();const r=document.execCommand("copy");a.remove();return r}catch{return false}}};
@@ -3315,7 +3327,8 @@ $("#hpg").onclick=()=>{pxHelpClose();pxWelcomeOpen(true)};
 let pxBdVal=null;
 const pxWaPhone=p=>{let d=String(p||"").replace(/\D/g,"");if(!d)return"";if(d.startsWith("549"))return d;if(d.startsWith("54")&&d.length===12)return"549"+d.slice(2);if(d[0]==="0"){d=d.slice(1);if(d.length===12){for(const a of[2,3,4])if(d.substr(a,2)==="15"){d=d.slice(0,a)+d.slice(a+2);break}}}return d.length===10?"549"+d:d};   // 0 + área + 15 + número → 549 + área + número
 async function pxBdLoad(u){try{const s=await getDoc(doc(db,"contacts",u.uid));pxBdVal=s.exists()?s.data():null}catch{pxBdVal=null}return pxBdVal}
-function pxBdWidget(box,onSaved){
+function pxBdWidget(box,onSaved,opt){
+  const REQ=!!(opt&&opt.required);
   const m=pxBdVal||{};box.innerHTML="";
   const lab=t=>{const l=document.createElement("small");l.className="bdl";l.textContent=tx(t);return l};
   const ph=document.createElement("input");ph.type="tel";ph.inputMode="tel";ph.maxLength=20;ph.placeholder=tx("WhatsApp (ej: 3865740218)");ph.autocomplete="tel";ph.value=m.phone?String(m.phone).replace(/^549/,""):"";ph.setAttribute("aria-label","WhatsApp");
@@ -3328,6 +3341,8 @@ function pxBdWidget(box,onSaved){
   b.onclick=async()=>{
     const u=auth.currentUser,d=+sd.value,mm=+sm.value,y=+sy.value,raw=ph.value.trim(),phn=pxWaPhone(raw);
     if(raw&&!/^\d{10,15}$/.test(phn)){msg.textContent=tx("Revisá el número: poné el código de área sin 0 ni 15. Ej: 3865740218");return}
+    if(REQ&&!phn){msg.textContent=tx("Poné tu WhatsApp para continuar.");return}
+    if(REQ&&(!d||!mm||!y)){msg.textContent=tx("Elegí día, mes y año de nacimiento.");return}
     if((d&&!mm)||(!d&&mm)){msg.textContent=tx("Elegí día y mes.");return}
     if(d&&d>new Date(2000,mm,0).getDate()){msg.textContent=tx("Ese día no existe en ese mes.");return}
     if(!raw&&!d){msg.textContent=tx("Completá al menos un dato.");return}
@@ -3335,8 +3350,19 @@ function pxBdWidget(box,onSaved){
     if(phn)o.phone=phn;if(d){o.d=d;o.m=mm;if(y)o.y=y}
     if(pxBdVal&&pxBdVal.noticed)o.noticed=pxBdVal.noticed,o.noticedAt=pxBdVal.noticedAt||0;   // lo que ya marcó el admin se conserva
     try{await setDoc(doc(db,"contacts",u.uid),o);pxBdVal=o;msg.textContent=tx("✅ Guardado. Te avisamos antes de que venza tu plan y te saludamos en tu cumpleaños.");onSaved&&onSaved()}
-    catch{msg.textContent=tx("No se pudo guardar.")}};
+    catch{msg.textContent=tx("No se pudo guardar.");if(opt&&opt.onFail)opt.onFail(msg)}};
   box.append(lab("WhatsApp"),ph,lab("Fecha de nacimiento"),sd,sm,sy,b,msg)}
+/* ---- pantalla obligatoria: al entrar se piden WhatsApp y fecha de nacimiento (una sola vez; se guardan solos) ---- */
+async function pxContactGate(u){
+  if(GUEST||isAdm||u.isAnonymous||LS("pixeltv_ct_"+u.uid)==="1")return;
+  let c;try{const s=await getDoc(doc(db,"contacts",u.uid));c=s.exists()?s.data():{}}catch{return}   // sin conexión o sin reglas: no se bloquea a nadie
+  if(c.phone&&c.d&&c.m&&c.y){LS("pixeltv_ct_"+u.uid,"1");return}
+  pxBdVal=Object.keys(c).length?c:null;
+  await new Promise(res=>{
+    const box=$("#ctb");pxBdWidget(box,()=>{LS("pixeltv_ct_"+u.uid,"1");setTimeout(()=>{pxHide($("#ct"));res()},900)},{required:true,onFail:m=>{
+      if(!$("#ctk")){const k=document.createElement("button");k.type="button";k.className="tab fx";k.id="ctk";k.textContent=tx("Seguir sin guardar");k.onclick=()=>{pxHide($("#ct"));res()};m.after(k)}}});
+    $("#ctd").textContent=tx(c.phone||c.d?"Nos falta un dato para completar tu perfil.":"Para avisarte antes de que venza tu plan y saludarte en tu cumpleaños, necesitamos tu WhatsApp y tu fecha de nacimiento. Es un solo paso.");
+    pxRemember();pxShow($("#ct"));box.querySelector("input")?.focus({preventScroll:true})})}
 async function pxBdCheck(u){
   const v=await pxBdLoad(u);if(!v)return;const t=new Date();if(v.d!==t.getDate()||v.m!==t.getMonth()+1)return;
   const k="pixeltv_bd_"+u.uid+"_"+t.getFullYear();if(LS(k))return;
@@ -3357,12 +3383,12 @@ const PXWL=[
  ["🔎","Buscá lo que quieras","Tocá la lupa (o la tecla /) y escribí un canal, película, serie o categoría. Si no está, pedila con el botón «Pedirlo»."],
  ["❤️","Guardá lo que te gusta","Marcá favoritos con el corazón. Y cada persona de la casa puede tener su propio perfil con sus favoritos y su «Seguir viendo»."],
  ["📺","Miralo en la tele","Con el botón 📺 del reproductor transmitís a tu tele (Chromecast o AirPlay). También hay app para Android TV en el botón de descarga."],
- ["📇","Tu WhatsApp y tu cumpleaños","Opcional: tu WhatsApp para avisarte antes de que venza tu plan, y tu fecha de nacimiento para saludarte. Si algo no anda, en «Ayuda» del menú tenés las preguntas frecuentes."]];
+ ["❓","¿Necesitás ayuda?","En «Ayuda» del menú tenés las preguntas frecuentes y el WhatsApp para escribirnos. ¡Que lo disfrutes!"]];
 let pxWlK=0;
 function pxWelcomeRender(){
   const [em,ti,tx_]=PXWL[pxWlK];$("#wle").textContent=em;$("#wlt").textContent=tx(ti);$("#wld").textContent=tx(tx_);
   $("#wlp").innerHTML=PXWL.map((_,k)=>`<i class="${k===pxWlK?"on":""}"></i>`).join("");
-  $("#wlb").classList.toggle("hide",pxWlK!==PXWL.length-1);if(pxWlK===PXWL.length-1&&!$("#wlb").firstChild){pxBdLoad(auth.currentUser).then(()=>pxBdWidget($("#wlb")))}
+  $("#wlb").classList.add("hide");
   $("#wlk").classList.toggle("hide",pxWlK===0);$("#wln").textContent=tx(pxWlK===PXWL.length-1?"¡Empezar!":"Siguiente");$("#wls").classList.toggle("hide",pxWlK===PXWL.length-1)}
 function pxWelcomeOpen(force){
   if(!auth.currentUser||GUEST)return;pxWlK=0;$("#wlb").innerHTML="";pxRemember();pxWelcomeRender();pxShow($("#wl"));$("#wln").focus({preventScroll:true})}
@@ -3407,13 +3433,14 @@ $("#dvx").onclick=pxDevClose;{const b=$("#pfdv");if(b)b.onclick=()=>{pxHide($("#
 addEventListener("keydown",e=>{
   const back=e.key==="Escape"||e.key==="XF86Back"||e.key==="BrowserBack"||e.keyCode===10009||e.keyCode===461||(e.key==="Backspace"&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||""));
   if(!back)return;
+  if(pxOn("#ct")){e.preventDefault();e.stopImmediatePropagation();return}
   for(const [s,f] of [["#bd",pxBdClose],["#wl",pxWelcomeClose],["#dv",pxDevClose],["#hp",pxHelpClose],["#cal",pxCalClose]])if(pxOn(s)){e.preventDefault();e.stopImmediatePropagation();f();return}},true);
 function pxV32Start(u){
   pxDSApply();pxCalLoad();pxDevRegister(u);pxFaqLoad();
-  if(!u.isAnonymous&&!GUEST){pxBdCheck(u);setTimeout(()=>pxWelcomeCheck(u),5000);pxShow($("#bcal"))}}
+  if(!u.isAnonymous&&!GUEST){pxContactGate(u).catch(()=>{}).then(()=>pxBdCheck(u));setTimeout(()=>pxWelcomeCheck(u),5000);pxShow($("#bcal"))}}
 function pxV32Logout(){
   try{if(pxDevUnsub){pxDevUnsub();pxDevUnsub=null}}catch{}clearInterval(pxDevBeat);PXCAL=[];pxCalAt=0;pxBdVal=null;
-  ["#cal","#hp","#wl","#bd","#dv","#bcal","#cfb"].forEach(s=>pxHide($(s)))}
+  ["#cal","#hp","#wl","#bd","#dv","#ct","#bcal","#cfb"].forEach(s=>pxHide($(s)))}
 
 onAuthStateChanged(auth,u=>{authChange(u);if(u)loadDl()});
 /* si nunca hubo sesión en este dispositivo, mostrar el login al instante (sin esperar a Firebase) */
