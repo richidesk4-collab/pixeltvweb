@@ -1048,6 +1048,11 @@ $("#bdl").innerHTML=$("#bdl2").innerHTML=svg("dl")+"<span>Descargar</span>";
 
 const px=u=>(PROXY&&location.protocol==="https:"&&/^http:/i.test(u))?PROXY+encodeURIComponent(u):u;
 const pxf=u=>(PROXY&&location.protocol==="https:")?PROXY+encodeURIComponent(u):u;   // fuerza el proxy (https sin CORS)
+// Portadas/pósters/logos: la página es https y muchos servidores IPTV dan las imágenes por http:// (el navegador las bloquea). Si es http van por el proxy;
+// si una imagen falla (bloqueo por hotlink, etc.) se reintenta una vez por el proxy antes de rendirse.
+const pim=u=>{if(!u)return u;u=String(u).trim();if(u.startsWith("//"))u="https:"+u;return px(u)};
+function pimFb(el){const o=el.dataset.o;if(!o||!PROXY||location.protocol!=="https:"||el.dataset.pf||el.getAttribute("src")===pxf(o)){el.remove();return false}el.dataset.pf="1";el.src=pxf(o);return true}
+window.pimFb=pimFb;
 const base=c=>{let b=(c.baseUrl||"").trim();if(!/^https?:\/\//i.test(b))b="http://"+b;return b.replace(/\/+$/,"")};
 
 /* ---- cuenta y catálogo ---- */
@@ -1162,13 +1167,13 @@ const PAGE=window.__LITE?60:200;
 function mkCard(i,d){
   const c=document.createElement("div");c.className="card fx"+(i.poster?" p":"");c.tabIndex=0;c.style.setProperty("--d",Math.min(d||0,14)*45+"ms");
   const lg=document.createElement("div");lg.className="lg";const fb=()=>{lg.innerHTML=`<span class="ini">${esc(ini(i.name))}</span>`};
-  if(i.logo){const im=new Image();im.loading="lazy";im.decoding="async";im.referrerPolicy="no-referrer";im.alt="";im.onerror=()=>{im.remove();fb()};im.src=i.logo;lg.append(im)}else fb();
+  if(i.logo){const im=new Image();im.loading="lazy";im.decoding="async";im.referrerPolicy="no-referrer";im.alt="";im.dataset.o=i.logo;im.onerror=()=>{if(!pimFb(im))fb()};im.src=pim(i.logo);lg.append(im)}else fb();
   const nm=document.createElement("div");nm.className="nm";nm.textContent=i.name;c.append(lg,nm);
   c.onclick=()=>openItem(i);c.onkeydown=e=>{if(e.key==="Enter"||e.keyCode===13)openItem(i)};return c;
 }
 function mkBanner(cat){
   const b=document.createElement("div");b.className="banner fx";b.tabIndex=0;const u=CIMG[TYPE[mode]+":"+cat.id];
-  if(u)b.style.backgroundImage=`url("${u.replace(/"/g,"")}")`;else{b.innerHTML=svg(iconFor(cat.name))+`<h1>${esc(cat.name)}</h1>`;fx3d(b.querySelector("h1"),cat.name,1)}
+  if(u)b.style.backgroundImage=`url("${pim(u).replace(/"/g,"")}")`;else{b.innerHTML=svg(iconFor(cat.name))+`<h1>${esc(cat.name)}</h1>`;fx3d(b.querySelector("h1"),cat.name,1)}
   const go=()=>{if(!full){full=true;render()}};b.onclick=go;b.onkeydown=e=>{if(e.key==="Enter"||e.keyCode===13)go()};return b;
 }
 function mkSection(sec,limit){
@@ -1214,7 +1219,7 @@ const INF=new Map();
 const ring=r=>`<div class="rg" style="--p:${r*10}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="v" cx="18" cy="18" r="15.5" pathLength="100"/></svg><b>${r.toFixed(1)}</b></div>`;
 function heroHTML(o){
   const cast=String(o.cast||"").split(/\s*,\s*/).filter(Boolean).slice(0,8),rt=Math.min(10,parseFloat(o.rating)||0);
-  return `<div class="pw"><div class="pst3 in">${o.poster?`<img class="pimg" src="${esc(o.poster)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">`:'<div class="pimg"></div>'}<i class="gl"></i></div></div>
+  return `<div class="pw"><div class="pst3 in">${o.poster?`<img class="pimg" src="${esc(pim(o.poster))}" data-o="${esc(o.poster)}" referrerpolicy="no-referrer" alt="" onerror="pimFb(this)">`:'<div class="pimg"></div>'}<i class="gl"></i></div></div>
   <div class="inf"><h1 class="in" style="--i:1">${esc(o.title)}</h1><div class="chips in" style="--i:2">${rt?ring(rt):""}${o.chips.filter(Boolean).map((c,n)=>`<span style="--k:${n}">${esc(c)}</span>`).join("")}</div>
   <p class="plot in" style="--i:3">${esc(o.plot||"Sin sinopsis disponible.")}</p>${cast.length?`<div class="cast in" style="--i:4"><b>Reparto</b>${cast.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}
   ${o.director?`<div class="meta in" style="--i:5"><b>Director:</b> ${esc(o.director)}</div>`:""}<div class="acts in" style="--i:6">${o.acts}</div></div>`}
@@ -1252,7 +1257,7 @@ function customEps(s){
   if(!Object.keys(m).length&&s.ds)m[1]=[{id:s.id,title:"Episodio 1",episode_num:1,url:s.ds}];return m;
 }
 let sdCur=null;
-const cssUrl=u=>`url("${String(u||"").replace(/["()\\\s]/g,c=>encodeURIComponent(c))}")`;
+const cssUrl=u=>`url("${String(pim(u)||"").replace(/["()\\\s]/g,c=>encodeURIComponent(c))}")`;
 async function openSeries(s){
   $("#sdv").innerHTML="";cur=sdCur=s;const sd=$("#sd");sd.classList.remove("hide");sd.scrollTop=0;sync();updFav(s);
   $("#sdbg").style.backgroundImage=s.logo?cssUrl(s.logo):"none";
@@ -1276,7 +1281,7 @@ async function openSeries(s){
     const showS=()=>{
       $("#sst").innerHTML="";ks.forEach(k=>{const b=document.createElement("button");b.className="tab fx"+(k===sk?" on":"");b.textContent="Temporada "+k+" · "+eps[k].length;b.onclick=()=>{sk=k;showS();$("#sst .on")?.focus({preventScroll:true})};$("#sst").append(b)});
       $("#sdl").innerHTML="";(eps[sk]||[]).forEach(e=>{const ei=e.info||{},o=mk(sk,e),h=hist.find(x=>x.streamUrl===o.url),pg=h&&h.durationMs?Math.min(100,h.positionMs/h.durationMs*100):0,b=document.createElement("button");b.className="ep fx";
-        b.innerHTML=`<div class="th">${ei.movie_image?`<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(ei.movie_image)}" onerror="this.remove()">`:""}<span class="no">E${e.episode_num||""}</span>${pg?`<i class="pg" style="width:${pg}%"></i>`:""}</div><div class="tx"><b>${esc(e.title||"Episodio "+(e.episode_num||""))}</b><small>${[ei.duration,ei.rating&&"★ "+ei.rating,pg>90?"Visto":pg?"Continuar":""].filter(Boolean).map(esc).join(" · ")}</small>${ei.plot?`<p>${esc(ei.plot)}</p>`:""}</div><span class="go">${svg("play")}</span>`;
+        b.innerHTML=`<div class="th">${ei.movie_image?`<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(pim(ei.movie_image))}" data-o="${esc(ei.movie_image)}" onerror="pimFb(this)">`:""}<span class="no">E${e.episode_num||""}</span>${pg?`<i class="pg" style="width:${pg}%"></i>`:""}</div><div class="tx"><b>${esc(e.title||"Episodio "+(e.episode_num||""))}</b><small>${[ei.duration,ei.rating&&"★ "+ei.rating,pg>90?"Visto":pg?"Continuar":""].filter(Boolean).map(esc).join(" · ")}</small>${ei.plot?`<p>${esc(ei.plot)}</p>`:""}</div><span class="go">${svg("play")}</span>`;
         b.onclick=()=>{if(h&&pg<90)o.resume=h.positionMs;play(o)};$("#sdl").append(b)})};
     showS();$("#sdp").focus({preventScroll:true});
   }catch(err){$("#sdi").innerHTML=`<div class="inf"><h1>${esc(s.name)}</h1></div>`;$("#sdl").innerHTML=`<p class="empty">No se pudo cargar la serie: ${esc(err.message)}</p>`}
@@ -2058,7 +2063,7 @@ function hmHero(){
     const rt=i.rt>0?Math.min(10,i.rt):0,tipo=i.kind==="SERIES"?"Serie":"Película";
     sl.innerHTML=`<div class="hmbg" style="background-image:${cssUrl(i.logo)}"></div><i class="hmsh"></i>
       <div class="hmin"><span class="hmbd">★ DESTACADO DE HOY</span><h1></h1><div class="hmch"><span>${tipo}</span>${i.cat?'<span class="hmc"></span>':""}${rt?`<span class="r">★ ${rt.toFixed(1)}</span>`:""}</div><p class="hmpl"></p><div class="hmac"></div></div>
-      <div class="hmpo"><div class="hm3"><img src="${esc(i.logo)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()"></div></div>`;
+      <div class="hmpo"><div class="hm3"><img src="${esc(pim(i.logo))}" data-o="${esc(i.logo)}" referrerpolicy="no-referrer" alt="" onerror="pimFb(this)"></div></div>`;
     sl.querySelector("h1").textContent=i.name;if(i.cat)sl.querySelector(".hmc").textContent=i.cat;
     const ac=sl.querySelector(".hmac"),pb=document.createElement("button");pb.type="button";pb.className="btn big fx";pb.textContent="▶ Ver ahora";pb.onclick=()=>openItem(i);
     const fb=document.createElement("button");fb.type="button";fb.className="tab fx";const fl=()=>{fb.textContent=fav.has(favKey(i))?"♥ En mis favoritos":"♡ Mi lista"};fl();
@@ -2113,7 +2118,7 @@ function hmTiles(st){
 function hmCW(h,i){
   const c=document.createElement("div");c.className="hmcw fx";c.tabIndex=0;
   const pc=h.durationMs?Math.min(100,Math.round(h.positionMs/h.durationMs*100)):0,left=h.durationMs?Math.max(1,Math.round((h.durationMs-h.positionMs)/6e4)):0;
-  c.innerHTML=`<div class="hmth">${h.iconUrl?`<img src="${esc(h.iconUrl)}" referrerpolicy="no-referrer" loading="lazy" alt="" onerror="this.remove()">`:""}<em>▶</em></div><div class="hmtx"><b></b><small></small><div class="hmpg"><i style="width:${pc}%"></i></div><small>${left?(left>=60?Math.floor(left/60)+" h "+(left%60)+" min":left+" min")+" restantes":"Continuar"}</small></div>`;
+  c.innerHTML=`<div class="hmth">${h.iconUrl?`<img src="${esc(pim(h.iconUrl))}" data-o="${esc(h.iconUrl)}" referrerpolicy="no-referrer" loading="lazy" alt="" onerror="pimFb(this)">`:""}<em>▶</em></div><div class="hmtx"><b></b><small></small><div class="hmpg"><i style="width:${pc}%"></i></div><small>${left?(left>=60?Math.floor(left/60)+" h "+(left%60)+" min":left+" min")+" restantes":"Continuar"}</small></div>`;
   c.querySelector("b").textContent=h.title||"";c.querySelector("small").textContent=h.subtitle||(h.contentType==="SERIES"?"Serie":"Película");
   c.onclick=()=>openItem(i);c.onkeydown=e=>{if(e.key==="Enter"||e.keyCode===13)openItem(i)};return c}
 function hmContinue(){
@@ -2243,8 +2248,8 @@ function egMore(tok){
   const box=$("#egr"),m=$("#egmore");if(m)m.remove();
   const part=egList.slice(egShown,egShown+40),rows=[];
   part.forEach(i=>{const row=document.createElement("div");row.className="egrow";
-    const b=document.createElement("button");b.className="egch fx";b.innerHTML=(i.logo?'<img alt="" referrerpolicy="no-referrer" src="'+esc(i.logo)+'">':"")+"<span>"+esc(i.name)+"</span>";
-    const im=b.querySelector("img");if(im)im.onerror=()=>im.remove();b.onclick=()=>{egClose();play(i)};
+    const b=document.createElement("button");b.className="egch fx";b.innerHTML=(i.logo?'<img alt="" referrerpolicy="no-referrer" data-o="'+esc(i.logo)+'" src="'+esc(pim(i.logo))+'">':"")+"<span>"+esc(i.name)+"</span>";
+    const im=b.querySelector("img");if(im)im.onerror=()=>pimFb(im);b.onclick=()=>{egClose();play(i)};
     const tk=document.createElement("div");tk.className="egtk";tk.style.width=EGSPAN*EGPX+"px";tk.innerHTML='<span class="egno">Cargando guía…</span>';
     row.append(b,tk);box.append(row);const r={i,tk,L:null,done:false,b};egRows.push(r);rows.push(r)});
   egShown+=part.length;
@@ -2830,8 +2835,8 @@ function gsFind(q){
 const GS_GROUPS=[["live","Canales"],["movies","Películas"],["series","Series"]];
 function gsRow(i,q){
   const b=document.createElement("button");b.type="button";b.className="gsr fx";
-  b.innerHTML=`<span class="gsi">${i.logo?`<img src="${esc(i.logo)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">`:""}<em>${esc(ini(i.name))}</em></span><span class="gst"><b>${esc(i.name)}</b><small>${esc(i.cat||"")}</small></span>`;
-  const im=b.querySelector("img");if(im)im.onerror=()=>im.remove();
+  b.innerHTML=`<span class="gsi">${i.logo?`<img src="${esc(pim(i.logo))}" data-o="${esc(i.logo)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">`:""}<em>${esc(ini(i.name))}</em></span><span class="gst"><b>${esc(i.name)}</b><small>${esc(i.cat||"")}</small></span>`;
+  const im=b.querySelector("img");if(im)im.onerror=()=>pimFb(im);
   b.onclick=()=>{gsSaveRec(q);pxGsClose(true);openItem(i)};return b}
 function gsRender(){
   const q=$("#gsq").value.trim(),body=$("#gsb"),tabs=$("#gst");body.innerHTML="";
