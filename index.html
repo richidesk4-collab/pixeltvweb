@@ -1077,7 +1077,13 @@ function parseM3U(t,T,pre="",lx=0){
 }
 async function xt(c,action,extra=""){
   const u=`${base(c)}/player_api.php?username=${encodeURIComponent(c.username)}&password=${encodeURIComponent(c.password)}&action=${action}${extra}`;
-  const r=await fetch(px(u));if(!r.ok)throw new Error("Servidor IPTV no responde ("+r.status+")");const j=await r.json();return /^get_(live|vod|series)(_categories|_streams)?$/.test(action)&&!Array.isArray(j)?[]:j;
+  let j,er;for(let t=0;t<2;t++){   // un reintento: en el celular un corte momentáneo ya no tira abajo todo el catálogo
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),90000);
+    try{const r=await fetch(px(u),{signal:ac.signal});if(!r.ok)throw new Error("Servidor IPTV no responde ("+r.status+")");j=await r.json();er=null;break}
+    catch(e){er=ac.signal.aborted?new Error("el servidor tardó más de 90 s en responder"):e;if(t<1)await new Promise(r=>setTimeout(r,1200))}
+    finally{clearTimeout(tm)}
+  }
+  if(er)throw er;return /^get_(live|vod|series)(_categories|_streams)?$/.test(action)&&!Array.isArray(j)?[]:j;
 }
 const M3U_DEFAULT="https://gist.githubusercontent.com/richidesk4-collab/c965c29ec59c7b49ab6707e7aca58ca7/raw/8d28876771adaeb44e38deb6c9920c965ebee17d/lista_limpia.m3u";
 let LISTS={};const lcOf=i=>LISTS[(i&&i.lc)||""]||cfg;   // configuración de la lista a la que pertenece cada canal/serie
@@ -1093,8 +1099,11 @@ async function buildList(C,pre,lx,skipLive){
       T.movies=(vs||[]).map(x=>tag({name:x.name,logo:x.stream_icon,cat:vcm[x.category_id]||"Otros",url:cr.replace("%T","movie")+x.stream_id+"."+(x.container_extension||"mp4"),poster:1,rt:parseFloat(x.rating)||0,ad:+x.added||0,id:pre+x.stream_id,rid:String(x.stream_id),cid:pre+(vcm[x.category_id]?x.category_id:"__otros"),o:(vo[x.category_id]??999)+off}));};
     const doSer=async()=>{if(C.loadSeries===false)return;const [sc,ss]=await Promise.all([xt(C,"get_series_categories").catch(()=>[]),xt(C,"get_series").catch(()=>[])]),scm=cm(sc),so=ord(sc);
       T.series=(ss||[]).map(x=>tag({name:x.name,logo:x.cover,cat:scm[x.category_id]||"Otros",id:pre+x.series_id,rid:String(x.series_id),cid:pre+(scm[x.category_id]?x.category_id:"__otros"),poster:1,rt:parseFloat(x.rating)||0,ad:+x.last_modified||+x.added||0,o:(so[x.category_id]??999)+off}));};
-    if(window.__LITE){await doLive();await doVod();await doSer()}   // una por vez: baja el pico de memoria (iPhone)
-    else await Promise.all([doLive(),doVod(),doSer()]);
+    const errs=[],sf=(n,f)=>f().catch(e=>{errs.push(n+": "+((e&&e.message)||e))});   // si una sección falla, las otras igual se muestran
+    if(window.__LITE){await sf("Canales",doLive);await sf("Películas",doVod);await sf("Series",doSer)}   // una por vez: baja el pico de memoria (iPhone)
+    else await Promise.all([sf("Canales",doLive),sf("Películas",doVod),sf("Series",doSer)]);
+    if(errs.length&&!T.live.length&&!T.movies.length&&!T.series.length)throw new Error(errs.join(" · "));
+    T.errs=errs;
   }else{
     const u=C.m3uUrl||(lx?"":M3U_DEFAULT);if(!u)throw new Error("la lista no tiene dirección");
     const r=await fetch(px(u));if(!r.ok)throw new Error("la lista no responde ("+r.status+")");
@@ -1108,6 +1117,7 @@ async function loadCatalog(ov,guest){
   const EX=(Array.isArray(C.extraLists)?C.extraLists:[]).filter(l=>l&&l.id&&l.enabled!==false&&(l.m3uUrl||l.baseUrl));
   const bad=[];
   const [main,...rest]=await Promise.all([buildList(C,"",0,guest),...EX.map((l,n)=>buildList(l,l.id+":",n+1,guest).catch(e=>{bad.push((l.label||"Lista "+(n+2))+": "+e.message);return null}))]);
+  (main.errs||[]).forEach(e=>bad.push(e));
   const T={live:[...main.live],movies:[...main.movies],series:[...main.series]},L={"":C};
   rest.forEach((r,n)=>{if(!r)return;L[EX[n].id+":"]=EX[n];for(const k of ["live","movies","series"])T[k].push(...r[k])});
   /* si dos listas tienen una categoría con el mismo nombre, se distingue con el nombre de la lista */
