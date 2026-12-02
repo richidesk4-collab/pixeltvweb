@@ -107,10 +107,17 @@ window.__admFresh=function(){fresh=true;y=0;clearTimeout(tm);release()};
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc as _setDoc,deleteDoc as _deleteDoc,collection,getDocs,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const CFG={apiKey:"AIzaSyAq50h-7lIy62xU2Aqc07JpFMLe9ni7Id4",authDomain:"pixel-tv-9ee76.firebaseapp.com",projectId:"pixel-tv-9ee76",storageBucket:"pixel-tv-9ee76.firebasestorage.app",messagingSenderId:"432441754632",appId:"1:432441754632:android:da4ba07a66452932a57dbd"};
 const PROXY="https://desktop-n21iq65.taila3f86e.ts.net/?u=";// misma URL del proxy que en index.html
 const app=initializeApp(CFG),auth=getAuth(app),db=getFirestore(app);
+/* v37: cada vez que el admin cambia una colección del catálogo se anota en settings/data_versions (1 sola escritura
+   por colección, agrupando ráfagas). Los clientes (web y app) bajan la colección solo si esa versión cambió. */
+const _TRK=new Set(["hidden_categories","hidden_items","category_overrides","content_images","live_channel_overrides","custom_live_channels","movies","series","announcements"]),_bt={};
+const _bump=r=>{try{const n=r&&r.parent&&r.parent.id;if(!_TRK.has(n))return;clearTimeout(_bt[n]);
+  _bt[n]=setTimeout(()=>{_setDoc(doc(db,"settings","data_versions"),{[n]:Date.now()},{merge:true}).catch(()=>{})},2500)}catch{}};
+const setDoc=async(r,d,o)=>{const x=o===undefined?await _setDoc(r,d):await _setDoc(r,d,o);_bump(r);return x};
+const deleteDoc=async r=>{const x=await _deleteDoc(r);_bump(r);return x};
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2800)};
 const DAY=864e5,fmt=ms=>ms>0?new Date(ms).toLocaleDateString():"Sin vencimiento";
@@ -647,7 +654,7 @@ function admAlertsWire(A){
   $("#alcfg")&&($("#alcfg").onclick=()=>$("#alcb").classList.toggle("hide"));
   $("#alsv")&&($("#alsv").onclick=()=>{localStorage.setItem(ALK,JSON.stringify({perHour:Math.max(1,+$("#al1").value||5),distinct:Math.max(1,+$("#al2").value||4),same:Math.max(1,+$("#al3").value||3)}));toast("Guardado");homeView()});
   $("#alnt")&&($("#alnt").onclick=async()=>{try{const r=await Notification.requestPermission();toast(r==="granted"?"Avisos activados":"El navegador no lo permitió")}catch{toast("Este navegador no soporta avisos")}})}
-setInterval(async()=>{if(document.visibilityState!=="visible"||document.getElementById("app").classList.contains("hide"))return;try{admAlertBadge(await admAlerts())}catch{}},5*60*1000);
+setInterval(async()=>{if(document.visibilityState!=="visible"||document.getElementById("app").classList.contains("hide"))return;try{admAlertBadge(await admAlerts())}catch{}},60*60*1000);
 
 /* ---------- CALENDARIO DE PARTIDOS Y EVENTOS ---------- */
 async function calView(){

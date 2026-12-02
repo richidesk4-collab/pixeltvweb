@@ -1129,7 +1129,15 @@ async function loadCatalog(ov,guest){
 }
 /* Lo que el admin hace en la app (ocultar, renombrar, imágenes, canales agregados) */
 async function syncAdmin(T){
-  const g=async n=>{try{return (await getDocs(collection(db,n))).docs.map(d=>({_id:d.id,...d.data()}))}catch{return []}};
+  /* v37: una colección se baja SOLO si el admin la cambió (settings/data_versions, 1 lectura) o pasaron 12 h;
+     si no, se usa la copia guardada en IndexedDB (0 lecturas). Antes: 8 colecciones completas en cada carga. */
+  let V=null;try{const vs=await getDoc(doc(db,"settings","data_versions"));V=vs.exists()?vs.data():{}}catch{}
+  const g=async n=>{
+    const k="fs_"+n,saved=window.__IOS?null:await IDB.get(k),ver=V?(Number(V[n])||0):0;
+    if(V&&saved&&saved.v===ver&&Date.now()-saved.t<432e5&&Array.isArray(saved.docs))return saved.docs;
+    try{const docs=(await getDocs(collection(db,n))).docs.map(d=>({_id:d.id,...d.data()}));
+      if(!window.__IOS)IDB.set(k,{v:ver,t:Date.now(),docs});return docs}
+    catch{return saved&&Array.isArray(saved.docs)?saved.docs:[]}};
   const [hc,hi,co,ci,lo,cl,cm,cs]=await Promise.all(["hidden_categories","hidden_items","category_overrides","content_images","live_channel_overrides","custom_live_channels","movies","series"].map(g));
   const HC=new Set(hc.map(d=>d.type+":"+d.categoryId)),HI=new Set(hi.map(d=>d.type+":"+d.itemId));
   const CO=Object.fromEntries(co.map(d=>[d.type+":"+d.categoryId,d.name])),IMG=Object.fromEntries(ci.map(d=>[d.kind+":"+d.type+":"+d.refId,d.imageUrl]));
