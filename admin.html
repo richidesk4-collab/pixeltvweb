@@ -113,7 +113,7 @@ const PROXY="https://desktop-n21iq65.taila3f86e.ts.net/?u=";// misma URL del pro
 const app=initializeApp(CFG),auth=getAuth(app),db=getFirestore(app);
 /* v37: cada vez que el admin cambia una colección del catálogo se anota en settings/data_versions (1 sola escritura
    por colección, agrupando ráfagas). Los clientes (web y app) bajan la colección solo si esa versión cambió. */
-const _TRK=new Set(["hidden_categories","hidden_items","category_overrides","content_images","live_channel_overrides","custom_live_channels","movies","series","announcements"]),_bt={};
+const _TRK=new Set(["hidden_categories","hidden_items","category_overrides","content_images","live_channel_overrides","custom_live_channels","movies","series","announcements","calendar_events"]),_bt={};
 const _bump=r=>{try{const n=r&&r.parent&&r.parent.id;if(!_TRK.has(n))return;clearTimeout(_bt[n]);
   _bt[n]=setTimeout(()=>{_setDoc(doc(db,"settings","data_versions"),{[n]:Date.now()},{merge:true}).catch(()=>{})},2500)}catch{}};
 const setDoc=async(r,d,o)=>{const x=o===undefined?await _setDoc(r,d):await _setDoc(r,d,o);_bump(r);return x};

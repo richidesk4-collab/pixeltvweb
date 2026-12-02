@@ -1059,10 +1059,14 @@ const base=c=>{let b=(c.baseUrl||"").trim();if(!/^https?:\/\//i.test(b))b="http:
 
 /* ---- cuenta y catálogo ---- */
 async function userOk(uid){
-  const s=await getDoc(doc(db,"users",uid)),d=s.exists()?s.data():{};
+  let d,ex;
+  try{const s=await getDoc(doc(db,"users",uid));ex=s.exists();d=ex?s.data():{};try{localStorage.setItem("pxu_"+uid,JSON.stringify(d))}catch{}}
+  catch(e){   /* cuota agotada o sin red: se usa la última ficha guardada en este equipo (los vencimientos se siguen controlando) */
+    let sv=null;try{sv=JSON.parse(localStorage.getItem("pxu_"+uid)||"null")}catch{}
+    if(!sv)throw e;d=sv;ex=true}
   udoc=d;isAdm=String(d.role||"").toLowerCase()==="admin"||auth.currentUser?.email==="admin@pixeltv.app";
   if(isAdm)return true;
-  if(!s.exists())return false;   // sin ficha en «users» no hay plan: no se entra
+  if(!ex)return false;   // sin ficha en «users» no hay plan: no se entra
   if(d.active===false)return false;
   if(d.status&&String(d.status).toLowerCase()!=="active")return false;
   if(d.expirationDate>0&&Date.now()>d.expirationDate)return false;
@@ -1128,16 +1132,18 @@ async function loadCatalog(ov,guest){
   if(bad.length){const e=$("#ltst");e.textContent="⚠ No se pudo cargar: "+bad.join(" · ");e.classList.add("on");setTimeout(()=>e.classList.remove("on"),9000)}
 }
 /* Lo que el admin hace en la app (ocultar, renombrar, imágenes, canales agregados) */
+/* v37: una colección se baja SOLO si el admin la cambió (settings/data_versions, 1 lectura) o pasaron 12 h;
+   si no, se usa la copia de IndexedDB (0 lecturas). Antes: 8 colecciones completas en CADA carga. */
+let _vm=null,_vt=0;
+async function getVers(){if(_vm&&Date.now()-_vt<6e4)return _vm;try{const vs=await getDoc(doc(db,"settings","data_versions"));_vm=vs.exists()?vs.data():{};_vt=Date.now()}catch{_vm=null}return _vm}
+async function vload(n){
+  const V=await getVers(),k="fs_"+n,saved=window.__IOS?null:await IDB.get(k),ver=V?(Number(V[n])||0):0;
+  if(V&&saved&&saved.v===ver&&Date.now()-saved.t<432e5&&Array.isArray(saved.docs))return saved.docs;
+  try{const docs=(await getDocs(collection(db,n))).docs.map(d=>({_id:d.id,...d.data()}));
+    if(!window.__IOS)IDB.set(k,{v:ver,t:Date.now(),docs});return docs}
+  catch{return saved&&Array.isArray(saved.docs)?saved.docs:[]}}
 async function syncAdmin(T){
-  /* v37: una colección se baja SOLO si el admin la cambió (settings/data_versions, 1 lectura) o pasaron 12 h;
-     si no, se usa la copia guardada en IndexedDB (0 lecturas). Antes: 8 colecciones completas en cada carga. */
-  let V=null;try{const vs=await getDoc(doc(db,"settings","data_versions"));V=vs.exists()?vs.data():{}}catch{}
-  const g=async n=>{
-    const k="fs_"+n,saved=window.__IOS?null:await IDB.get(k),ver=V?(Number(V[n])||0):0;
-    if(V&&saved&&saved.v===ver&&Date.now()-saved.t<432e5&&Array.isArray(saved.docs))return saved.docs;
-    try{const docs=(await getDocs(collection(db,n))).docs.map(d=>({_id:d.id,...d.data()}));
-      if(!window.__IOS)IDB.set(k,{v:ver,t:Date.now(),docs});return docs}
-    catch{return saved&&Array.isArray(saved.docs)?saved.docs:[]}};
+  const g=vload;
   const [hc,hi,co,ci,lo,cl,cm,cs]=await Promise.all(["hidden_categories","hidden_items","category_overrides","content_images","live_channel_overrides","custom_live_channels","movies","series"].map(g));
   const HC=new Set(hc.map(d=>d.type+":"+d.categoryId)),HI=new Set(hi.map(d=>d.type+":"+d.itemId));
   const CO=Object.fromEntries(co.map(d=>[d.type+":"+d.categoryId,d.name])),IMG=Object.fromEntries(ci.map(d=>[d.kind+":"+d.type+":"+d.refId,d.imageUrl]));
@@ -1160,7 +1166,7 @@ const favKey=i=>(i.kind||"LIVE")+"_"+(i.seriesId||i.id);
 let PROF={id:"main",name:"",av:"🙂",c:0},PROFS=[];   /* perfil activo: «Principal» usa los mismos datos que la app; los otros guardan favoritos e historial aparte (favorites__ID / history__ID) */
 const ud=n=>collection(db,"user_data",auth.currentUser.uid,(n==="favorites"||n==="history")&&PROF.id!=="main"?n+"__"+PROF.id:n),did=x=>x.replace(/\//g,"_");
 async function loadUserData(){
-  const r=async n=>{try{return (await getDocs(ud(n))).docs.map(d=>d.data())}catch{return[]}};
+  const r=async n=>{try{const c=ud(n);return (await getDocs(n==="history"?query(c,orderBy("lastWatchedAt","desc"),limit(60)):c)).docs.map(d=>d.data())}catch{return[]}};
   const [f,h,ml]=await Promise.all([r("favorites"),r("history"),GUEST?[]:r("my_links")]);
   fav=new Map(f.map(x=>[x.id,x]));hist=h.sort((a,b)=>(b.lastWatchedAt||0)-(a.lastWatchedAt||0));mineInit(ml);
 }
@@ -1418,7 +1424,7 @@ const sendChat=async()=>{const t=$("#chi").value.trim();if(!t||!party)return;$("
 $("#chs").onclick=sendChat;$("#chi").onkeydown=e=>{e.stopPropagation();if(e.key==="Enter")sendChat()};
 
 /* ---- Juntada: guardado, amigos, en línea, invitados ---- */
-const myUser=()=>String(udoc.username||(auth.currentUser.email||"").split("@")[0]).toLowerCase(),isOn=p=>p&&p.online&&Date.now()-p.lastSeen<17e4;
+const myUser=()=>String(udoc.username||(auth.currentUser.email||"").split("@")[0]).toLowerCase(),isOn=p=>p&&p.online&&Date.now()-p.lastSeen<42e4;
 const ago=t=>{const m=Math.round((Date.now()-(t||0))/6e4);return !t?"hace tiempo":m<1?"recién":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+" d"};
 const PERMMSG="No se pudo. Falta actualizar las reglas de Firestore (mirá el LEEME, sección 9).";
 const saveJ=(role,title,poster,hostName,code)=>setDoc(doc(db,"user_data",auth.currentUser.uid,"juntadas",code),{code,role,title:title||"",poster:poster||"",hostName:hostName||"",at:Date.now()}).catch(()=>{});
@@ -1427,7 +1433,7 @@ async function beat(on=true){const u=auth.currentUser;if(!u||GUEST||u.isAnonymou
   if(on&&Date.now()-lastBeat<8000)return;lastBeat=Date.now();
   try{await setDoc(doc(db,"presence",u.uid),{uid:u.uid,username:myUser(),name:udoc.displayName||myUser(),online:on,lastSeen:Date.now(),watching:on&&PL.style.display==="block"&&cur&&cur.kind!=="LIVE"&&!cur.embed?(cur.sname||cur.name):"",juntada:on&&party&&party.host&&party.open?party.code:""},{merge:true});PERM=false;
     if(on&&!dirDone){dirDone=true;setDoc(doc(db,"directory",myUser()),{uid:u.uid,username:myUser(),name:udoc.displayName||myUser(),at:Date.now()},{merge:true}).catch(()=>{dirDone=false})}}catch{PERM=true}}   // directorio: así tus amigos te encuentran por usuario
-let presT=null;const startPresence=()=>{beat();clearInterval(presT);presT=setInterval(()=>{if(!document.hidden)beat()},6e4)};addEventListener("pagehide",()=>beat(false));
+let presT=null;const startPresence=()=>{beat();clearInterval(presT);presT=setInterval(()=>{if(!document.hidden)beat()},18e4)};addEventListener("pagehide",()=>beat(false));
 async function findUser(u){
   try{const x=await getDoc(doc(db,"directory",u));if(x.exists())return x.data()}catch{}
   try{const q=await getDocs(query(collection(db,"presence"),where("username","==",u),limit(1)));if(!q.empty)return q.docs[0].data()}catch{}
@@ -3161,7 +3167,7 @@ const pxEvEnd=e=>e.start+(e.durationMin>0?e.durationMin:120)*6e4;
 const pxEvLive=e=>Date.now()>=e.start&&Date.now()<pxEvEnd(e);
 async function pxCalLoad(force){
   if(!force&&Date.now()-pxCalAt<6e5)return;pxCalAt=Date.now();
-  try{PXCAL=(await getDocs(collection(db,"calendar_events"))).docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.start>0&&pxEvEnd(e)>Date.now()-864e5).sort((a,b)=>a.start-b.start)}catch{PXCAL=[]}
+  try{PXCAL=(await vload("calendar_events")).map(e=>({id:e._id,...e})).filter(e=>e.start>0&&pxEvEnd(e)>Date.now()-864e5).sort((a,b)=>a.start-b.start)}catch{PXCAL=[]}
   pxCalBadge()}
 function pxCalBadge(){const n=PXCAL.filter(e=>pxSameDay(e.start,Date.now())&&pxEvEnd(e)>Date.now()).length,b=$("#bcal");if(!b)return;b.classList.toggle("dot",n>0);b.dataset.n=n>0?String(n):"";pxShow(b)}
 function pxCalRender(){
@@ -3439,7 +3445,7 @@ async function pxDevRegister(u){
     const first=s.exists()&&s.data().first||Date.now();await setDoc(ref,{id,name:pxDevName(),ua:navigator.userAgent.slice(0,160),first,last:Date.now(),revoked:false});
     if(pxDevUnsub){try{pxDevUnsub()}catch{}}
     pxDevUnsub=onSnapshot(ref,sn=>{const d=sn.exists&&sn.exists()?sn.data():null;if(d&&d.revoked)pxDevForceOut(ref)},()=>{});
-    clearInterval(pxDevBeat);pxDevBeat=setInterval(()=>{if(document.visibilityState==="visible"&&auth.currentUser)updateDoc(ref,{last:Date.now()}).catch(()=>{})},10*60*1000)}
+    clearInterval(pxDevBeat);pxDevBeat=setInterval(()=>{if(document.visibilityState==="visible"&&auth.currentUser)updateDoc(ref,{last:Date.now()}).catch(()=>{})},30*60*1000)}
   catch{}}
 const pxAgo=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<2)return tx("ahora");if(m<60)return tx("hace {n} min",{n:m});const h=Math.round(m/60);if(h<24)return tx("hace {n} h",{n:h});const d=Math.round(h/24);return tx(d===1?"hace {n} día":"hace {n} días",{n:d})};
 async function pxDevOpen(){

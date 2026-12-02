@@ -129,9 +129,9 @@ service cloud.firestore {
         request.resource.data.get('title', '') is string && request.resource.data.get('title', '').size() >= 2 &&
         strMax(request.resource.data, 'title', 120) && strMax(request.resource.data, 'note', 200) &&
         strMax(request.resource.data, 'type', 20) && strMax(request.resource.data, 'requesterName', 80) && strMax(request.resource.data, 'profile', 40);
-      allow read: if isAdmin() || (isAuthenticated() && resource.data.requesterUid == request.auth.uid);
+      allow read: if (isAuthenticated() && resource.data.requesterUid == request.auth.uid) || isAdmin();
       allow update: if isAdmin();
-      allow delete: if isAdmin() || (isAuthenticated() && resource.data.requesterUid == request.auth.uid);
+      allow delete: if (isAuthenticated() && resource.data.requesterUid == request.auth.uid) || isAdmin();
     }
 
     // Calendario de partidos y eventos: lo carga el admin (Panel → Calendario) y lo ven todos los clientes.
@@ -147,7 +147,7 @@ service cloud.firestore {
         voteId == request.resource.data.key + '__' + request.auth.uid &&
         (request.resource.data.v == 1 || request.resource.data.v == -1) &&
         strMax(request.resource.data, 'text', 280) && strMax(request.resource.data, 'name', 40) && strMax(request.resource.data, 'title', 100) && strMax(request.resource.data, 'key', 90);
-      allow delete: if isAdmin() || (isAuthenticated() && resource.data.uid == request.auth.uid);
+      allow delete: if (isAuthenticated() && resource.data.uid == request.auth.uid) || isAdmin();
     }
 
     // Datos de contacto del cliente: WhatsApp (para avisarle antes de que venza el plan) y fecha de nacimiento (para saludarlo).
@@ -164,7 +164,7 @@ service cloud.firestore {
         getAfter(/databases/$(database)/documents/users/$(uid)).data.resellerId == request.auth.uid &&
         strMax(request.resource.data, 'phone', 16) && strMax(request.resource.data, 'username', 60) && strMax(request.resource.data, 'name', 80);
       allow create, update, delete: if isAdmin();
-      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == uid) || (isAuthenticated() && resource.data.resellerId == request.auth.uid);
+      allow read: if (isAuthenticated() && request.auth.uid == uid) || (isAuthenticated() && resource.data.resellerId == request.auth.uid) || isAdmin();
       allow delete: if isAuthenticated() && request.auth.uid == uid;
     }
 
@@ -187,7 +187,7 @@ service cloud.firestore {
     // Revendedores: el admin los crea y les carga créditos (Panel admin → Revendedores). Cada revendedor ve el suyo
     // y solo puede DESCONTAR créditos de a una operación (ops + 1), nunca sumar.
     match /resellers/{rid} {
-      allow read: if isAdmin() || isOwner(rid);
+      allow read: if isOwner(rid) || isAdmin();
       allow create, delete: if isAdmin();
       allow update: if isAdmin() || (isOwner(rid) && resource.data.active == true &&
         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['credits', 'ops', 'lastUserId', 'lastCost', 'updatedAt']) &&
@@ -200,7 +200,7 @@ service cloud.firestore {
 
     // Movimientos de créditos (cargas del admin, altas y renovaciones del revendedor). No se editan.
     match /credit_ledger/{entryId} {
-      allow read: if isAdmin() || (isAuthenticated() && resource.data.resellerUid == request.auth.uid);
+      allow read: if (isAuthenticated() && resource.data.resellerUid == request.auth.uid) || isAdmin();
       allow create: if isAdmin() || (isAuthenticated() && exists(rDoc()) &&
         request.resource.data.resellerUid == request.auth.uid &&
         request.resource.data.type in ['create', 'renew'] &&
